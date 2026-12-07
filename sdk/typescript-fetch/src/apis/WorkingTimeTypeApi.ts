@@ -18,6 +18,11 @@ import {
     DurationUnitToJSON,
 } from '../models/DurationUnit.js';
 import {
+    type NoticeModeUser,
+    NoticeModeUserFromJSON,
+    NoticeModeUserToJSON,
+} from '../models/NoticeModeUser.js';
+import {
     type RecordingModeUser,
     RecordingModeUserFromJSON,
     RecordingModeUserToJSON,
@@ -94,9 +99,13 @@ export interface FetchWorkingTimeTypesRequest {
      */
     archived?: boolean;
     /**
-     * filter entries bAWS on their RecordingMode
+     * Only return entries whose `recording_mode_user` is one of these values.
      */
     recordingModes?: Array<RecordingModeUser>;
+    /**
+     * Only return entries whose `notice_mode_user` is one of these values.
+     */
+    noticeModes?: Array<NoticeModeUser>;
     /**
      * Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.
      */
@@ -117,7 +126,7 @@ export interface FetchWorkingTimeTypesRequest {
 
 export type FetchWorkingTimeTypesQuery = Pick<
     FetchWorkingTimeTypesRequest,
-    'name' | 'shortName' | 'description' | 'categories' | 'subCategories' | 'editUnits' | 'archived' | 'recordingModes' | 'pageToken' | 'limit' | 'sortDirection' | 'sortBy'
+    'name' | 'shortName' | 'description' | 'categories' | 'subCategories' | 'editUnits' | 'archived' | 'recordingModes' | 'noticeModes' | 'pageToken' | 'limit' | 'sortDirection' | 'sortBy'
 >;
 
 export interface GetWorkingTimeTypeRequest {
@@ -224,6 +233,10 @@ export class WorkingTimeTypeApi extends runtime.BaseAPI {
 
         if (requestParameters['recordingModes'] != null) {
             queryParameters['recording_modes'] = requestParameters['recordingModes'];
+        }
+
+        if (requestParameters['noticeModes'] != null) {
+            queryParameters['notice_modes'] = requestParameters['noticeModes'];
         }
 
         if (requestParameters['pageToken'] != null) {

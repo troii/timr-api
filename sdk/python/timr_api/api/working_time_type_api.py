@@ -19,6 +19,7 @@ from pydantic import Field, StrictBool, StrictStr
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from timr_api.models.duration_unit import DurationUnit
+from timr_api.models.notice_mode_user import NoticeModeUser
 from timr_api.models.recording_mode_user import RecordingModeUser
 from timr_api.models.working_time_type import WorkingTimeType
 from timr_api.models.working_time_type_category import WorkingTimeTypeCategory
@@ -324,7 +325,8 @@ class WorkingTimeTypeApi:
         sub_categories: Annotated[Optional[List[WorkingTimeTypeSubCategory]], Field(description="filter by WorkingTimeTypeSubCategory")] = None,
         edit_units: Annotated[Optional[List[DurationUnit]], Field(description="filter by WorkingTimeType's DurationUnit")] = None,
         archived: Annotated[Optional[StrictBool], Field(description="Only return entries that are archived (true) or not archived (false).")] = None,
-        recording_modes: Annotated[Optional[List[RecordingModeUser]], Field(description="filter entries bAWS on their RecordingMode")] = None,
+        recording_modes: Annotated[Optional[List[RecordingModeUser]], Field(description="Only return entries whose `recording_mode_user` is one of these values.")] = None,
+        notice_modes: Annotated[Optional[List[NoticeModeUser]], Field(description="Only return entries whose `notice_mode_user` is one of these values.")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of entries per page. Values above 500 are capped at 500.")] = None,
         sort_direction: Annotated[Optional[Any], Field(description="Direction to sort the entries in.")] = None,
@@ -360,8 +362,10 @@ class WorkingTimeTypeApi:
         :type edit_units: List[DurationUnit]
         :param archived: Only return entries that are archived (true) or not archived (false).
         :type archived: bool
-        :param recording_modes: filter entries bAWS on their RecordingMode
+        :param recording_modes: Only return entries whose `recording_mode_user` is one of these values.
         :type recording_modes: List[RecordingModeUser]
+        :param notice_modes: Only return entries whose `notice_mode_user` is one of these values.
+        :type notice_modes: List[NoticeModeUser]
         :param page_token: Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.
         :type page_token: str
         :param limit: Maximum number of entries per page. Values above 500 are capped at 500.
@@ -401,6 +405,7 @@ class WorkingTimeTypeApi:
             edit_units=edit_units,
             archived=archived,
             recording_modes=recording_modes,
+            notice_modes=notice_modes,
             page_token=page_token,
             limit=limit,
             sort_direction=sort_direction,
@@ -436,7 +441,8 @@ class WorkingTimeTypeApi:
         sub_categories: Annotated[Optional[List[WorkingTimeTypeSubCategory]], Field(description="filter by WorkingTimeTypeSubCategory")] = None,
         edit_units: Annotated[Optional[List[DurationUnit]], Field(description="filter by WorkingTimeType's DurationUnit")] = None,
         archived: Annotated[Optional[StrictBool], Field(description="Only return entries that are archived (true) or not archived (false).")] = None,
-        recording_modes: Annotated[Optional[List[RecordingModeUser]], Field(description="filter entries bAWS on their RecordingMode")] = None,
+        recording_modes: Annotated[Optional[List[RecordingModeUser]], Field(description="Only return entries whose `recording_mode_user` is one of these values.")] = None,
+        notice_modes: Annotated[Optional[List[NoticeModeUser]], Field(description="Only return entries whose `notice_mode_user` is one of these values.")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of entries per page. Values above 500 are capped at 500.")] = None,
         sort_direction: Annotated[Optional[Any], Field(description="Direction to sort the entries in.")] = None,
@@ -472,8 +478,10 @@ class WorkingTimeTypeApi:
         :type edit_units: List[DurationUnit]
         :param archived: Only return entries that are archived (true) or not archived (false).
         :type archived: bool
-        :param recording_modes: filter entries bAWS on their RecordingMode
+        :param recording_modes: Only return entries whose `recording_mode_user` is one of these values.
         :type recording_modes: List[RecordingModeUser]
+        :param notice_modes: Only return entries whose `notice_mode_user` is one of these values.
+        :type notice_modes: List[NoticeModeUser]
         :param page_token: Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.
         :type page_token: str
         :param limit: Maximum number of entries per page. Values above 500 are capped at 500.
@@ -513,6 +521,7 @@ class WorkingTimeTypeApi:
             edit_units=edit_units,
             archived=archived,
             recording_modes=recording_modes,
+            notice_modes=notice_modes,
             page_token=page_token,
             limit=limit,
             sort_direction=sort_direction,
@@ -548,7 +557,8 @@ class WorkingTimeTypeApi:
         sub_categories: Annotated[Optional[List[WorkingTimeTypeSubCategory]], Field(description="filter by WorkingTimeTypeSubCategory")] = None,
         edit_units: Annotated[Optional[List[DurationUnit]], Field(description="filter by WorkingTimeType's DurationUnit")] = None,
         archived: Annotated[Optional[StrictBool], Field(description="Only return entries that are archived (true) or not archived (false).")] = None,
-        recording_modes: Annotated[Optional[List[RecordingModeUser]], Field(description="filter entries bAWS on their RecordingMode")] = None,
+        recording_modes: Annotated[Optional[List[RecordingModeUser]], Field(description="Only return entries whose `recording_mode_user` is one of these values.")] = None,
+        notice_modes: Annotated[Optional[List[NoticeModeUser]], Field(description="Only return entries whose `notice_mode_user` is one of these values.")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum number of entries per page. Values above 500 are capped at 500.")] = None,
         sort_direction: Annotated[Optional[Any], Field(description="Direction to sort the entries in.")] = None,
@@ -584,8 +594,10 @@ class WorkingTimeTypeApi:
         :type edit_units: List[DurationUnit]
         :param archived: Only return entries that are archived (true) or not archived (false).
         :type archived: bool
-        :param recording_modes: filter entries bAWS on their RecordingMode
+        :param recording_modes: Only return entries whose `recording_mode_user` is one of these values.
         :type recording_modes: List[RecordingModeUser]
+        :param notice_modes: Only return entries whose `notice_mode_user` is one of these values.
+        :type notice_modes: List[NoticeModeUser]
         :param page_token: Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.
         :type page_token: str
         :param limit: Maximum number of entries per page. Values above 500 are capped at 500.
@@ -625,6 +637,7 @@ class WorkingTimeTypeApi:
             edit_units=edit_units,
             archived=archived,
             recording_modes=recording_modes,
+            notice_modes=notice_modes,
             page_token=page_token,
             limit=limit,
             sort_direction=sort_direction,
@@ -656,6 +669,7 @@ class WorkingTimeTypeApi:
         edit_units,
         archived,
         recording_modes,
+        notice_modes,
         page_token,
         limit,
         sort_direction,
@@ -673,6 +687,7 @@ class WorkingTimeTypeApi:
             'sub_categories': 'multi',
             'edit_units': 'multi',
             'recording_modes': 'multi',
+            'notice_modes': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -717,6 +732,10 @@ class WorkingTimeTypeApi:
         if recording_modes is not None:
             
             _query_params.append(('recording_modes', recording_modes))
+            
+        if notice_modes is not None:
+            
+            _query_params.append(('notice_modes', notice_modes))
             
         if page_token is not None:
             

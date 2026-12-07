@@ -67,7 +67,8 @@ open class WorkingTimeTypeAPI {
      - parameter subCategories: (query) filter by WorkingTimeTypeSubCategory (optional)
      - parameter editUnits: (query) filter by WorkingTimeType&#39;s DurationUnit (optional)
      - parameter archived: (query) Only return entries that are archived (true) or not archived (false). (optional)
-     - parameter recordingModes: (query) filter entries bAWS on their RecordingMode (optional)
+     - parameter recordingModes: (query) Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)
+     - parameter noticeModes: (query) Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)
      - parameter pageToken: (query) Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
@@ -75,8 +76,8 @@ open class WorkingTimeTypeAPI {
      - returns: WorkingTimeTypesPage
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchWorkingTimeTypes(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil) async throws -> WorkingTimeTypesPage {
-        return try await fetchWorkingTimeTypesWithRequestBuilder(name: name, shortName: shortName, description: description, categories: categories, subCategories: subCategories, editUnits: editUnits, archived: archived, recordingModes: recordingModes, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchWorkingTimeTypes(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, noticeModes: [NoticeModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil) async throws -> WorkingTimeTypesPage {
+        return try await fetchWorkingTimeTypesWithRequestBuilder(name: name, shortName: shortName, description: description, categories: categories, subCategories: subCategories, editUnits: editUnits, archived: archived, recordingModes: recordingModes, noticeModes: noticeModes, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
     }
 
     /**
@@ -97,14 +98,15 @@ open class WorkingTimeTypeAPI {
      - parameter subCategories: (query) filter by WorkingTimeTypeSubCategory (optional)
      - parameter editUnits: (query) filter by WorkingTimeType&#39;s DurationUnit (optional)
      - parameter archived: (query) Only return entries that are archived (true) or not archived (false). (optional)
-     - parameter recordingModes: (query) filter entries bAWS on their RecordingMode (optional)
+     - parameter recordingModes: (query) Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)
+     - parameter noticeModes: (query) Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)
      - parameter pageToken: (query) Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
      - returns: RequestBuilder<WorkingTimeTypesPage> 
      */
-    open class func fetchWorkingTimeTypesWithRequestBuilder(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil) -> RequestBuilder<WorkingTimeTypesPage> {
+    open class func fetchWorkingTimeTypesWithRequestBuilder(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, noticeModes: [NoticeModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil) -> RequestBuilder<WorkingTimeTypesPage> {
         let localVariablePath = "/working-time-types"
         let localVariableURLString = TimrAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -119,6 +121,7 @@ open class WorkingTimeTypeAPI {
             "edit_units": (wrappedValue: editUnits?.encodeToJSON(), isExplode: true),
             "archived": (wrappedValue: archived?.encodeToJSON(), isExplode: true),
             "recording_modes": (wrappedValue: recordingModes?.encodeToJSON(), isExplode: true),
+            "notice_modes": (wrappedValue: noticeModes?.encodeToJSON(), isExplode: true),
             "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
             "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
             "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),

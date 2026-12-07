@@ -26,7 +26,7 @@ using Timr.Api.Client;
 namespace Timr.Api.Model
 {
     /// <summary>
-    /// A working time type. &#x60;category&#x60; and &#x60;sub_category&#x60; place it in the classification, &#x60;edit_unit&#x60; decides whether it is recorded by time or by day, and &#x60;requires_substitute&#x60; governs how it is recorded. &#x60;requires_substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean false.
+    /// A working time type. &#x60;category&#x60; and &#x60;sub_category&#x60; place it in the classification, &#x60;edit_unit&#x60; decides whether it is recorded by time or by day, and &#x60;requires_substitute&#x60; governs how it is recorded. &#x60;requires_substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean false. &#x60;notice_mode_user&#x60; is omitted unless the Working Time Notices feature is available; omission does not mean &#x60;not_applicable&#x60;.
     /// </summary>
     public partial class WorkingTimeType : IValidatableObject
     {
@@ -37,15 +37,16 @@ namespace Timr.Api.Model
         /// <param name="name">name</param>
         /// <param name="editUnit">editUnit</param>
         /// <param name="category">category</param>
-        /// <param name="recordingModeUser">Specifies how the user can record this working time type. </param>
+        /// <param name="recordingModeUser">Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as &#x60;by_request&#x60; is returned as &#x60;not_allowed&#x60;. </param>
         /// <param name="archived">archived</param>
         /// <param name="shortName">shortName</param>
         /// <param name="description">description</param>
         /// <param name="externalId">Identifier of the corresponding object in an external system. Set and owned by the client.</param>
         /// <param name="subCategory">subCategory</param>
         /// <param name="requiresSubstitute">requiresSubstitute</param>
+        /// <param name="noticeModeUser">Specifies how the user can enter working time notices for this working time type. </param>
         [JsonConstructor]
-        public WorkingTimeType(string id, string name, DurationUnit editUnit, WorkingTimeTypeCategory category, RecordingModeUser recordingModeUser, bool archived, string? shortName = default, string? description = default, string? externalId = default, WorkingTimeTypeSubCategory? subCategory = default, Option<bool?> requiresSubstitute = default)
+        public WorkingTimeType(string id, string name, DurationUnit editUnit, WorkingTimeTypeCategory category, RecordingModeUser recordingModeUser, bool archived, string? shortName = default, string? description = default, string? externalId = default, WorkingTimeTypeSubCategory? subCategory = default, Option<bool?> requiresSubstitute = default, Option<NoticeModeUser?> noticeModeUser = default)
         {
             Id = id;
             Name = name;
@@ -58,6 +59,7 @@ namespace Timr.Api.Model
             ExternalId = externalId;
             SubCategory = subCategory;
             RequiresSubstituteOption = requiresSubstitute;
+            NoticeModeUserOption = noticeModeUser;
             OnCreated();
         }
 
@@ -76,9 +78,9 @@ namespace Timr.Api.Model
         public WorkingTimeTypeCategory Category { get; set; }
 
         /// <summary>
-        /// Specifies how the user can record this working time type. 
+        /// Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as &#x60;by_request&#x60; is returned as &#x60;not_allowed&#x60;. 
         /// </summary>
-        /// <value>Specifies how the user can record this working time type. </value>
+        /// <value>Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as &#x60;by_request&#x60; is returned as &#x60;not_allowed&#x60;. </value>
         [JsonPropertyName("recording_mode_user")]
         public RecordingModeUser RecordingModeUser { get; set; }
 
@@ -87,6 +89,20 @@ namespace Timr.Api.Model
         /// </summary>
         [JsonPropertyName("sub_category")]
         public WorkingTimeTypeSubCategory? SubCategory { get; set; }
+
+        /// <summary>
+        /// Used to track the state of NoticeModeUser
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<NoticeModeUser?> NoticeModeUserOption { get; private set; }
+
+        /// <summary>
+        /// Specifies how the user can enter working time notices for this working time type. 
+        /// </summary>
+        /// <value>Specifies how the user can enter working time notices for this working time type. </value>
+        [JsonPropertyName("notice_mode_user")]
+        public NoticeModeUser? NoticeModeUser { get { return this.NoticeModeUserOption.Value; } set { this.NoticeModeUserOption = new(value); } }
 
         /// <summary>
         /// Unique identifier. Treat it as an opaque string.
@@ -158,6 +174,7 @@ namespace Timr.Api.Model
             sb.Append("  ExternalId: ").Append(ExternalId).Append("\n");
             sb.Append("  SubCategory: ").Append(SubCategory).Append("\n");
             sb.Append("  RequiresSubstitute: ").Append(RequiresSubstitute).Append("\n");
+            sb.Append("  NoticeModeUser: ").Append(NoticeModeUser).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -216,6 +233,7 @@ namespace Timr.Api.Model
             Option<string?> externalId = default;
             Option<WorkingTimeTypeSubCategory?> subCategory = default;
             Option<bool?> requiresSubstitute = default;
+            Option<NoticeModeUser?> noticeModeUser = default;
 
             while (utf8JsonReader.Read())
             {
@@ -264,6 +282,9 @@ namespace Timr.Api.Model
                             break;
                         case "requires_substitute":
                             requiresSubstitute = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "notice_mode_user":
+                            noticeModeUser = new Option<NoticeModeUser?>(JsonSerializer.Deserialize<NoticeModeUser?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             break;
@@ -322,7 +343,10 @@ namespace Timr.Api.Model
             if (requiresSubstitute.IsSet && requiresSubstitute.Value == null)
                 throw new JsonException("Property is not nullable for class WorkingTimeType: requires_substitute.");
 
-            return new WorkingTimeType(id.Value!, name.Value!, editUnit.Value!.Value!, category.Value!.Value!, recordingModeUser.Value!.Value!, archived.Value!.Value!, shortName.Value!, description.Value!, externalId.Value!, subCategory.Value!, requiresSubstitute);
+            if (noticeModeUser.IsSet && noticeModeUser.Value == null)
+                throw new JsonException("Property is not nullable for class WorkingTimeType: notice_mode_user.");
+
+            return new WorkingTimeType(id.Value!, name.Value!, editUnit.Value!.Value!, category.Value!.Value!, recordingModeUser.Value!.Value!, archived.Value!.Value!, shortName.Value!, description.Value!, externalId.Value!, subCategory.Value!, requiresSubstitute, noticeModeUser);
         }
 
         /// <summary>
@@ -349,6 +373,9 @@ namespace Timr.Api.Model
         {
             if (workingTimeType.RequiresSubstituteOption.IsSet && workingTimeType.RequiresSubstitute == null)
                 throw new JsonException("Cannot write null property WorkingTimeType.RequiresSubstitute to non-nullable JSON property 'requires_substitute'.");
+
+            if (workingTimeType.NoticeModeUserOption.IsSet && workingTimeType.NoticeModeUser == null)
+                throw new JsonException("Cannot write null property WorkingTimeType.NoticeModeUser to non-nullable JSON property 'notice_mode_user'.");
 
             writer.WriteString("id", workingTimeType.Id);
 
@@ -393,6 +420,12 @@ namespace Timr.Api.Model
 
             if (workingTimeType.RequiresSubstituteOption.IsSet)
                 writer.WriteBoolean("requires_substitute", workingTimeType.RequiresSubstituteOption.Value!.Value);
+
+            if (workingTimeType.NoticeModeUserOption.IsSet)
+            {
+                var noticeModeUserRawValue = NoticeModeUserValueConverter.ToJsonValue(workingTimeType.NoticeModeUser!.Value);
+                writer.WriteString("notice_mode_user", noticeModeUserRawValue);
+            }
         }
     }
 }

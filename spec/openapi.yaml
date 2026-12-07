@@ -10,7 +10,7 @@ info:
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
-  version: 1.2.2
+  version: 1.3.0
 
 servers:
   - url: https://api.timr.com/v1/
@@ -34,6 +34,9 @@ tags:
   - name: Working Time Date Span
     description: >
       A multi-day bracket around day-based Working Times of a single type, typically an absence such as vacation or sick leave. timr derives one Working Time per covered day, so the period is recorded once instead of day by day.
+  - name: Working Time Notice
+    description: >
+      Announces in advance that a User will spend whole days on a given Working Time Type, for example home office or a training. Depending on the Working Time Type, Working Times on these days are only valid with a matching notice. Notices created from an approved notice request are listed like any other notice.
   - name: Time Account
     description: >
       The balances derived from a User's recordings — target against actual duration, overtime, and further accounts such as vacation. Read-only, and always evaluated as of a given day.
@@ -4012,6 +4015,241 @@ paths:
         "400":
           $ref: '#/components/responses/BadRequest'
 
+  /working-time-notices:
+    get:
+      operationId: fetchWorkingTimeNotices
+      tags:
+        - Working Time Notice
+      summary: List Working Time Notices
+      description: >
+        Lists the Working Time Notices the authenticated user or API token can access.
+        Requires the Working Time Notices feature.
+      parameters:
+        - name: from
+          in: query
+          description: Only return Working Time Notices that cover any part of this day or a later day.
+          required: false
+          example: ''
+          schema:
+            $ref: '#/components/schemas/LocalDate'
+        - name: to
+          in: query
+          description: Only return Working Time Notices that cover any part of this day or an earlier day.
+          required: false
+          example: ''
+          schema:
+            $ref: '#/components/schemas/LocalDate'
+        - name: last_modified_after
+          in: query
+          description: Only return entries modified after this instant.
+          required: false
+          example: ''
+          schema:
+            $ref: '#/components/schemas/DateTime'
+        - name: working_time_types
+          in: query
+          description: Only return entries of these Working Time Types.
+          required: false
+          example: ''
+          schema:
+            type: array
+            items:
+              type: string
+        - name: users
+          in: query
+          description: Only return entries belonging to these users.
+          required: false
+          example: ''
+          schema:
+            type: array
+            items:
+              type: string
+        - name: page_token
+          in: query
+          description: Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.
+          required: false
+          example: ''
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Maximum number of entries per page. Values above 500 are capped at 500.
+          required: false
+          schema:
+            minimum: 1
+            default: 20
+            type: integer
+            format: int32
+        - name: sort_direction
+          in: query
+          description: Direction to sort the entries in.
+          required: false
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/SortDirection'
+            default: asc
+        - name: sort_by
+          in: query
+          description: Property to sort the entries by.
+          required: false
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/WorkingTimeNoticesSortColumn'
+            default: start
+
+      responses:
+        "200":
+          description: Page of Working Time Notices.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkingTimeNoticePage'
+          headers:
+            Link:
+              schema:
+                type: string
+                format: uri
+              description: link to the next page including filter parameters and page token
+          links:
+            GetWorkingTimeNoticesNextPage:
+              operationId: fetchWorkingTimeNotices
+              parameters:
+                page_token: '$response.body#/next_page_token'
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "403":
+          $ref: '#/components/responses/Forbidden'
+
+    post:
+      operationId: createWorkingTimeNotice
+      tags:
+        - Working Time Notice
+      summary: Create a Working Time Notice
+      description: >
+        Creates a Working Time Notice from the data in the request body. Users can create notices for themselves
+        if the Working Time Type allows it, team leaders and administrators for the users they are responsible for.
+        Working Time Types whose notices have to be requested are rejected, as are archived ones.
+        Requires the Working Time Notices feature.
+      requestBody:
+        description: Working Time Notice entity
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkingTimeNoticeCreate'
+      responses:
+        "201":
+          description: The created Working Time Notice.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkingTimeNotice'
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "403":
+          $ref: '#/components/responses/Forbidden'
+        "422":
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /working-time-notices/{id}:
+    get:
+      operationId: getWorkingTimeNotice
+      tags:
+        - Working Time Notice
+      summary: Get a Working Time Notice
+      description: >
+        Returns a single Working Time Notice by its ID.
+        Requires the Working Time Notices feature.
+      parameters:
+        - name: id
+          in: path
+          description: ID of the Working Time Notice.
+          required: true
+          example: 074e7048-9097-11eb-a8b3-0242ac130003
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The requested Working Time Notice.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkingTimeNotice'
+        "403":
+          $ref: '#/components/responses/Forbidden'
+        "404":
+          $ref: '#/components/responses/NotFound'
+
+    patch:
+      operationId: updateWorkingTimeNotice
+      tags:
+        - Working Time Notice
+      summary: Update a Working Time Notice
+      description: >
+        Updates the Working Time Notice with the fields present in the request body. Fields that are omitted stay
+        unchanged. The user of a notice cannot be changed. Notices created from an approved notice request can only
+        be changed through their request. Requires the Working Time Notices feature.
+      parameters:
+        - name: id
+          in: path
+          description: ID of the Working Time Notice.
+          required: true
+          example: 074e7048-9097-11eb-a8b3-0242ac130003
+          schema:
+            type: string
+      requestBody:
+        description: Working Time Notice entity
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkingTimeNoticeUpdate'
+      responses:
+        "200":
+          description: The updated Working Time Notice.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkingTimeNotice'
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "403":
+          $ref: '#/components/responses/Forbidden'
+        "404":
+          $ref: '#/components/responses/NotFound'
+        "409":
+          $ref: '#/components/responses/Conflict'
+        "422":
+          $ref: '#/components/responses/UnprocessableContent'
+
+    delete:
+      operationId: deleteWorkingTimeNotice
+      tags:
+        - Working Time Notice
+      summary: Delete a Working Time Notice
+      description: >
+        Deletes the Working Time Notice. Notices created from an approved notice request can only be deleted through
+        their request. Requires the Working Time Notices feature.
+      parameters:
+        - name: id
+          in: path
+          description: ID of the Working Time Notice.
+          required: true
+          example: 074e7048-9097-11eb-a8b3-0242ac130003
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted. No content is returned.
+        "403":
+          $ref: '#/components/responses/Forbidden'
+        "404":
+          $ref: '#/components/responses/NotFound'
+        "409":
+          $ref: '#/components/responses/Conflict'
+        "422":
+          $ref: '#/components/responses/UnprocessableContent'
+
   /working-time-types:
     get:
       operationId: fetchWorkingTimeTypes
@@ -4077,13 +4315,24 @@ paths:
             type: boolean
         - name: recording_modes
           in: query
-          description: filter entries bAWS on their RecordingMode
+          description: >-
+            Only return entries whose `recording_mode_user` is one of these values.
           required: false
           example: ''
           schema:
             type: array
             items:
               $ref: '#/components/schemas/RecordingModeUser'
+        - name: notice_modes
+          in: query
+          description: >-
+            Only return entries whose `notice_mode_user` is one of these values.
+          required: false
+          example: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/NoticeModeUser'
         - name: page_token
           in: query
           description: Token identifying the page to return. Take it from the 'next_page_token' field of the previous response.
@@ -4628,6 +4877,12 @@ components:
       description: RFC 3339 date (ISO-8601)
       format: date
       example: 2021-07-16
+
+    LocalDateTime:
+      type: string
+      description: ISO 8601 date and time without offset (YYYY-MM-DDThh:mm:ss)
+      pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$
+      example: 2021-07-16T00:00:00
 
     MonthDay:
       type: string
@@ -7334,6 +7589,102 @@ components:
             - working_time_type_id
         - $ref: '#/components/schemas/WorkingTimeDateSpanUpdate'
 
+    WorkingTimeNotice:
+      type: object
+      description: >-
+        Announces that `user` spends the days from `start` to `end` on `working_time_type`. Notices always cover whole
+        days: `start` is the beginning of the first day and `end` the beginning of the day after the last day, both at
+        00:00 in the user's local time.
+      properties:
+        id:
+          description: Unique identifier. Treat it as an opaque string.
+          type: string
+        start:
+          description: Beginning of the first day of the notice, always at 00:00.
+          allOf:
+            - $ref: '#/components/schemas/LocalDateTime'
+        end:
+          description: Beginning of the day after the last day of the notice (exclusive), always at 00:00.
+          allOf:
+            - $ref: '#/components/schemas/LocalDateTime'
+        notes:
+          type: string
+          nullable: true
+        user:
+          $ref: '#/components/schemas/UserPartial'
+        working_time_type:
+          $ref: '#/components/schemas/WorkingTimeTypePartial'
+        last_modified:
+          description: >
+            Read-only. Automatically updated when the entity is persisted.
+            RFC 3339 date-time (ISO-8601)
+          allOf:
+            - $ref: '#/components/schemas/DateTime'
+        last_modified_by:
+          description: >
+            Read-only. The User who last modified the entry, or null if the change was not made
+            in a user context.
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/UserPartial'
+      required:
+        - id
+        - start
+        - end
+        - notes
+        - user
+        - working_time_type
+        - last_modified
+        - last_modified_by
+
+    WorkingTimeNoticePage:
+      allOf:
+        - $ref: '#/components/schemas/PagingInformation'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/WorkingTimeNotice'
+          required:
+            - data
+
+    WorkingTimeNoticesSortColumn:
+      type: string
+      description: Sort property for Working Time Notices.
+      enum:
+        - start
+
+    WorkingTimeNoticeUpdate:
+      type: object
+      properties:
+        start:
+          description: Beginning of the first day of the notice, must be at 00:00.
+          allOf:
+            - $ref: '#/components/schemas/LocalDateTime'
+        end:
+          description: Beginning of the day after the last day of the notice (exclusive), must be at 00:00 and after `start`.
+          allOf:
+            - $ref: '#/components/schemas/LocalDateTime'
+        notes:
+          type: string
+          nullable: true
+        working_time_type_id:
+          type: string
+
+    WorkingTimeNoticeCreate:
+      allOf:
+        - type: object
+          properties:
+            user_id:
+              type: string
+          required:
+            - start
+            - end
+            - user_id
+            - working_time_type_id
+        - $ref: '#/components/schemas/WorkingTimeNoticeUpdate'
+
     WorkingTimeTypePartial:
       type: object
       properties:
@@ -7356,6 +7707,8 @@ components:
         A working time type. `category` and `sub_category` place it in the classification, `edit_unit` decides
         whether it is recorded by time or by day, and `requires_substitute` governs how it is recorded.
         `requires_substitute` is omitted unless the Substitutes feature is available; omission does not mean false.
+        `notice_mode_user` is omitted unless the Working Time Notices feature is available; omission does not mean
+        `not_applicable`.
       type: object
       properties:
         id:
@@ -7382,14 +7735,21 @@ components:
           allOf:
             - $ref: '#/components/schemas/WorkingTimeTypeSubCategory'
         recording_mode_user:
-          description: > 
-            Specifies how the user can record this working time type.
+          description: >
+            Specifies how the user can record this working time type. Returns the mode that currently applies: when
+            working time requests are not available or disabled, a working time type configured as `by_request` is
+            returned as `not_allowed`.
           allOf:
             - $ref: '#/components/schemas/RecordingModeUser'
         archived:
           type: boolean
         requires_substitute:
           type: boolean
+        notice_mode_user:
+          description: >
+            Specifies how the user can enter working time notices for this working time type.
+          allOf:
+            - $ref: '#/components/schemas/NoticeModeUser'
       required:
         - id
         - name
@@ -7437,6 +7797,23 @@ components:
       enum:
         - not_allowed
         - allowed
+        - by_request
+
+    NoticeModeUser:
+      description: |-
+        Whether a Working Time Type uses working time notices and who may enter them.
+
+        - `not_applicable`: the Working Time Type does not use notices.
+        - `allowed`: Users may enter notices for themselves.
+        - `not_allowed`: only team leaders or administrators may enter notices.
+        - `by_request`: Users request the notice, and it is created once the request is approved. Notice requests are not yet supported through the API.
+
+        Returns the mode that currently applies: when working time requests are not available or disabled, a Working Time Type configured as `by_request` is returned as `not_allowed`.
+      type: string
+      enum:
+        - not_applicable
+        - allowed
+        - not_allowed
         - by_request
 
     WorkingTimeTypesPage:

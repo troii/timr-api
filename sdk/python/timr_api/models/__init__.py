@@ -69,6 +69,7 @@ from timr_api.models.location import Location
 from timr_api.models.location_create import LocationCreate
 from timr_api.models.location_update import LocationUpdate
 from timr_api.models.normal_working_times import NormalWorkingTimes
+from timr_api.models.notice_mode_user import NoticeModeUser
 from timr_api.models.overtime_surcharge_account import OvertimeSurchargeAccount
 from timr_api.models.overtime_surcharge_accounts import OvertimeSurchargeAccounts
 from timr_api.models.overtime_surcharge_rule import OvertimeSurchargeRule
@@ -141,6 +142,11 @@ from timr_api.models.working_time_date_span_page import WorkingTimeDateSpanPage
 from timr_api.models.working_time_date_span_partial import WorkingTimeDateSpanPartial
 from timr_api.models.working_time_date_span_update import WorkingTimeDateSpanUpdate
 from timr_api.models.working_time_date_spans_sort_column import WorkingTimeDateSpansSortColumn
+from timr_api.models.working_time_notice import WorkingTimeNotice
+from timr_api.models.working_time_notice_create import WorkingTimeNoticeCreate
+from timr_api.models.working_time_notice_page import WorkingTimeNoticePage
+from timr_api.models.working_time_notice_update import WorkingTimeNoticeUpdate
+from timr_api.models.working_time_notices_sort_column import WorkingTimeNoticesSortColumn
 from timr_api.models.working_time_rules import WorkingTimeRules
 from timr_api.models.working_time_status import WorkingTimeStatus
 from timr_api.models.working_time_type import WorkingTimeType

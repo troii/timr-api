@@ -12,6 +12,13 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { NoticeModeUser } from './NoticeModeUser.js';
+import {
+    NoticeModeUserFromJSON,
+    NoticeModeUserFromJSONTyped,
+    NoticeModeUserToJSON,
+    NoticeModeUserToJSONTyped,
+} from './NoticeModeUser.js';
 import type { DurationUnit } from './DurationUnit.js';
 import {
     DurationUnitFromJSON,
@@ -42,7 +49,7 @@ import {
 } from './WorkingTimeTypeSubCategory.js';
 
 /**
- * A working time type. `category` and `sub_category` place it in the classification, `edit_unit` decides whether it is recorded by time or by day, and `requires_substitute` governs how it is recorded. `requires_substitute` is omitted unless the Substitutes feature is available; omission does not mean false.
+ * A working time type. `category` and `sub_category` place it in the classification, `edit_unit` decides whether it is recorded by time or by day, and `requires_substitute` governs how it is recorded. `requires_substitute` is omitted unless the Substitutes feature is available; omission does not mean false. `notice_mode_user` is omitted unless the Working Time Notices feature is available; omission does not mean `not_applicable`.
  * @export
  * @interface WorkingTimeType
  */
@@ -80,7 +87,7 @@ export interface WorkingTimeType {
      */
     subCategory: WorkingTimeTypeSubCategory | null;
     /**
-     * Specifies how the user can record this working time type.
+     * Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as `by_request` is returned as `not_allowed`.
      * 
      */
     recordingModeUser: RecordingModeUser;
@@ -92,6 +99,11 @@ export interface WorkingTimeType {
      * 
      */
     requiresSubstitute?: boolean;
+    /**
+     * Specifies how the user can enter working time notices for this working time type.
+     * 
+     */
+    noticeModeUser?: NoticeModeUser;
 }
 
 
@@ -134,6 +146,7 @@ export function WorkingTimeTypeFromJSONTyped(json: any, ignoreDiscriminator: boo
         'recordingModeUser': RecordingModeUserFromJSON(json['recording_mode_user']),
         'archived': json['archived'],
         'requiresSubstitute': json['requires_substitute'] == null ? undefined : json['requires_substitute'],
+        'noticeModeUser': json['notice_mode_user'] == null ? undefined : NoticeModeUserFromJSON(json['notice_mode_user']),
     };
 }
 
@@ -159,6 +172,7 @@ export function WorkingTimeTypeToJSONTyped(value?: WorkingTimeType | null, ignor
         'recording_mode_user': RecordingModeUserToJSON(value['recordingModeUser']),
         'archived': value['archived'],
         'requires_substitute': value['requiresSubstitute'],
+        'notice_mode_user': NoticeModeUserToJSON(value['noticeModeUser']),
     };
 }
 

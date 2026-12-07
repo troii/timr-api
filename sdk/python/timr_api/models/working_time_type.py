@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from timr_api.models.duration_unit import DurationUnit
+from timr_api.models.notice_mode_user import NoticeModeUser
 from timr_api.models.recording_mode_user import RecordingModeUser
 from timr_api.models.working_time_type_category import WorkingTimeTypeCategory
 from timr_api.models.working_time_type_sub_category import WorkingTimeTypeSubCategory
@@ -29,7 +30,7 @@ from pydantic_core import to_jsonable_python
 
 class WorkingTimeType(BaseModel):
     """
-    A working time type. `category` and `sub_category` place it in the classification, `edit_unit` decides whether it is recorded by time or by day, and `requires_substitute` governs how it is recorded. `requires_substitute` is omitted unless the Substitutes feature is available; omission does not mean false.
+    A working time type. `category` and `sub_category` place it in the classification, `edit_unit` decides whether it is recorded by time or by day, and `requires_substitute` governs how it is recorded. `requires_substitute` is omitted unless the Substitutes feature is available; omission does not mean false. `notice_mode_user` is omitted unless the Working Time Notices feature is available; omission does not mean `not_applicable`.
     """ # noqa: E501
     id: StrictStr = Field(description="Unique identifier. Treat it as an opaque string.")
     name: StrictStr
@@ -39,10 +40,11 @@ class WorkingTimeType(BaseModel):
     edit_unit: DurationUnit
     category: WorkingTimeTypeCategory
     sub_category: Optional[WorkingTimeTypeSubCategory]
-    recording_mode_user: RecordingModeUser = Field(description="Specifies how the user can record this working time type. ")
+    recording_mode_user: RecordingModeUser = Field(description="Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as `by_request` is returned as `not_allowed`. ")
     archived: StrictBool
     requires_substitute: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["id", "name", "short_name", "description", "external_id", "edit_unit", "category", "sub_category", "recording_mode_user", "archived", "requires_substitute"]
+    notice_mode_user: Optional[NoticeModeUser] = Field(default=None, description="Specifies how the user can enter working time notices for this working time type. ")
+    __properties: ClassVar[List[str]] = ["id", "name", "short_name", "description", "external_id", "edit_unit", "category", "sub_category", "recording_mode_user", "archived", "requires_substitute", "notice_mode_user"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,7 +127,8 @@ class WorkingTimeType(BaseModel):
             "sub_category": obj.get("sub_category"),
             "recording_mode_user": obj.get("recording_mode_user"),
             "archived": obj.get("archived"),
-            "requires_substitute": obj.get("requires_substitute")
+            "requires_substitute": obj.get("requires_substitute"),
+            "notice_mode_user": obj.get("notice_mode_user")
         })
         return _obj
 

@@ -36,6 +36,7 @@ __all__ = [
     "WorkScheduleModelApi",
     "WorkingTimeApi",
     "WorkingTimeDateSpanApi",
+    "WorkingTimeNoticeApi",
     "WorkingTimeTypeApi",
     "ApiResponse",
     "ApiClient",
@@ -102,6 +103,7 @@ __all__ = [
     "LocationCreate",
     "LocationUpdate",
     "NormalWorkingTimes",
+    "NoticeModeUser",
     "OvertimeSurchargeAccount",
     "OvertimeSurchargeAccounts",
     "OvertimeSurchargeRule",
@@ -174,6 +176,11 @@ __all__ = [
     "WorkingTimeDateSpanPartial",
     "WorkingTimeDateSpanUpdate",
     "WorkingTimeDateSpansSortColumn",
+    "WorkingTimeNotice",
+    "WorkingTimeNoticeCreate",
+    "WorkingTimeNoticePage",
+    "WorkingTimeNoticeUpdate",
+    "WorkingTimeNoticesSortColumn",
     "WorkingTimeRules",
     "WorkingTimeStatus",
     "WorkingTimeType",
@@ -207,6 +214,7 @@ from timr_api.api.user_api import UserApi as UserApi
 from timr_api.api.work_schedule_model_api import WorkScheduleModelApi as WorkScheduleModelApi
 from timr_api.api.working_time_api import WorkingTimeApi as WorkingTimeApi
 from timr_api.api.working_time_date_span_api import WorkingTimeDateSpanApi as WorkingTimeDateSpanApi
+from timr_api.api.working_time_notice_api import WorkingTimeNoticeApi as WorkingTimeNoticeApi
 from timr_api.api.working_time_type_api import WorkingTimeTypeApi as WorkingTimeTypeApi
 
 # import ApiClient
@@ -277,6 +285,7 @@ from timr_api.models.location import Location as Location
 from timr_api.models.location_create import LocationCreate as LocationCreate
 from timr_api.models.location_update import LocationUpdate as LocationUpdate
 from timr_api.models.normal_working_times import NormalWorkingTimes as NormalWorkingTimes
+from timr_api.models.notice_mode_user import NoticeModeUser as NoticeModeUser
 from timr_api.models.overtime_surcharge_account import OvertimeSurchargeAccount as OvertimeSurchargeAccount
 from timr_api.models.overtime_surcharge_accounts import OvertimeSurchargeAccounts as OvertimeSurchargeAccounts
 from timr_api.models.overtime_surcharge_rule import OvertimeSurchargeRule as OvertimeSurchargeRule
@@ -349,6 +358,11 @@ from timr_api.models.working_time_date_span_page import WorkingTimeDateSpanPage 
 from timr_api.models.working_time_date_span_partial import WorkingTimeDateSpanPartial as WorkingTimeDateSpanPartial
 from timr_api.models.working_time_date_span_update import WorkingTimeDateSpanUpdate as WorkingTimeDateSpanUpdate
 from timr_api.models.working_time_date_spans_sort_column import WorkingTimeDateSpansSortColumn as WorkingTimeDateSpansSortColumn
+from timr_api.models.working_time_notice import WorkingTimeNotice as WorkingTimeNotice
+from timr_api.models.working_time_notice_create import WorkingTimeNoticeCreate as WorkingTimeNoticeCreate
+from timr_api.models.working_time_notice_page import WorkingTimeNoticePage as WorkingTimeNoticePage
+from timr_api.models.working_time_notice_update import WorkingTimeNoticeUpdate as WorkingTimeNoticeUpdate
+from timr_api.models.working_time_notices_sort_column import WorkingTimeNoticesSortColumn as WorkingTimeNoticesSortColumn
 from timr_api.models.working_time_rules import WorkingTimeRules as WorkingTimeRules
 from timr_api.models.working_time_status import WorkingTimeStatus as WorkingTimeStatus
 from timr_api.models.working_time_type import WorkingTimeType as WorkingTimeType

@@ -29,6 +29,7 @@ import okhttp3.HttpUrl
 
 import com.timr.api.models.DurationUnit
 import com.timr.api.models.Error
+import com.timr.api.models.NoticeModeUser
 import com.timr.api.models.RecordingModeUser
 import com.timr.api.models.SortDirection
 import com.timr.api.models.WorkingTimeType
@@ -145,7 +146,8 @@ open class WorkingTimeTypeApi(basePath: kotlin.String = defaultBasePath, client:
      * @param subCategories filter by WorkingTimeTypeSubCategory (optional)
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit (optional)
      * @param archived Only return entries that are archived (true) or not archived (false). (optional)
-     * @param recordingModes filter entries bAWS on their RecordingMode (optional)
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      * @param sortDirection Direction to sort the entries in. (optional)
@@ -159,8 +161,8 @@ open class WorkingTimeTypeApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    suspend fun fetchWorkingTimeTypes(name: kotlin.String? = null, shortName: kotlin.String? = null, description: kotlin.String? = null, categories: kotlin.collections.List<WorkingTimeTypeCategory>? = null, subCategories: kotlin.collections.List<WorkingTimeTypeSubCategory>? = null, editUnits: kotlin.collections.List<DurationUnit>? = null, archived: kotlin.Boolean? = null, recordingModes: kotlin.collections.List<RecordingModeUser>? = null, pageToken: kotlin.String? = null, limit: kotlin.Int? = 20, sortDirection: SortDirection? = null, sortBy: WorkingTimeTypesSortColumn? = null) : WorkingTimeTypesPage = withContext(Dispatchers.IO) {
-        val localVarResponse = fetchWorkingTimeTypesWithHttpInfo(name = name, shortName = shortName, description = description, categories = categories, subCategories = subCategories, editUnits = editUnits, archived = archived, recordingModes = recordingModes, pageToken = pageToken, limit = limit, sortDirection = sortDirection, sortBy = sortBy)
+    suspend fun fetchWorkingTimeTypes(name: kotlin.String? = null, shortName: kotlin.String? = null, description: kotlin.String? = null, categories: kotlin.collections.List<WorkingTimeTypeCategory>? = null, subCategories: kotlin.collections.List<WorkingTimeTypeSubCategory>? = null, editUnits: kotlin.collections.List<DurationUnit>? = null, archived: kotlin.Boolean? = null, recordingModes: kotlin.collections.List<RecordingModeUser>? = null, noticeModes: kotlin.collections.List<NoticeModeUser>? = null, pageToken: kotlin.String? = null, limit: kotlin.Int? = 20, sortDirection: SortDirection? = null, sortBy: WorkingTimeTypesSortColumn? = null) : WorkingTimeTypesPage = withContext(Dispatchers.IO) {
+        val localVarResponse = fetchWorkingTimeTypesWithHttpInfo(name = name, shortName = shortName, description = description, categories = categories, subCategories = subCategories, editUnits = editUnits, archived = archived, recordingModes = recordingModes, noticeModes = noticeModes, pageToken = pageToken, limit = limit, sortDirection = sortDirection, sortBy = sortBy)
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorkingTimeTypesPage
@@ -188,7 +190,8 @@ open class WorkingTimeTypeApi(basePath: kotlin.String = defaultBasePath, client:
      * @param subCategories filter by WorkingTimeTypeSubCategory (optional)
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit (optional)
      * @param archived Only return entries that are archived (true) or not archived (false). (optional)
-     * @param recordingModes filter entries bAWS on their RecordingMode (optional)
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      * @param sortDirection Direction to sort the entries in. (optional)
@@ -199,8 +202,8 @@ open class WorkingTimeTypeApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    suspend fun fetchWorkingTimeTypesWithHttpInfo(name: kotlin.String?, shortName: kotlin.String?, description: kotlin.String?, categories: kotlin.collections.List<WorkingTimeTypeCategory>?, subCategories: kotlin.collections.List<WorkingTimeTypeSubCategory>?, editUnits: kotlin.collections.List<DurationUnit>?, archived: kotlin.Boolean?, recordingModes: kotlin.collections.List<RecordingModeUser>?, pageToken: kotlin.String?, limit: kotlin.Int?, sortDirection: SortDirection?, sortBy: WorkingTimeTypesSortColumn?) : ApiResponse<WorkingTimeTypesPage?> = withContext(Dispatchers.IO) {
-        val localVariableConfig = fetchWorkingTimeTypesRequestConfig(name = name, shortName = shortName, description = description, categories = categories, subCategories = subCategories, editUnits = editUnits, archived = archived, recordingModes = recordingModes, pageToken = pageToken, limit = limit, sortDirection = sortDirection, sortBy = sortBy)
+    suspend fun fetchWorkingTimeTypesWithHttpInfo(name: kotlin.String?, shortName: kotlin.String?, description: kotlin.String?, categories: kotlin.collections.List<WorkingTimeTypeCategory>?, subCategories: kotlin.collections.List<WorkingTimeTypeSubCategory>?, editUnits: kotlin.collections.List<DurationUnit>?, archived: kotlin.Boolean?, recordingModes: kotlin.collections.List<RecordingModeUser>?, noticeModes: kotlin.collections.List<NoticeModeUser>?, pageToken: kotlin.String?, limit: kotlin.Int?, sortDirection: SortDirection?, sortBy: WorkingTimeTypesSortColumn?) : ApiResponse<WorkingTimeTypesPage?> = withContext(Dispatchers.IO) {
+        val localVariableConfig = fetchWorkingTimeTypesRequestConfig(name = name, shortName = shortName, description = description, categories = categories, subCategories = subCategories, editUnits = editUnits, archived = archived, recordingModes = recordingModes, noticeModes = noticeModes, pageToken = pageToken, limit = limit, sortDirection = sortDirection, sortBy = sortBy)
 
         return@withContext request<Unit, WorkingTimeTypesPage>(
             localVariableConfig
@@ -217,14 +220,15 @@ open class WorkingTimeTypeApi(basePath: kotlin.String = defaultBasePath, client:
      * @param subCategories filter by WorkingTimeTypeSubCategory (optional)
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit (optional)
      * @param archived Only return entries that are archived (true) or not archived (false). (optional)
-     * @param recordingModes filter entries bAWS on their RecordingMode (optional)
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      * @param sortDirection Direction to sort the entries in. (optional)
      * @param sortBy Property to sort the entries by. (optional)
      * @return RequestConfig
      */
-    fun fetchWorkingTimeTypesRequestConfig(name: kotlin.String?, shortName: kotlin.String?, description: kotlin.String?, categories: kotlin.collections.List<WorkingTimeTypeCategory>?, subCategories: kotlin.collections.List<WorkingTimeTypeSubCategory>?, editUnits: kotlin.collections.List<DurationUnit>?, archived: kotlin.Boolean?, recordingModes: kotlin.collections.List<RecordingModeUser>?, pageToken: kotlin.String?, limit: kotlin.Int?, sortDirection: SortDirection?, sortBy: WorkingTimeTypesSortColumn?) : RequestConfig<Unit> {
+    fun fetchWorkingTimeTypesRequestConfig(name: kotlin.String?, shortName: kotlin.String?, description: kotlin.String?, categories: kotlin.collections.List<WorkingTimeTypeCategory>?, subCategories: kotlin.collections.List<WorkingTimeTypeSubCategory>?, editUnits: kotlin.collections.List<DurationUnit>?, archived: kotlin.Boolean?, recordingModes: kotlin.collections.List<RecordingModeUser>?, noticeModes: kotlin.collections.List<NoticeModeUser>?, pageToken: kotlin.String?, limit: kotlin.Int?, sortDirection: SortDirection?, sortBy: WorkingTimeTypesSortColumn?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -251,6 +255,9 @@ open class WorkingTimeTypeApi(basePath: kotlin.String = defaultBasePath, client:
                 }
                 if (recordingModes != null) {
                     put("recording_modes", toMultiValue(recordingModes.toList(), "multi"))
+                }
+                if (noticeModes != null) {
+                    put("notice_modes", toMultiValue(noticeModes.toList(), "multi"))
                 }
                 if (pageToken != null) {
                     put("page_token", listOf(pageToken.toString()))

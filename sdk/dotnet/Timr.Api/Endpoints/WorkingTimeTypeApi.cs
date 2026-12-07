@@ -75,14 +75,15 @@ namespace Timr.Api.Endpoints
         /// <param name="subCategories">filter by WorkingTimeTypeSubCategory (optional)</param>
         /// <param name="editUnits">filter by WorkingTimeType&#39;s DurationUnit (optional)</param>
         /// <param name="archived">Only return entries that are archived (true) or not archived (false). (optional)</param>
-        /// <param name="recordingModes">filter entries bAWS on their RecordingMode (optional)</param>
+        /// <param name="recordingModes">Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)</param>
+        /// <param name="noticeModes">Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)</param>
         /// <param name="pageToken">Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)</param>
         /// <param name="limit">Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)</param>
         /// <param name="sortDirection">Direction to sort the entries in. (optional)</param>
         /// <param name="sortBy">Property to sort the entries by. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IFetchWorkingTimeTypesApiResponse"/>&gt;</returns>
-        Task<IFetchWorkingTimeTypesApiResponse> FetchWorkingTimeTypesAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IFetchWorkingTimeTypesApiResponse> FetchWorkingTimeTypesAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<List<NoticeModeUser>> noticeModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Working Time Types
@@ -97,14 +98,15 @@ namespace Timr.Api.Endpoints
         /// <param name="subCategories">filter by WorkingTimeTypeSubCategory (optional)</param>
         /// <param name="editUnits">filter by WorkingTimeType&#39;s DurationUnit (optional)</param>
         /// <param name="archived">Only return entries that are archived (true) or not archived (false). (optional)</param>
-        /// <param name="recordingModes">filter entries bAWS on their RecordingMode (optional)</param>
+        /// <param name="recordingModes">Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)</param>
+        /// <param name="noticeModes">Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)</param>
         /// <param name="pageToken">Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)</param>
         /// <param name="limit">Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)</param>
         /// <param name="sortDirection">Direction to sort the entries in. (optional)</param>
         /// <param name="sortBy">Property to sort the entries by. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IFetchWorkingTimeTypesApiResponse"/>?&gt;</returns>
-        Task<IFetchWorkingTimeTypesApiResponse?> FetchWorkingTimeTypesOrDefaultAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IFetchWorkingTimeTypesApiResponse?> FetchWorkingTimeTypesOrDefaultAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<List<NoticeModeUser>> noticeModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a Working Time Type
@@ -685,7 +687,7 @@ namespace Timr.Api.Endpoints
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatFetchWorkingTimeTypes(ref Option<string> name, ref Option<string> shortName, ref Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, ref Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, ref Option<string> pageToken, ref Option<int> limit, ref Option<SortDirection> sortDirection, ref Option<WorkingTimeTypesSortColumn> sortBy);
+        partial void FormatFetchWorkingTimeTypes(ref Option<string> name, ref Option<string> shortName, ref Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, ref Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<List<NoticeModeUser>> noticeModes, ref Option<string> pageToken, ref Option<int> limit, ref Option<SortDirection> sortDirection, ref Option<WorkingTimeTypesSortColumn> sortBy);
 
         /// <summary>
         /// Validates the request parameters
@@ -697,9 +699,10 @@ namespace Timr.Api.Endpoints
         /// <param name="subCategories"></param>
         /// <param name="editUnits"></param>
         /// <param name="recordingModes"></param>
+        /// <param name="noticeModes"></param>
         /// <param name="pageToken"></param>
         /// <returns></returns>
-        private void ValidateFetchWorkingTimeTypes(Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<List<RecordingModeUser>> recordingModes, Option<string> pageToken)
+        private void ValidateFetchWorkingTimeTypes(Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<List<RecordingModeUser>> recordingModes, Option<List<NoticeModeUser>> noticeModes, Option<string> pageToken)
         {
             if (name.IsSet && name.Value == null)
                 throw new ArgumentNullException(nameof(name));
@@ -722,6 +725,9 @@ namespace Timr.Api.Endpoints
             if (recordingModes.IsSet && recordingModes.Value == null)
                 throw new ArgumentNullException(nameof(recordingModes));
 
+            if (noticeModes.IsSet && noticeModes.Value == null)
+                throw new ArgumentNullException(nameof(noticeModes));
+
             if (pageToken.IsSet && pageToken.Value == null)
                 throw new ArgumentNullException(nameof(pageToken));
         }
@@ -738,14 +744,15 @@ namespace Timr.Api.Endpoints
         /// <param name="editUnits"></param>
         /// <param name="archived"></param>
         /// <param name="recordingModes"></param>
+        /// <param name="noticeModes"></param>
         /// <param name="pageToken"></param>
         /// <param name="limit"></param>
         /// <param name="sortDirection"></param>
         /// <param name="sortBy"></param>
-        private void AfterFetchWorkingTimeTypesDefaultImplementation(IFetchWorkingTimeTypesApiResponse apiResponseLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy)
+        private void AfterFetchWorkingTimeTypesDefaultImplementation(IFetchWorkingTimeTypesApiResponse apiResponseLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<List<NoticeModeUser>> noticeModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy)
         {
             bool suppressDefaultLog = false;
-            AfterFetchWorkingTimeTypes(ref suppressDefaultLog, apiResponseLocalVar, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy);
+            AfterFetchWorkingTimeTypes(ref suppressDefaultLog, apiResponseLocalVar, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -763,11 +770,12 @@ namespace Timr.Api.Endpoints
         /// <param name="editUnits"></param>
         /// <param name="archived"></param>
         /// <param name="recordingModes"></param>
+        /// <param name="noticeModes"></param>
         /// <param name="pageToken"></param>
         /// <param name="limit"></param>
         /// <param name="sortDirection"></param>
         /// <param name="sortBy"></param>
-        partial void AfterFetchWorkingTimeTypes(ref bool suppressDefaultLog, IFetchWorkingTimeTypesApiResponse apiResponseLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy);
+        partial void AfterFetchWorkingTimeTypes(ref bool suppressDefaultLog, IFetchWorkingTimeTypesApiResponse apiResponseLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<List<NoticeModeUser>> noticeModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -783,14 +791,15 @@ namespace Timr.Api.Endpoints
         /// <param name="editUnits"></param>
         /// <param name="archived"></param>
         /// <param name="recordingModes"></param>
+        /// <param name="noticeModes"></param>
         /// <param name="pageToken"></param>
         /// <param name="limit"></param>
         /// <param name="sortDirection"></param>
         /// <param name="sortBy"></param>
-        private void OnErrorFetchWorkingTimeTypesDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy)
+        private void OnErrorFetchWorkingTimeTypesDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<List<NoticeModeUser>> noticeModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorFetchWorkingTimeTypes(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy);
+            OnErrorFetchWorkingTimeTypes(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -810,11 +819,12 @@ namespace Timr.Api.Endpoints
         /// <param name="editUnits"></param>
         /// <param name="archived"></param>
         /// <param name="recordingModes"></param>
+        /// <param name="noticeModes"></param>
         /// <param name="pageToken"></param>
         /// <param name="limit"></param>
         /// <param name="sortDirection"></param>
         /// <param name="sortBy"></param>
-        partial void OnErrorFetchWorkingTimeTypes(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy);
+        partial void OnErrorFetchWorkingTimeTypes(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> name, Option<string> shortName, Option<string> description, Option<List<WorkingTimeTypeCategory>> categories, Option<List<WorkingTimeTypeSubCategory>> subCategories, Option<List<DurationUnit>> editUnits, Option<bool> archived, Option<List<RecordingModeUser>> recordingModes, Option<List<NoticeModeUser>> noticeModes, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<WorkingTimeTypesSortColumn> sortBy);
 
         /// <summary>
         /// List Working Time Types Lists the Working Time Types the authenticated user or API token can access.
@@ -826,18 +836,19 @@ namespace Timr.Api.Endpoints
         /// <param name="subCategories">filter by WorkingTimeTypeSubCategory (optional)</param>
         /// <param name="editUnits">filter by WorkingTimeType&#39;s DurationUnit (optional)</param>
         /// <param name="archived">Only return entries that are archived (true) or not archived (false). (optional)</param>
-        /// <param name="recordingModes">filter entries bAWS on their RecordingMode (optional)</param>
+        /// <param name="recordingModes">Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)</param>
+        /// <param name="noticeModes">Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)</param>
         /// <param name="pageToken">Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)</param>
         /// <param name="limit">Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)</param>
         /// <param name="sortDirection">Direction to sort the entries in. (optional)</param>
         /// <param name="sortBy">Property to sort the entries by. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IFetchWorkingTimeTypesApiResponse"/>&gt;</returns>
-        public async Task<IFetchWorkingTimeTypesApiResponse?> FetchWorkingTimeTypesOrDefaultAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IFetchWorkingTimeTypesApiResponse?> FetchWorkingTimeTypesOrDefaultAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<List<NoticeModeUser>> noticeModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await FetchWorkingTimeTypesAsync(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy, cancellationToken).ConfigureAwait(false);
+                return await FetchWorkingTimeTypesAsync(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -856,22 +867,23 @@ namespace Timr.Api.Endpoints
         /// <param name="subCategories">filter by WorkingTimeTypeSubCategory (optional)</param>
         /// <param name="editUnits">filter by WorkingTimeType&#39;s DurationUnit (optional)</param>
         /// <param name="archived">Only return entries that are archived (true) or not archived (false). (optional)</param>
-        /// <param name="recordingModes">filter entries bAWS on their RecordingMode (optional)</param>
+        /// <param name="recordingModes">Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)</param>
+        /// <param name="noticeModes">Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)</param>
         /// <param name="pageToken">Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)</param>
         /// <param name="limit">Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)</param>
         /// <param name="sortDirection">Direction to sort the entries in. (optional)</param>
         /// <param name="sortBy">Property to sort the entries by. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IFetchWorkingTimeTypesApiResponse"/>&gt;</returns>
-        public async Task<IFetchWorkingTimeTypesApiResponse> FetchWorkingTimeTypesAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IFetchWorkingTimeTypesApiResponse> FetchWorkingTimeTypesAsync(Option<string> name = default, Option<string> shortName = default, Option<string> description = default, Option<List<WorkingTimeTypeCategory>> categories = default, Option<List<WorkingTimeTypeSubCategory>> subCategories = default, Option<List<DurationUnit>> editUnits = default, Option<bool> archived = default, Option<List<RecordingModeUser>> recordingModes = default, Option<List<NoticeModeUser>> noticeModes = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<WorkingTimeTypesSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateFetchWorkingTimeTypes(name, shortName, description, categories, subCategories, editUnits, recordingModes, pageToken);
+                ValidateFetchWorkingTimeTypes(name, shortName, description, categories, subCategories, editUnits, recordingModes, noticeModes, pageToken);
 
-                FormatFetchWorkingTimeTypes(ref name, ref shortName, ref description, categories, subCategories, editUnits, ref archived, recordingModes, ref pageToken, ref limit, ref sortDirection, ref sortBy);
+                FormatFetchWorkingTimeTypes(ref name, ref shortName, ref description, categories, subCategories, editUnits, ref archived, recordingModes, noticeModes, ref pageToken, ref limit, ref sortDirection, ref sortBy);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -907,6 +919,9 @@ namespace Timr.Api.Endpoints
 
                     if (recordingModes.IsSet)
                         parseQueryStringLocalVar["recording_modes"] = ClientUtils.ParameterToString(recordingModes.Value);
+
+                    if (noticeModes.IsSet)
+                        parseQueryStringLocalVar["notice_modes"] = ClientUtils.ParameterToString(noticeModes.Value);
 
                     if (pageToken.IsSet)
                         parseQueryStringLocalVar["page_token"] = ClientUtils.ParameterToString(pageToken.Value);
@@ -964,7 +979,7 @@ namespace Timr.Api.Endpoints
                             }
                         }
 
-                        AfterFetchWorkingTimeTypesDefaultImplementation(apiResponseLocalVar, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy);
+                        AfterFetchWorkingTimeTypesDefaultImplementation(apiResponseLocalVar, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy);
 
                         Events.ExecuteOnFetchWorkingTimeTypes(apiResponseLocalVar);
 
@@ -978,7 +993,7 @@ namespace Timr.Api.Endpoints
             }
             catch(Exception e)
             {
-                OnErrorFetchWorkingTimeTypesDefaultImplementation(e, "/working-time-types", uriBuilderLocalVar.Path, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy);
+                OnErrorFetchWorkingTimeTypesDefaultImplementation(e, "/working-time-types", uriBuilderLocalVar.Path, name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy);
                 Events.ExecuteOnErrorFetchWorkingTimeTypes(e);
                 throw;
             }

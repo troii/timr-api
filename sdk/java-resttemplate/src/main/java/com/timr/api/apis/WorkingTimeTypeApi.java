@@ -5,6 +5,7 @@ import com.timr.api.BaseApi;
 
 import com.timr.api.models.DurationUnit;
 import com.timr.api.models.Error;
+import com.timr.api.models.NoticeModeUser;
 import com.timr.api.models.RecordingModeUser;
 import com.timr.api.models.SortDirection;
 import java.net.URI;
@@ -113,7 +114,8 @@ public class WorkingTimeTypeApi extends BaseApi {
      * @param subCategories filter by WorkingTimeTypeSubCategory (optional)
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit (optional)
      * @param archived Only return entries that are archived (true) or not archived (false). (optional)
-     * @param recordingModes filter entries bAWS on their RecordingMode (optional)
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      * @param sortDirection Direction to sort the entries in. (optional, default to asc)
@@ -121,8 +123,8 @@ public class WorkingTimeTypeApi extends BaseApi {
      * @return WorkingTimeTypesPage
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public WorkingTimeTypesPage fetchWorkingTimeTypes(@jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String shortName, @jakarta.annotation.Nullable String description, @jakarta.annotation.Nullable List<WorkingTimeTypeCategory> categories, @jakarta.annotation.Nullable List<WorkingTimeTypeSubCategory> subCategories, @jakarta.annotation.Nullable List<DurationUnit> editUnits, @jakarta.annotation.Nullable Boolean archived, @jakarta.annotation.Nullable List<RecordingModeUser> recordingModes, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable SortDirection sortDirection, @jakarta.annotation.Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientException {
-        return fetchWorkingTimeTypesWithHttpInfo(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy).getBody();
+    public WorkingTimeTypesPage fetchWorkingTimeTypes(@jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String shortName, @jakarta.annotation.Nullable String description, @jakarta.annotation.Nullable List<WorkingTimeTypeCategory> categories, @jakarta.annotation.Nullable List<WorkingTimeTypeSubCategory> subCategories, @jakarta.annotation.Nullable List<DurationUnit> editUnits, @jakarta.annotation.Nullable Boolean archived, @jakarta.annotation.Nullable List<RecordingModeUser> recordingModes, @jakarta.annotation.Nullable List<NoticeModeUser> noticeModes, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable SortDirection sortDirection, @jakarta.annotation.Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientException {
+        return fetchWorkingTimeTypesWithHttpInfo(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy).getBody();
     }
 
     /**
@@ -137,7 +139,8 @@ public class WorkingTimeTypeApi extends BaseApi {
      * @param subCategories filter by WorkingTimeTypeSubCategory (optional)
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit (optional)
      * @param archived Only return entries that are archived (true) or not archived (false). (optional)
-     * @param recordingModes filter entries bAWS on their RecordingMode (optional)
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values. (optional)
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values. (optional)
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response. (optional)
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      * @param sortDirection Direction to sort the entries in. (optional, default to asc)
@@ -145,7 +148,7 @@ public class WorkingTimeTypeApi extends BaseApi {
      * @return ResponseEntity&lt;WorkingTimeTypesPage&gt;
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public ResponseEntity<WorkingTimeTypesPage> fetchWorkingTimeTypesWithHttpInfo(@jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String shortName, @jakarta.annotation.Nullable String description, @jakarta.annotation.Nullable List<WorkingTimeTypeCategory> categories, @jakarta.annotation.Nullable List<WorkingTimeTypeSubCategory> subCategories, @jakarta.annotation.Nullable List<DurationUnit> editUnits, @jakarta.annotation.Nullable Boolean archived, @jakarta.annotation.Nullable List<RecordingModeUser> recordingModes, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable SortDirection sortDirection, @jakarta.annotation.Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientException {
+    public ResponseEntity<WorkingTimeTypesPage> fetchWorkingTimeTypesWithHttpInfo(@jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String shortName, @jakarta.annotation.Nullable String description, @jakarta.annotation.Nullable List<WorkingTimeTypeCategory> categories, @jakarta.annotation.Nullable List<WorkingTimeTypeSubCategory> subCategories, @jakarta.annotation.Nullable List<DurationUnit> editUnits, @jakarta.annotation.Nullable Boolean archived, @jakarta.annotation.Nullable List<RecordingModeUser> recordingModes, @jakarta.annotation.Nullable List<NoticeModeUser> noticeModes, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable SortDirection sortDirection, @jakarta.annotation.Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientException {
         
 
         final MultiValueMap<String, String> localVarQueryParams = new LinkedMultiValueMap<>();
@@ -161,6 +164,7 @@ public class WorkingTimeTypeApi extends BaseApi {
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase(Locale.ROOT)), "edit_units", editUnits));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "archived", archived));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase(Locale.ROOT)), "recording_modes", recordingModes));
+        localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase(Locale.ROOT)), "notice_modes", noticeModes));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "page_token", pageToken));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "limit", limit));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "sort_direction", sortDirection));

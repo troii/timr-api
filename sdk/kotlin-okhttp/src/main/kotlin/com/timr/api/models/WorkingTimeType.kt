@@ -24,6 +24,7 @@
 package com.timr.api.models
 
 import com.timr.api.models.DurationUnit
+import com.timr.api.models.NoticeModeUser
 import com.timr.api.models.RecordingModeUser
 import com.timr.api.models.WorkingTimeTypeCategory
 import com.timr.api.models.WorkingTimeTypeSubCategory
@@ -31,7 +32,7 @@ import com.timr.api.models.WorkingTimeTypeSubCategory
 import com.google.gson.annotations.SerializedName
 
 /**
- * A working time type. `category` and `sub_category` place it in the classification, `edit_unit` decides whether it is recorded by time or by day, and `requires_substitute` governs how it is recorded. `requires_substitute` is omitted unless the Substitutes feature is available; omission does not mean false.
+ * A working time type. `category` and `sub_category` place it in the classification, `edit_unit` decides whether it is recorded by time or by day, and `requires_substitute` governs how it is recorded. `requires_substitute` is omitted unless the Substitutes feature is available; omission does not mean false. `notice_mode_user` is omitted unless the Working Time Notices feature is available; omission does not mean `not_applicable`.
  *
  * @param id Unique identifier. Treat it as an opaque string.
  * @param name
@@ -41,9 +42,10 @@ import com.google.gson.annotations.SerializedName
  * @param editUnit
  * @param category
  * @param subCategory
- * @param recordingModeUser Specifies how the user can record this working time type. 
+ * @param recordingModeUser Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as `by_request` is returned as `not_allowed`. 
  * @param archived
  * @param requiresSubstitute
+ * @param noticeModeUser Specifies how the user can enter working time notices for this working time type. 
  */
 
 
@@ -75,7 +77,7 @@ data class WorkingTimeType (
     @SerializedName("sub_category")
     val subCategory: WorkingTimeTypeSubCategory?,
 
-    /* Specifies how the user can record this working time type.  */
+    /* Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as `by_request` is returned as `not_allowed`.  */
     @SerializedName("recording_mode_user")
     val recordingModeUser: RecordingModeUser,
 
@@ -83,7 +85,11 @@ data class WorkingTimeType (
     val archived: kotlin.Boolean,
 
     @SerializedName("requires_substitute")
-    val requiresSubstitute: kotlin.Boolean? = null
+    val requiresSubstitute: kotlin.Boolean? = null,
+
+    /* Specifies how the user can enter working time notices for this working time type.  */
+    @SerializedName("notice_mode_user")
+    val noticeModeUser: NoticeModeUser? = null
 
 ) {
 
