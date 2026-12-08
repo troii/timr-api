@@ -70,6 +70,8 @@ updates:
 
   - package-ecosystem: nuget
     directory: /sdk/dotnet
+    commit-message:
+      prefix: "chore(deps)"
     schedule:
       interval: weekly
       day: monday
@@ -88,7 +90,6 @@ updates:
     groups:
       python-sdk:
         patterns: ["*"]
-        update-types: [minor, patch]
 
   - package-ecosystem: swift
     directory: /sdk/swift
