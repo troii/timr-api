@@ -481,19 +481,19 @@ namespace Timr.Api.Model
 
             if (user.EntryDateOption.IsSet)
                 if (user.EntryDateOption.Value != null)
-                    {
-                            writer.WritePropertyName("entry_date");
-                                JsonSerializer.Serialize(writer, user.EntryDateOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("entry_date");
+                    JsonSerializer.Serialize(writer, user.EntryDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("entry_date");
 
             if (user.ResignDateOption.IsSet)
                 if (user.ResignDateOption.Value != null)
-                    {
-                            writer.WritePropertyName("resign_date");
-                                JsonSerializer.Serialize(writer, user.ResignDateOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("resign_date");
+                    JsonSerializer.Serialize(writer, user.ResignDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("resign_date");
 

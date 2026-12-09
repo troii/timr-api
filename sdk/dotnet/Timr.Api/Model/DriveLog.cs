@@ -593,9 +593,9 @@ namespace Timr.Api.Model
             writer.WriteString("id", driveLog.Id);
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, driveLog.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, driveLog.Start, jsonSerializerOptions);
+            }
 
             writer.WriteBoolean("changed", driveLog.Changed);
 
@@ -610,18 +610,18 @@ namespace Timr.Api.Model
             writer.WriteBoolean("has_track", driveLog.HasTrack);
 
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, driveLog.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, driveLog.LastModified, jsonSerializerOptions);
+            }
 
             var statusRawValue = DriveLogStatusValueConverter.ToJsonValue(driveLog.Status);
             writer.WriteString("status", statusRawValue);
 
             if (driveLog.End != null)
-                {
-                        writer.WritePropertyName("end");
-                            JsonSerializer.Serialize(writer, driveLog.End.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, driveLog.End.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("end");
 

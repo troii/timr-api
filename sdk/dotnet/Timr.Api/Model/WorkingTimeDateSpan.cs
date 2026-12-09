@@ -378,16 +378,16 @@ namespace Timr.Api.Model
             writer.WriteString("id", workingTimeDateSpan.Id);
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, workingTimeDateSpan.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, workingTimeDateSpan.Start, jsonSerializerOptions);
+            }
 
             writer.WriteBoolean("start_half_day", workingTimeDateSpan.StartHalfDay);
 
             {
-                        writer.WritePropertyName("end");
-                            JsonSerializer.Serialize(writer, workingTimeDateSpan.End, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, workingTimeDateSpan.End, jsonSerializerOptions);
+            }
 
             writer.WriteBoolean("end_half_day", workingTimeDateSpan.EndHalfDay);
 
@@ -396,9 +396,9 @@ namespace Timr.Api.Model
             writer.WritePropertyName("working_time_type");
             JsonSerializer.Serialize(writer, workingTimeDateSpan.WorkingTimeType, jsonSerializerOptions);
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, workingTimeDateSpan.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, workingTimeDateSpan.LastModified, jsonSerializerOptions);
+            }
 
             if (workingTimeDateSpan.Notes != null)
                 writer.WriteString("notes", workingTimeDateSpan.Notes);

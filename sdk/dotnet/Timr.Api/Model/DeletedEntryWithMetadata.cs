@@ -224,9 +224,9 @@ namespace Timr.Api.Model
             writer.WriteString("id", deletedEntryWithMetadata.Id);
 
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, deletedEntryWithMetadata.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, deletedEntryWithMetadata.LastModified, jsonSerializerOptions);
+            }
 
             if (deletedEntryWithMetadata.LastModifiedBy != null)
             {

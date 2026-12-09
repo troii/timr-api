@@ -764,27 +764,27 @@ namespace Timr.Api.Model
                 writer.WriteNull("description_external");
 
             if (task.StartDate != null)
-                {
-                        writer.WritePropertyName("start_date");
-                            JsonSerializer.Serialize(writer, task.StartDate.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("start_date");
+                JsonSerializer.Serialize(writer, task.StartDate.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("start_date");
 
             if (task.EndDate != null)
-                {
-                        writer.WritePropertyName("end_date");
-                            JsonSerializer.Serialize(writer, task.EndDate.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("end_date");
+                JsonSerializer.Serialize(writer, task.EndDate.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("end_date");
 
             if (task.LockDateOption.IsSet)
                 if (task.LockDateOption.Value != null)
-                    {
-                            writer.WritePropertyName("lock_date");
-                                JsonSerializer.Serialize(writer, task.LockDateOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("lock_date");
+                    JsonSerializer.Serialize(writer, task.LockDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("lock_date");
 
@@ -801,18 +801,18 @@ namespace Timr.Api.Model
                     writer.WriteNull("latest_end_time");
 
             if (task.ActiveFrom != null)
-                {
-                        writer.WritePropertyName("active_from");
-                            JsonSerializer.Serialize(writer, task.ActiveFrom.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("active_from");
+                JsonSerializer.Serialize(writer, task.ActiveFrom.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("active_from");
 
             if (task.ActiveTo != null)
-                {
-                        writer.WritePropertyName("active_to");
-                            JsonSerializer.Serialize(writer, task.ActiveTo.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("active_to");
+                JsonSerializer.Serialize(writer, task.ActiveTo.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("active_to");
 

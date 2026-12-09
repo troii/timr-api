@@ -221,10 +221,10 @@ namespace Timr.Api.Model
         public void WriteProperties(Utf8JsonWriter writer, Accounts accounts, JsonSerializerOptions jsonSerializerOptions)
         {
             if (accounts.LastBalanceDate != null)
-                {
-                        writer.WritePropertyName("last_balance_date");
-                            JsonSerializer.Serialize(writer, accounts.LastBalanceDate.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("last_balance_date");
+                JsonSerializer.Serialize(writer, accounts.LastBalanceDate.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("last_balance_date");
 

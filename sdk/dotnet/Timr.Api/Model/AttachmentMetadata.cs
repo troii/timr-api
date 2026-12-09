@@ -233,9 +233,9 @@ namespace Timr.Api.Model
             writer.WriteNumber("size", attachmentMetadata.Size);
 
             {
-                        writer.WritePropertyName("file_last_modified");
-                            JsonSerializer.Serialize(writer, attachmentMetadata.FileLastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("file_last_modified");
+                JsonSerializer.Serialize(writer, attachmentMetadata.FileLastModified, jsonSerializerOptions);
+            }
         }
     }
 }

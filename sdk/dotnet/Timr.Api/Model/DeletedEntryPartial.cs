@@ -204,9 +204,9 @@ namespace Timr.Api.Model
             writer.WriteString("id", deletedEntryPartial.Id);
 
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, deletedEntryPartial.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, deletedEntryPartial.LastModified, jsonSerializerOptions);
+            }
 
             if (deletedEntryPartial.LastModifiedBy != null)
             {

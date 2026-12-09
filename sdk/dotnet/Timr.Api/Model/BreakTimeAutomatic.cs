@@ -225,18 +225,18 @@ namespace Timr.Api.Model
             writer.WriteNumber("duration_minutes", breakTimeAutomatic.DurationMinutes);
 
             if (breakTimeAutomatic.Start != null)
-                {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, breakTimeAutomatic.Start.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, breakTimeAutomatic.Start.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("start");
 
             if (breakTimeAutomatic.End != null)
-                {
-                        writer.WritePropertyName("end");
-                            JsonSerializer.Serialize(writer, breakTimeAutomatic.End.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, breakTimeAutomatic.End.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("end");
         }

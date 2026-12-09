@@ -187,9 +187,9 @@ namespace Timr.Api.Model
             writer.WriteString("type", typeRawValue);
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, breakTimeOngoing.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, breakTimeOngoing.Start, jsonSerializerOptions);
+            }
         }
     }
 }

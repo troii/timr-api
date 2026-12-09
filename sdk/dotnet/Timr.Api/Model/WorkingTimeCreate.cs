@@ -390,9 +390,9 @@ namespace Timr.Api.Model
                 throw new JsonException("Cannot write null property WorkingTimeCreate.BreakTimes to non-nullable JSON property 'break_times'.");
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, workingTimeCreate.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, workingTimeCreate.Start, jsonSerializerOptions);
+            }
 
             writer.WriteBoolean("changed", workingTimeCreate.Changed);
 
@@ -405,10 +405,10 @@ namespace Timr.Api.Model
 
             if (workingTimeCreate.EndOption.IsSet)
                 if (workingTimeCreate.EndOption.Value != null)
-                    {
-                            writer.WritePropertyName("end");
-                                JsonSerializer.Serialize(writer, workingTimeCreate.EndOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("end");
+                    JsonSerializer.Serialize(writer, workingTimeCreate.EndOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end");
 

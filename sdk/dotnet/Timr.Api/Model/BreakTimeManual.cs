@@ -234,19 +234,19 @@ namespace Timr.Api.Model
 
             if (breakTimeManual.StartOption.IsSet)
                 if (breakTimeManual.StartOption.Value != null)
-                    {
-                            writer.WritePropertyName("start");
-                                JsonSerializer.Serialize(writer, breakTimeManual.StartOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("start");
+                    JsonSerializer.Serialize(writer, breakTimeManual.StartOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("start");
 
             if (breakTimeManual.EndOption.IsSet)
                 if (breakTimeManual.EndOption.Value != null)
-                    {
-                            writer.WritePropertyName("end");
-                                JsonSerializer.Serialize(writer, breakTimeManual.EndOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("end");
+                    JsonSerializer.Serialize(writer, breakTimeManual.EndOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end");
         }

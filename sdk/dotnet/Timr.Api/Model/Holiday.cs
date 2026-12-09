@@ -202,9 +202,9 @@ namespace Timr.Api.Model
         public void WriteProperties(Utf8JsonWriter writer, Holiday holiday, JsonSerializerOptions jsonSerializerOptions)
         {
             {
-                        writer.WritePropertyName("date");
-                            JsonSerializer.Serialize(writer, holiday.Date, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("date");
+                JsonSerializer.Serialize(writer, holiday.Date, jsonSerializerOptions);
+            }
 
             writer.WriteString("description", holiday.Description);
 

@@ -404,17 +404,17 @@ namespace Timr.Api.Model
                 throw new JsonException("Cannot write null property ProjectTimeUpdate.Status to non-nullable JSON property 'status'.");
 
             if (projectTimeUpdate.StartOption.IsSet)
-                {
-                            writer.WritePropertyName("start");
-                                JsonSerializer.Serialize(writer, projectTimeUpdate.StartOption.Value!.Value, jsonSerializerOptions);
-                            }
+            {
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, projectTimeUpdate.StartOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (projectTimeUpdate.EndOption.IsSet)
                 if (projectTimeUpdate.EndOption.Value != null)
-                    {
-                            writer.WritePropertyName("end");
-                                JsonSerializer.Serialize(writer, projectTimeUpdate.EndOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("end");
+                    JsonSerializer.Serialize(writer, projectTimeUpdate.EndOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end");
 

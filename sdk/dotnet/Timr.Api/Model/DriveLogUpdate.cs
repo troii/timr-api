@@ -438,17 +438,17 @@ namespace Timr.Api.Model
                 throw new JsonException("Cannot write null property DriveLogUpdate.Status to non-nullable JSON property 'status'.");
 
             if (driveLogUpdate.StartOption.IsSet)
-                {
-                            writer.WritePropertyName("start");
-                                JsonSerializer.Serialize(writer, driveLogUpdate.StartOption.Value!.Value, jsonSerializerOptions);
-                            }
+            {
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, driveLogUpdate.StartOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (driveLogUpdate.EndOption.IsSet)
                 if (driveLogUpdate.EndOption.Value != null)
-                    {
-                            writer.WritePropertyName("end");
-                                JsonSerializer.Serialize(writer, driveLogUpdate.EndOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("end");
+                    JsonSerializer.Serialize(writer, driveLogUpdate.EndOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end");
 

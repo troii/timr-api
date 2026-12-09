@@ -243,9 +243,9 @@ namespace Timr.Api.Model
             writer.WritePropertyName("metadata");
             JsonSerializer.Serialize(writer, attachment.Metadata, jsonSerializerOptions);
             {
-                        writer.WritePropertyName("uploaded_at");
-                            JsonSerializer.Serialize(writer, attachment.UploadedAt, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("uploaded_at");
+                JsonSerializer.Serialize(writer, attachment.UploadedAt, jsonSerializerOptions);
+            }
 
             if (attachment.Download != null)
             {
