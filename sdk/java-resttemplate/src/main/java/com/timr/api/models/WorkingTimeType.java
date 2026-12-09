@@ -19,6 +19,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.timr.api.models.DurationUnit;
+import com.timr.api.models.NoticeModeUser;
 import com.timr.api.models.RecordingModeUser;
 import com.timr.api.models.WorkingTimeTypeCategory;
 import com.timr.api.models.WorkingTimeTypeSubCategory;
@@ -30,7 +31,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.*;
 
 /**
- * A working time type. &#x60;category&#x60; and &#x60;sub_category&#x60; place it in the classification, &#x60;edit_unit&#x60; decides whether it is recorded by time or by day, and &#x60;requires_substitute&#x60; governs how it is recorded. &#x60;requires_substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean false.
+ * A working time type. &#x60;category&#x60; and &#x60;sub_category&#x60; place it in the classification, &#x60;edit_unit&#x60; decides whether it is recorded by time or by day, and &#x60;requires_substitute&#x60; governs how it is recorded. &#x60;requires_substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean false. &#x60;notice_mode_user&#x60; is omitted unless the Working Time Notices feature is available; omission does not mean &#x60;not_applicable&#x60;.
  */
 @JsonPropertyOrder({
   WorkingTimeType.JSON_PROPERTY_ID,
@@ -43,7 +44,8 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeType.JSON_PROPERTY_SUB_CATEGORY,
   WorkingTimeType.JSON_PROPERTY_RECORDING_MODE_USER,
   WorkingTimeType.JSON_PROPERTY_ARCHIVED,
-  WorkingTimeType.JSON_PROPERTY_REQUIRES_SUBSTITUTE
+  WorkingTimeType.JSON_PROPERTY_REQUIRES_SUBSTITUTE,
+  WorkingTimeType.JSON_PROPERTY_NOTICE_MODE_USER
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeType {
@@ -90,6 +92,10 @@ public class WorkingTimeType {
   public static final String JSON_PROPERTY_REQUIRES_SUBSTITUTE = "requires_substitute";
   @jakarta.annotation.Nullable
   private JsonNullable<Boolean> requiresSubstitute = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_NOTICE_MODE_USER = "notice_mode_user";
+  @jakarta.annotation.Nullable
+  private JsonNullable<NoticeModeUser> noticeModeUser = JsonNullable.<NoticeModeUser>undefined();
 
   public WorkingTimeType() {
   }
@@ -309,7 +315,7 @@ public class WorkingTimeType {
   }
 
   /**
-   * Specifies how the user can record this working time type. 
+   * Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as &#x60;by_request&#x60; is returned as &#x60;not_allowed&#x60;. 
    * @return recordingModeUser
    */
   @jakarta.annotation.Nonnull
@@ -378,6 +384,30 @@ public class WorkingTimeType {
 
   
 
+  public WorkingTimeType noticeModeUser(@jakarta.annotation.Nullable NoticeModeUser noticeModeUser) {
+    this.noticeModeUser = JsonNullable.<NoticeModeUser>of(noticeModeUser);
+    
+    return this;
+  }
+
+  /**
+   * Specifies how the user can enter working time notices for this working time type. 
+   * @return noticeModeUser
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_NOTICE_MODE_USER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<NoticeModeUser> getNoticeModeUser() {
+        return noticeModeUser;
+  }
+
+  @JsonProperty(JSON_PROPERTY_NOTICE_MODE_USER)
+  public void setNoticeModeUser(JsonNullable<NoticeModeUser> noticeModeUser) {
+    this.noticeModeUser = noticeModeUser;
+  }
+
+  
+
 
   @Override
   public boolean equals(Object o) {
@@ -398,7 +428,8 @@ public class WorkingTimeType {
         Objects.equals(this.subCategory, workingTimeType.subCategory) &&
         Objects.equals(this.recordingModeUser, workingTimeType.recordingModeUser) &&
         Objects.equals(this.archived, workingTimeType.archived) &&
-        equalsNullable(this.requiresSubstitute, workingTimeType.requiresSubstitute);
+        equalsNullable(this.requiresSubstitute, workingTimeType.requiresSubstitute) &&
+        equalsNullable(this.noticeModeUser, workingTimeType.noticeModeUser);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -407,7 +438,7 @@ public class WorkingTimeType {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, shortName, description, externalId, editUnit, category, subCategory, recordingModeUser, archived, hashCodeNullable(requiresSubstitute));
+    return Objects.hash(id, name, shortName, description, externalId, editUnit, category, subCategory, recordingModeUser, archived, hashCodeNullable(requiresSubstitute), hashCodeNullable(noticeModeUser));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {

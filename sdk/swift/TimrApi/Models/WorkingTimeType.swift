@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** A working time type. &#x60;category&#x60; and &#x60;sub_category&#x60; place it in the classification, &#x60;edit_unit&#x60; decides whether it is recorded by time or by day, and &#x60;requires_substitute&#x60; governs how it is recorded. &#x60;requires_substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean false. */
+/** A working time type. &#x60;category&#x60; and &#x60;sub_category&#x60; place it in the classification, &#x60;edit_unit&#x60; decides whether it is recorded by time or by day, and &#x60;requires_substitute&#x60; governs how it is recorded. &#x60;requires_substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean false. &#x60;notice_mode_user&#x60; is omitted unless the Working Time Notices feature is available; omission does not mean &#x60;not_applicable&#x60;. */
 public struct WorkingTimeType: Codable, JSONEncodable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
@@ -23,12 +23,14 @@ public struct WorkingTimeType: Codable, JSONEncodable, Hashable {
     public var editUnit: DurationUnit
     public var category: WorkingTimeTypeCategory
     public var subCategory: WorkingTimeTypeSubCategory?
-    /** Specifies how the user can record this working time type.  */
+    /** Specifies how the user can record this working time type. Returns the mode that currently applies: when working time requests are not available or disabled, a working time type configured as `by_request` is returned as `not_allowed`.  */
     public var recordingModeUser: RecordingModeUser
     public var archived: Bool
     public var requiresSubstitute: Bool?
+    /** Specifies how the user can enter working time notices for this working time type.  */
+    public var noticeModeUser: NoticeModeUser?
 
-    public init(id: String, name: String, shortName: String?, description: String?, externalId: String?, editUnit: DurationUnit, category: WorkingTimeTypeCategory, subCategory: WorkingTimeTypeSubCategory?, recordingModeUser: RecordingModeUser, archived: Bool, requiresSubstitute: Bool? = nil) {
+    public init(id: String, name: String, shortName: String?, description: String?, externalId: String?, editUnit: DurationUnit, category: WorkingTimeTypeCategory, subCategory: WorkingTimeTypeSubCategory?, recordingModeUser: RecordingModeUser, archived: Bool, requiresSubstitute: Bool? = nil, noticeModeUser: NoticeModeUser? = nil) {
         self.id = id
         self.name = name
         self.shortName = shortName
@@ -40,6 +42,7 @@ public struct WorkingTimeType: Codable, JSONEncodable, Hashable {
         self.recordingModeUser = recordingModeUser
         self.archived = archived
         self.requiresSubstitute = requiresSubstitute
+        self.noticeModeUser = noticeModeUser
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -54,6 +57,7 @@ public struct WorkingTimeType: Codable, JSONEncodable, Hashable {
         case recordingModeUser = "recording_mode_user"
         case archived
         case requiresSubstitute = "requires_substitute"
+        case noticeModeUser = "notice_mode_user"
     }
 
     // Encodable protocol methods
@@ -71,6 +75,7 @@ public struct WorkingTimeType: Codable, JSONEncodable, Hashable {
         try container.encode(recordingModeUser, forKey: .recordingModeUser)
         try container.encode(archived, forKey: .archived)
         try container.encodeIfPresent(requiresSubstitute, forKey: .requiresSubstitute)
+        try container.encodeIfPresent(noticeModeUser, forKey: .noticeModeUser)
     }
 }
 

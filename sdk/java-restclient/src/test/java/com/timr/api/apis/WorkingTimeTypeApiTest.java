@@ -64,7 +64,7 @@ class WorkingTimeTypeApiTest {
                         """, MediaType.APPLICATION_JSON));
 
         // when
-        var workingTimes = workingTimeTypeApi.fetchWorkingTimeTypes(null, null, null, null, null, null, null, null, null, null, null, null);
+        var workingTimes = workingTimeTypeApi.fetchWorkingTimeTypes(null, null, null, null, null, null, null, null, null, null, null, null, null);
 
         // then
         server.verify();

@@ -112,6 +112,8 @@ namespace Timr.Api.Client
             jsonOptions.Converters.Add(new LocationCreateJsonConverter());
             jsonOptions.Converters.Add(new LocationUpdateJsonConverter());
             jsonOptions.Converters.Add(new NormalWorkingTimesJsonConverter());
+            jsonOptions.Converters.Add(new NoticeModeUserJsonConverter());
+            jsonOptions.Converters.Add(new NoticeModeUserNullableJsonConverter());
             jsonOptions.Converters.Add(new OvertimeSurchargeAccountJsonConverter());
             jsonOptions.Converters.Add(new OvertimeSurchargeAccountsJsonConverter());
             jsonOptions.Converters.Add(new OvertimeSurchargeRuleJsonConverter());
@@ -200,6 +202,12 @@ namespace Timr.Api.Client
             jsonOptions.Converters.Add(new WorkingTimeDateSpanUpdateJsonConverter());
             jsonOptions.Converters.Add(new WorkingTimeDateSpansSortColumnJsonConverter());
             jsonOptions.Converters.Add(new WorkingTimeDateSpansSortColumnNullableJsonConverter());
+            jsonOptions.Converters.Add(new WorkingTimeNoticeJsonConverter());
+            jsonOptions.Converters.Add(new WorkingTimeNoticeCreateJsonConverter());
+            jsonOptions.Converters.Add(new WorkingTimeNoticePageJsonConverter());
+            jsonOptions.Converters.Add(new WorkingTimeNoticeUpdateJsonConverter());
+            jsonOptions.Converters.Add(new WorkingTimeNoticesSortColumnJsonConverter());
+            jsonOptions.Converters.Add(new WorkingTimeNoticesSortColumnNullableJsonConverter());
             jsonOptions.Converters.Add(new WorkingTimeRulesJsonConverter());
             jsonOptions.Converters.Add(new WorkingTimeStatusJsonConverter());
             jsonOptions.Converters.Add(new WorkingTimeStatusNullableJsonConverter());
@@ -239,6 +247,7 @@ namespace Timr.Api.Client
             _services.AddSingleton<WorkScheduleModelApiEvents>();
             _services.AddSingleton<WorkingTimeApiEvents>();
             _services.AddSingleton<WorkingTimeDateSpanApiEvents>();
+            _services.AddSingleton<WorkingTimeNoticeApiEvents>();
             _services.AddSingleton<WorkingTimeTypeApiEvents>();
         }
 
@@ -301,6 +310,7 @@ namespace Timr.Api.Client
             builders.Add(_services.AddHttpClient<IWorkScheduleModelApi, WorkScheduleModelApi>("Timr.Api.Endpoints.IWorkScheduleModelApi", configureClient));
             builders.Add(_services.AddHttpClient<IWorkingTimeApi, WorkingTimeApi>("Timr.Api.Endpoints.IWorkingTimeApi", configureClient));
             builders.Add(_services.AddHttpClient<IWorkingTimeDateSpanApi, WorkingTimeDateSpanApi>("Timr.Api.Endpoints.IWorkingTimeDateSpanApi", configureClient));
+            builders.Add(_services.AddHttpClient<IWorkingTimeNoticeApi, WorkingTimeNoticeApi>("Timr.Api.Endpoints.IWorkingTimeNoticeApi", configureClient));
             builders.Add(_services.AddHttpClient<IWorkingTimeTypeApi, WorkingTimeTypeApi>("Timr.Api.Endpoints.IWorkingTimeTypeApi", configureClient));
 
             foreach (var builder in builders)

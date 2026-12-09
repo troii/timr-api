@@ -18,4 +18,5 @@ export * from './UserApi.js';
 export * from './WorkScheduleModelApi.js';
 export * from './WorkingTimeApi.js';
 export * from './WorkingTimeDateSpanApi.js';
+export * from './WorkingTimeNoticeApi.js';
 export * from './WorkingTimeTypeApi.js';

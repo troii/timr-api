@@ -19,5 +19,6 @@ from timr_api.api.user_api import UserApi
 from timr_api.api.work_schedule_model_api import WorkScheduleModelApi
 from timr_api.api.working_time_api import WorkingTimeApi
 from timr_api.api.working_time_date_span_api import WorkingTimeDateSpanApi
+from timr_api.api.working_time_notice_api import WorkingTimeNoticeApi
 from timr_api.api.working_time_type_api import WorkingTimeTypeApi
 

@@ -140,6 +140,8 @@ namespace Timr.Api.Client
                 return HolidayCalendarsSortColumnValueConverter.ToJsonValue(holidayCalendarsSortColumn);
             if (obj is HolidaysSortColumn holidaysSortColumn)
                 return HolidaysSortColumnValueConverter.ToJsonValue(holidaysSortColumn);
+            if (obj is NoticeModeUser noticeModeUser)
+                return NoticeModeUserValueConverter.ToJsonValue(noticeModeUser);
             if (obj is Platform platform)
                 return PlatformValueConverter.ToJsonValue(platform);
             if (obj is ProjectTimeStatus projectTimeStatus)
@@ -172,6 +174,8 @@ namespace Timr.Api.Client
                 return WorkScheduleModelTypeValueConverter.ToJsonValue(workScheduleModelType);
             if (obj is WorkingTimeDateSpansSortColumn workingTimeDateSpansSortColumn)
                 return WorkingTimeDateSpansSortColumnValueConverter.ToJsonValue(workingTimeDateSpansSortColumn);
+            if (obj is WorkingTimeNoticesSortColumn workingTimeNoticesSortColumn)
+                return WorkingTimeNoticesSortColumnValueConverter.ToJsonValue(workingTimeNoticesSortColumn);
             if (obj is WorkingTimeStatus workingTimeStatus)
                 return WorkingTimeStatusValueConverter.ToJsonValue(workingTimeStatus);
             if (obj is WorkingTimeTypeCategory workingTimeTypeCategory)

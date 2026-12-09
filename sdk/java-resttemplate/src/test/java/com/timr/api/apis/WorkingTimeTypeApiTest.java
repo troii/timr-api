@@ -6,12 +6,10 @@ import com.timr.api.models.RecordingModeUser;
 import com.timr.api.models.WorkingTimeTypeCategory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestTemplate;
-
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
@@ -62,7 +60,7 @@ class WorkingTimeTypeApiTest {
                         """, MediaType.APPLICATION_JSON));
 
         // when
-        var workingTimes = workingTimeTypeApi.fetchWorkingTimeTypes(null, null, null, null, null, null, null, null, null, null, null, null);
+        var workingTimes = workingTimeTypeApi.fetchWorkingTimeTypes(null, null, null, null, null, null, null, null, null, null, null, null, null);
 
         // then
         server.verify();

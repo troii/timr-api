@@ -4,6 +4,7 @@ import com.timr.api.ApiClient;
 
 import com.timr.api.models.DurationUnit;
 import com.timr.api.models.Error;
+import com.timr.api.models.NoticeModeUser;
 import org.jspecify.annotations.Nullable;
 import com.timr.api.models.RecordingModeUser;
 import com.timr.api.models.SortDirection;
@@ -149,7 +150,8 @@ public class WorkingTimeTypeApi {
      * @param subCategories filter by WorkingTimeTypeSubCategory
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit
      * @param archived Only return entries that are archived (true) or not archived (false).
-     * @param recordingModes filter entries bAWS on their RecordingMode
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values.
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values.
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response.
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500.
      * @param sortDirection Direction to sort the entries in.
@@ -157,7 +159,7 @@ public class WorkingTimeTypeApi {
      * @return WorkingTimeTypesPage
      * @throws RestClientResponseException if an error occurs while attempting to invoke the API
      */
-    private ResponseSpec fetchWorkingTimeTypesRequestCreation(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
+    private ResponseSpec fetchWorkingTimeTypesRequestCreation(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable List<NoticeModeUser> noticeModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
         // create path and map variables
         final Map<String, Object> pathParams = new HashMap<>();
 
@@ -174,6 +176,7 @@ public class WorkingTimeTypeApi {
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase(Locale.ROOT)), "edit_units", editUnits));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "archived", archived));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase(Locale.ROOT)), "recording_modes", recordingModes));
+        localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase(Locale.ROOT)), "notice_modes", noticeModes));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "page_token", pageToken));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "limit", limit));
         localVarQueryParams.putAll(apiClient.parameterToMultiValueMap(null, "sort_direction", sortDirection));
@@ -204,7 +207,8 @@ public class WorkingTimeTypeApi {
      * @param subCategories filter by WorkingTimeTypeSubCategory
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit
      * @param archived Only return entries that are archived (true) or not archived (false).
-     * @param recordingModes filter entries bAWS on their RecordingMode
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values.
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values.
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response.
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500.
      * @param sortDirection Direction to sort the entries in.
@@ -212,9 +216,9 @@ public class WorkingTimeTypeApi {
      * @return WorkingTimeTypesPage
      * @throws RestClientResponseException if an error occurs while attempting to invoke the API
      */
-    public WorkingTimeTypesPage fetchWorkingTimeTypes(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
+    public WorkingTimeTypesPage fetchWorkingTimeTypes(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable List<NoticeModeUser> noticeModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
         ParameterizedTypeReference<WorkingTimeTypesPage> localVarReturnType = new ParameterizedTypeReference<>() {};
-        return fetchWorkingTimeTypesRequestCreation(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy).body(localVarReturnType);
+        return fetchWorkingTimeTypesRequestCreation(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy).body(localVarReturnType);
     }
 
     /**
@@ -229,7 +233,8 @@ public class WorkingTimeTypeApi {
      * @param subCategories filter by WorkingTimeTypeSubCategory
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit
      * @param archived Only return entries that are archived (true) or not archived (false).
-     * @param recordingModes filter entries bAWS on their RecordingMode
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values.
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values.
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response.
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500.
      * @param sortDirection Direction to sort the entries in.
@@ -237,9 +242,9 @@ public class WorkingTimeTypeApi {
      * @return ResponseEntity&lt;WorkingTimeTypesPage&gt;
      * @throws RestClientResponseException if an error occurs while attempting to invoke the API
      */
-    public ResponseEntity<WorkingTimeTypesPage> fetchWorkingTimeTypesWithHttpInfo(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
+    public ResponseEntity<WorkingTimeTypesPage> fetchWorkingTimeTypesWithHttpInfo(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable List<NoticeModeUser> noticeModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
         ParameterizedTypeReference<WorkingTimeTypesPage> localVarReturnType = new ParameterizedTypeReference<>() {};
-        return fetchWorkingTimeTypesRequestCreation(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy).toEntity(localVarReturnType);
+        return fetchWorkingTimeTypesRequestCreation(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy).toEntity(localVarReturnType);
     }
 
     /**
@@ -254,7 +259,8 @@ public class WorkingTimeTypeApi {
      * @param subCategories filter by WorkingTimeTypeSubCategory
      * @param editUnits filter by WorkingTimeType&#39;s DurationUnit
      * @param archived Only return entries that are archived (true) or not archived (false).
-     * @param recordingModes filter entries bAWS on their RecordingMode
+     * @param recordingModes Only return entries whose &#x60;recording_mode_user&#x60; is one of these values.
+     * @param noticeModes Only return entries whose &#x60;notice_mode_user&#x60; is one of these values.
      * @param pageToken Token identifying the page to return. Take it from the &#39;next_page_token&#39; field of the previous response.
      * @param limit Maximum number of entries per page. Values above 500 are capped at 500.
      * @param sortDirection Direction to sort the entries in.
@@ -262,8 +268,8 @@ public class WorkingTimeTypeApi {
      * @return ResponseSpec
      * @throws RestClientResponseException if an error occurs while attempting to invoke the API
      */
-    public ResponseSpec fetchWorkingTimeTypesWithResponseSpec(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
-        return fetchWorkingTimeTypesRequestCreation(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, pageToken, limit, sortDirection, sortBy);
+    public ResponseSpec fetchWorkingTimeTypesWithResponseSpec(@Nullable String name, @Nullable String shortName, @Nullable String description, @Nullable List<WorkingTimeTypeCategory> categories, @Nullable List<WorkingTimeTypeSubCategory> subCategories, @Nullable List<DurationUnit> editUnits, @Nullable Boolean archived, @Nullable List<RecordingModeUser> recordingModes, @Nullable List<NoticeModeUser> noticeModes, @Nullable String pageToken, @Nullable Integer limit, @Nullable SortDirection sortDirection, @Nullable WorkingTimeTypesSortColumn sortBy) throws RestClientResponseException {
+        return fetchWorkingTimeTypesRequestCreation(name, shortName, description, categories, subCategories, editUnits, archived, recordingModes, noticeModes, pageToken, limit, sortDirection, sortBy);
     }
 
     /**
