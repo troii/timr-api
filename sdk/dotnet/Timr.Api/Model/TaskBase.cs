@@ -744,28 +744,28 @@ namespace Timr.Api.Model
 
             if (taskBase.StartDateOption.IsSet)
                 if (taskBase.StartDateOption.Value != null)
-                    {
-                            writer.WritePropertyName("start_date");
-                                JsonSerializer.Serialize(writer, taskBase.StartDateOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("start_date");
+                    JsonSerializer.Serialize(writer, taskBase.StartDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("start_date");
 
             if (taskBase.EndDateOption.IsSet)
                 if (taskBase.EndDateOption.Value != null)
-                    {
-                            writer.WritePropertyName("end_date");
-                                JsonSerializer.Serialize(writer, taskBase.EndDateOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("end_date");
+                    JsonSerializer.Serialize(writer, taskBase.EndDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end_date");
 
             if (taskBase.LockDateOption.IsSet)
                 if (taskBase.LockDateOption.Value != null)
-                    {
-                            writer.WritePropertyName("lock_date");
-                                JsonSerializer.Serialize(writer, taskBase.LockDateOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("lock_date");
+                    JsonSerializer.Serialize(writer, taskBase.LockDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("lock_date");
 

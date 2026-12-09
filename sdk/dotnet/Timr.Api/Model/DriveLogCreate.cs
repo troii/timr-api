@@ -441,9 +441,9 @@ namespace Timr.Api.Model
         public void WriteProperties(Utf8JsonWriter writer, DriveLogCreate driveLogCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, driveLogCreate.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, driveLogCreate.Start, jsonSerializerOptions);
+            }
 
             writer.WriteBoolean("changed", driveLogCreate.Changed);
 
@@ -460,10 +460,10 @@ namespace Timr.Api.Model
 
             if (driveLogCreate.EndOption.IsSet)
                 if (driveLogCreate.EndOption.Value != null)
-                    {
-                            writer.WritePropertyName("end");
-                                JsonSerializer.Serialize(writer, driveLogCreate.EndOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("end");
+                    JsonSerializer.Serialize(writer, driveLogCreate.EndOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end");
 

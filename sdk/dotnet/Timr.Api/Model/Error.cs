@@ -325,9 +325,9 @@ namespace Timr.Api.Model
             writer.WriteNumber("status", error.Status);
 
             {
-                        writer.WritePropertyName("timestamp");
-                            JsonSerializer.Serialize(writer, error.Timestamp, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("timestamp");
+                JsonSerializer.Serialize(writer, error.Timestamp, jsonSerializerOptions);
+            }
 
             if (error.DetailOption.IsSet)
                 writer.WriteString("detail", error.Detail);

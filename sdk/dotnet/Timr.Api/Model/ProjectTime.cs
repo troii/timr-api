@@ -494,9 +494,9 @@ namespace Timr.Api.Model
             writer.WriteString("id", projectTime.Id);
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, projectTime.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, projectTime.Start, jsonSerializerOptions);
+            }
 
             writer.WriteNumber("break_time_total_minutes", projectTime.BreakTimeTotalMinutes);
 
@@ -511,18 +511,18 @@ namespace Timr.Api.Model
             writer.WriteBoolean("billable", projectTime.Billable);
 
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, projectTime.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, projectTime.LastModified, jsonSerializerOptions);
+            }
 
             var statusRawValue = ProjectTimeStatusValueConverter.ToJsonValue(projectTime.Status);
             writer.WriteString("status", statusRawValue);
 
             if (projectTime.End != null)
-                {
-                        writer.WritePropertyName("end");
-                            JsonSerializer.Serialize(writer, projectTime.End.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, projectTime.End.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("end");
 

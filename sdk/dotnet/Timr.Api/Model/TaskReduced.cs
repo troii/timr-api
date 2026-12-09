@@ -578,10 +578,10 @@ namespace Timr.Api.Model
 
             if (taskReduced.LockDateOption.IsSet)
                 if (taskReduced.LockDateOption.Value != null)
-                    {
-                            writer.WritePropertyName("lock_date");
-                                JsonSerializer.Serialize(writer, taskReduced.LockDateOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("lock_date");
+                    JsonSerializer.Serialize(writer, taskReduced.LockDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("lock_date");
 
@@ -598,18 +598,18 @@ namespace Timr.Api.Model
                     writer.WriteNull("latest_end_time");
 
             if (taskReduced.ActiveFrom != null)
-                {
-                        writer.WritePropertyName("active_from");
-                            JsonSerializer.Serialize(writer, taskReduced.ActiveFrom.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("active_from");
+                JsonSerializer.Serialize(writer, taskReduced.ActiveFrom.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("active_from");
 
             if (taskReduced.ActiveTo != null)
-                {
-                        writer.WritePropertyName("active_to");
-                            JsonSerializer.Serialize(writer, taskReduced.ActiveTo.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("active_to");
+                JsonSerializer.Serialize(writer, taskReduced.ActiveTo.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("active_to");
 

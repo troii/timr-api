@@ -272,10 +272,10 @@ namespace Timr.Api.Model
 
             if (locationUpdate.TimestampOption.IsSet)
                 if (locationUpdate.TimestampOption.Value != null)
-                    {
-                            writer.WritePropertyName("timestamp");
-                                JsonSerializer.Serialize(writer, locationUpdate.TimestampOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("timestamp");
+                    JsonSerializer.Serialize(writer, locationUpdate.TimestampOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("timestamp");
 

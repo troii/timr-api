@@ -328,9 +328,9 @@ namespace Timr.Api.Model
             writer.WritePropertyName("working_time_type");
             JsonSerializer.Serialize(writer, workingTimeNotice.WorkingTimeType, jsonSerializerOptions);
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, workingTimeNotice.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, workingTimeNotice.LastModified, jsonSerializerOptions);
+            }
 
             if (workingTimeNotice.Notes != null)
                 writer.WriteString("notes", workingTimeNotice.Notes);

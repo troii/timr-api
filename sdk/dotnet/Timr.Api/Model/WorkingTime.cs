@@ -506,9 +506,9 @@ namespace Timr.Api.Model
             writer.WriteString("id", workingTime.Id);
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, workingTime.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, workingTime.Start, jsonSerializerOptions);
+            }
 
             writer.WriteNumber("break_time_total_minutes", workingTime.BreakTimeTotalMinutes);
 
@@ -521,18 +521,18 @@ namespace Timr.Api.Model
             writer.WritePropertyName("working_time_type");
             JsonSerializer.Serialize(writer, workingTime.WorkingTimeType, jsonSerializerOptions);
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, workingTime.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, workingTime.LastModified, jsonSerializerOptions);
+            }
 
             var statusRawValue = WorkingTimeStatusValueConverter.ToJsonValue(workingTime.Status);
             writer.WriteString("status", statusRawValue);
 
             if (workingTime.End != null)
-                {
-                        writer.WritePropertyName("end");
-                            JsonSerializer.Serialize(writer, workingTime.End.Value, jsonSerializerOptions);
-                        }
+            {
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, workingTime.End.Value, jsonSerializerOptions);
+            }
             else
                 writer.WriteNull("end");
 

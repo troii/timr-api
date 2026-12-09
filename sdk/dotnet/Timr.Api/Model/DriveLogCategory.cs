@@ -267,9 +267,9 @@ namespace Timr.Api.Model
             writer.WriteString("color", driveLogCategory.Color);
 
             {
-                        writer.WritePropertyName("last_modified");
-                            JsonSerializer.Serialize(writer, driveLogCategory.LastModified, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("last_modified");
+                JsonSerializer.Serialize(writer, driveLogCategory.LastModified, jsonSerializerOptions);
+            }
 
             if (driveLogCategory.LastModifiedBy != null)
             {

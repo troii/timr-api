@@ -334,14 +334,14 @@ namespace Timr.Api.Model
                 throw new JsonException("Cannot write null property WorkingTimeDateSpanCreate.EndHalfDay to non-nullable JSON property 'end_half_day'.");
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, workingTimeDateSpanCreate.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, workingTimeDateSpanCreate.Start, jsonSerializerOptions);
+            }
 
             {
-                        writer.WritePropertyName("end");
-                            JsonSerializer.Serialize(writer, workingTimeDateSpanCreate.End, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, workingTimeDateSpanCreate.End, jsonSerializerOptions);
+            }
 
             writer.WriteString("working_time_type_id", workingTimeDateSpanCreate.WorkingTimeTypeId);
 

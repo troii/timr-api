@@ -395,9 +395,9 @@ namespace Timr.Api.Model
                 throw new JsonException("Cannot write null property ProjectTimeCreate.Billable to non-nullable JSON property 'billable'.");
 
             {
-                        writer.WritePropertyName("start");
-                            JsonSerializer.Serialize(writer, projectTimeCreate.Start, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, projectTimeCreate.Start, jsonSerializerOptions);
+            }
 
             writer.WriteBoolean("changed", projectTimeCreate.Changed);
 
@@ -410,10 +410,10 @@ namespace Timr.Api.Model
 
             if (projectTimeCreate.EndOption.IsSet)
                 if (projectTimeCreate.EndOption.Value != null)
-                    {
-                            writer.WritePropertyName("end");
-                                JsonSerializer.Serialize(writer, projectTimeCreate.EndOption.Value!.Value, jsonSerializerOptions);
-                            }
+                {
+                    writer.WritePropertyName("end");
+                    JsonSerializer.Serialize(writer, projectTimeCreate.EndOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end");
 

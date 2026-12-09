@@ -210,9 +210,9 @@ namespace Timr.Api.Model
             writer.WritePropertyName("headers");
             JsonSerializer.Serialize(writer, attachmentUpload.Headers, jsonSerializerOptions);
             {
-                        writer.WritePropertyName("expires_at");
-                            JsonSerializer.Serialize(writer, attachmentUpload.ExpiresAt, jsonSerializerOptions);
-                        }
+                writer.WritePropertyName("expires_at");
+                JsonSerializer.Serialize(writer, attachmentUpload.ExpiresAt, jsonSerializerOptions);
+            }
         }
     }
 }

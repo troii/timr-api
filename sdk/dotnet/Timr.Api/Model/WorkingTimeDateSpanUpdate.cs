@@ -336,19 +336,19 @@ namespace Timr.Api.Model
                 throw new JsonException("Cannot write null property WorkingTimeDateSpanUpdate.WorkingTimeTypeId to non-nullable JSON property 'working_time_type_id'.");
 
             if (workingTimeDateSpanUpdate.StartOption.IsSet)
-                {
-                            writer.WritePropertyName("start");
-                                JsonSerializer.Serialize(writer, workingTimeDateSpanUpdate.StartOption.Value!.Value, jsonSerializerOptions);
-                            }
+            {
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, workingTimeDateSpanUpdate.StartOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (workingTimeDateSpanUpdate.StartHalfDayOption.IsSet)
                 writer.WriteBoolean("start_half_day", workingTimeDateSpanUpdate.StartHalfDayOption.Value!.Value);
 
             if (workingTimeDateSpanUpdate.EndOption.IsSet)
-                {
-                            writer.WritePropertyName("end");
-                                JsonSerializer.Serialize(writer, workingTimeDateSpanUpdate.EndOption.Value!.Value, jsonSerializerOptions);
-                            }
+            {
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, workingTimeDateSpanUpdate.EndOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (workingTimeDateSpanUpdate.EndHalfDayOption.IsSet)
                 writer.WriteBoolean("end_half_day", workingTimeDateSpanUpdate.EndHalfDayOption.Value!.Value);
