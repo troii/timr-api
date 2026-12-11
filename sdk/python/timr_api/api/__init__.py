@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from timr_api.api.account_booking_api import AccountBookingApi
 from timr_api.api.car_api import CarApi
 from timr_api.api.drive_log_api import DriveLogApi
 from timr_api.api.drive_log_category_api import DriveLogCategoryApi
