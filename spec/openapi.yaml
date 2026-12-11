@@ -10,7 +10,7 @@ info:
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
-  version: 1.3.0
+  version: 1.4.0
 
 servers:
   - url: https://api.timr.com/v1/
@@ -1035,6 +1035,81 @@ paths:
               parameters:
                 page_token: '$response.body#/next_page_token'
 
+        "400":
+          $ref: '#/components/responses/BadRequest'
+
+  /account-bookings:
+    get:
+      operationId: fetchAccountBookings
+      tags:
+        - AccountBooking
+      summary: get time accounts bookings
+      description: Retrieves all time account bookings which are authorized to the calling entity
+      parameters:
+        - name: types
+          in: query
+          description: pass one or more time account booking type to retrieve only entries having this type
+          required: false
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/AccountBookingType'
+        - name: users
+          in: query
+          description: pass one or more user ids to restrict entries based on the user they are associated to
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+        - name: booking_date_from
+          in: query
+          description: pass booking_date_from to show all time account bookings having their booking date on or after defined day
+          required: false
+          schema:
+            $ref: '#/components/schemas/LocalDate'
+        - name: booking_date_to
+          in: query
+          description: pass booking_date_to to show all time account bookings having their booking date entered on or before defined day
+          required: false
+          schema:
+            $ref: '#/components/schemas/LocalDate'
+        - name: page_token
+          in: query
+          description: Token for retrieving the next page. This token is provided in the response of the previous page as next_page_token
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: optionally, pass a value to change the maximum number of entries returned in a single page (at max 500).
+          required: false
+          schema:
+            minimum: 1
+            default: 20
+            type: integer
+            format: int32
+        - name: sort_direction
+          in: query
+          description: optionally, pass a direction in which the entries returned will be sorted in
+          required: false
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/SortDirection'
+            default: asc
+        - name: sort_by
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/AccountBookingsSortColumn'
+
+      responses:
+        "200":
+          description: search results matching criteria
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountBookingsPage'
         "400":
           $ref: '#/components/responses/BadRequest'
 
@@ -5562,6 +5637,1049 @@ components:
         - yellow
         - red
 
+    AccountBookingsPage:
+      allOf:
+        - $ref: '#/components/schemas/PagingInformation'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/AccountBooking"
+          required:
+            - data
+
+    AccountBooking:
+      type: object
+      properties:
+        booking_type:
+          $ref: '#/components/schemas/AccountBookingType'
+      oneOf:
+        - $ref: '#/components/schemas/AccountsInitialization'
+        - $ref: '#/components/schemas/AccountsBalance'
+        - $ref: '#/components/schemas/AccountsWorkingTimeAccountPayoff'
+        - $ref: '#/components/schemas/AccountsOvertimeSurchargePayoff'
+        - $ref: '#/components/schemas/AccountsTravellingTimePayoff'
+        - $ref: '#/components/schemas/AccountsExitPayoff'
+        - $ref: '#/components/schemas/AccountsWorkingTimeAccountCorrection'
+        - $ref: '#/components/schemas/AccountsOvertimeSurchargeCorrection'
+        - $ref: '#/components/schemas/AccountsTravellingTimeCorrection'
+        - $ref: '#/components/schemas/AccountsVacationCorrection'
+        - $ref: '#/components/schemas/AccountsOvertimeSurchargeTransfer'
+        - $ref: '#/components/schemas/AccountsTravellingTimeTransfer'
+        - $ref: '#/components/schemas/AccountsExit'
+      discriminator:
+        propertyName: booking_type
+        mapping:
+          initialization: '#/components/schemas/AccountsInitialization'
+          re_entry: '#/components/schemas/AccountsInitialization'
+          user_entry: '#/components/schemas/AccountsInitialization'
+          balance: '#/components/schemas/AccountsBalance'
+          working_time_account_payoff: '#/components/schemas/AccountsWorkingTimeAccountPayoff'
+          overtime_surcharge_payoff: '#/components/schemas/AccountsOvertimeSurchargePayoff'
+          travelling_time_payoff: '#/components/schemas/AccountsTravellingTimePayoff'
+          exit_payoff: '#/components/schemas/AccountsExitPayoff'
+          working_time_account_correction: '#/components/schemas/AccountsWorkingTimeAccountCorrection'
+          overtime_surcharge_correction: '#/components/schemas/AccountsOvertimeSurchargeCorrection'
+          travelling_time_correction: '#/components/schemas/AccountsTravellingTimeCorrection'
+          vacation_correction: '#/components/schemas/AccountsVacationCorrection'
+          overtime_surcharge_transfer: '#/components/schemas/AccountsOvertimeSurchargeTransfer'
+          travelling_time_transfer: '#/components/schemas/AccountsTravellingTimeTransfer'
+          exit: '#/components/schemas/AccountsExit'
+      required:
+        - booking_type
+
+    AccountBookingBase:
+      type: object
+      x-parent: true
+      properties:
+        id:
+          type: string
+        booking_type:
+          $ref: '#/components/schemas/AccountBookingType'
+        user:
+          allOf:
+            - $ref: '#/components/schemas/UserPartial'
+        booking_date:
+          allOf:
+            - $ref: '#/components/schemas/LocalDate'
+        created_by:
+          allOf:
+            - $ref: '#/components/schemas/UserPartial'
+        created_at:
+          allOf:
+            - $ref: '#/components/schemas/DateTime'
+        notes:
+          nullable: true
+          type: string
+      required:
+        - id
+        - booking_type
+        - user
+        - booking_date
+        - created_by
+        - created_at
+        - notes
+
+    AccountBookingsSortColumn:
+      type: string
+      enum:
+        - booking_date
+
+    AccountBookingType:
+      type: string
+      enum:
+        - initialization
+        - user_entry
+        - re_entry
+        - balance
+        - working_time_account_payoff
+        - overtime_surcharge_payoff
+        - travelling_time_payoff
+        - exit_payoff
+        - working_time_account_correction
+        - overtime_surcharge_correction
+        - travelling_time_correction
+        - vacation_correction
+        - overtime_surcharge_transfer
+        - travelling_time_transfer
+        - exit
+
+    AccountsInitialization:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountInitialization'
+              nullable: true
+            overtime_surcharge_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/OvertimeSurchargeAccountMovement'
+            travelling_time_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/TravellingTimeAccountMovement'
+            vacation_account:
+              allOf:
+                - $ref: '#/components/schemas/VacationAccountInitialization'
+              nullable: true
+
+    AccountsBalance:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            balance_period_start_date:
+              $ref: '#/components/schemas/LocalDate'
+            balance_period_end_date:
+              $ref: '#/components/schemas/LocalDate'
+            work_from_home_days_full:
+              type: integer
+              format: int32
+              description: complete days worked from home in current period
+              nullable: true
+            work_from_home_days_partial:
+              type: integer
+              format: int32
+              description: partial days worked from home in current period
+              nullable: true
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountBalance'
+              nullable: true
+            overtime_surcharge_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/OvertimeSurchargeAccountBalance'
+            travelling_time_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/TravellingTimeAccountBalance'
+            vacation_account:
+              allOf:
+                - $ref: '#/components/schemas/VacationAccountBalance'
+              nullable: true
+          required:
+            - work_from_home_days_full
+            - work_from_home_days_partial
+            - balance_period_start_date
+            - balance_period_end_date
+
+    AccountsOvertimeSurchargePayoff:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            overtime_surcharge_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/OvertimeSurchargeAccountMovement'
+
+    AccountsTravellingTimePayoff:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            travelling_time_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/TravellingTimeAccountMovement'
+
+    AccountsWorkingTimeAccountPayoff:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountPayoff'
+              nullable: true
+
+    AccountsExitPayoff:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountPayoff'
+              nullable: true
+            overtime_surcharge_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/OvertimeSurchargeAccountMovement'
+            travelling_time_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/TravellingTimeAccountMovement'
+            vacation_account:
+              allOf:
+                - $ref: '#/components/schemas/VacationAccountPayoff'
+              nullable: true
+
+    AccountsWorkingTimeAccountCorrection:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountCorrection'
+              nullable: true
+
+    AccountsOvertimeSurchargeCorrection:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            overtime_surcharge_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/OvertimeSurchargeAccountMovement'
+
+    AccountsTravellingTimeCorrection:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            travelling_time_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/TravellingTimeAccountMovement'
+
+    AccountsVacationCorrection:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            vacation_account:
+              allOf:
+                - $ref: '#/components/schemas/VacationAccountCorrection'
+              nullable: true
+
+    AccountsOvertimeSurchargeTransfer:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountTransfer'
+              nullable: true
+            overtime_surcharge_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/OvertimeSurchargeAccountMovement'
+
+    AccountsTravellingTimeTransfer:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountTransfer'
+              nullable: true
+            travelling_time_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/TravellingTimeAccountMovement'
+
+    AccountsExit:
+      allOf:
+        - $ref: '#/components/schemas/AccountBookingBase'
+        - type: object
+          properties:
+            balance_period_start_date:
+              $ref: '#/components/schemas/LocalDate'
+            balance_period_end_date:
+              $ref: '#/components/schemas/LocalDate'
+            work_from_home_days_full:
+              type: integer
+              format: int32
+              description: complete days worked from home in current period
+              nullable: true
+            work_from_home_days_partial:
+              type: integer
+              format: int32
+              description: partial days worked from home in current period
+              nullable: true
+            working_time_account:
+              allOf:
+                - $ref: '#/components/schemas/WorkingTimeAccountExit'
+              nullable: true
+            overtime_surcharge_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/OvertimeSurchargeAccountExit'
+            travelling_time_accounts:
+              type: array
+              nullable: true
+              items:
+                $ref: '#/components/schemas/TravellingTimeAccountExit'
+            vacation_account:
+              allOf:
+                - $ref: '#/components/schemas/VacationAccountExit'
+              nullable: true
+          required:
+            - work_from_home_days_full
+            - work_from_home_days_partial
+            - balance_period_start_date
+            - balance_period_end_date
+
+    WorkingTimeAccountInitialization:
+      type: object
+      properties:
+        balance_total_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - balance_total_minutes
+
+    WorkingTimeAccountBalance:
+      type: object
+      properties:
+          working_time_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          paid_time_off_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          unpaid_time_off_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          vacation_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          holidays_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          duration_target_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          balance_last_period_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          balance_current_period_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          deducted_included_overtime_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          corrections_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          transfers_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          payoffs_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+          balance_total_minutes:
+            type: integer
+            format: int32
+            example: 2400
+            nullable: true
+      required:
+        - working_time_minutes
+        - paid_time_off_minutes
+        - unpaid_time_off_minutes
+        - vacation_minutes
+        - holidays_minutes
+        - duration_target_minutes
+        - balance_last_period_minutes
+        - balance_current_period_minutes
+        - deducted_included_overtime_minutes
+        - corrections_minutes
+        - transfers_minutes
+        - payoffs_minutes
+        - balance_total_minutes
+
+    WorkingTimeAccountPayoff:
+      type: object
+      properties:
+        payoff_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - payoff_minutes
+
+    WorkingTimeAccountCorrection:
+      type: object
+      properties:
+        correction_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - correction_minutes
+
+    WorkingTimeAccountTransfer:
+      type: object
+      properties:
+        transfer_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - transfer_minutes
+
+    WorkingTimeAccountExit:
+      type: object
+      properties:
+        working_time_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        paid_time_off_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        unpaid_time_off_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        vacation_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        holidays_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        duration_target_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        balance_last_period_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        balance_current_period_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        deducted_included_overtime_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        corrections_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        transfers_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        payoffs_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        balance_total_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - working_time_minutes
+        - paid_time_off_minutes
+        - unpaid_time_off_minutes
+        - vacation_minutes
+        - holidays_minutes
+        - duration_target_minutes
+        - balance_last_period_minutes
+        - balance_current_period_minutes
+        - deducted_included_overtime_minutes
+        - corrections_minutes
+        - transfers_minutes
+        - payoffs_minutes
+        - balance_total_minutes
+
+    OvertimeSurchargeAccountBase:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: false
+        rule:
+          allOf:
+            - $ref: '#/components/schemas/OvertimeRule'
+          nullable: false
+        percentage:
+          type: number
+          nullable: false
+          example: 0.5
+      required:
+        - id
+        - rule
+        - percentage
+
+    OvertimeSurchargeAccountMovement:
+      allOf:
+        - $ref: '#/components/schemas/OvertimeSurchargeAccountBase'
+        - type: object
+          properties:
+            overtime:
+              $ref: '#/components/schemas/OvertimeSurchargeMovementEntry'
+            surcharge:
+              $ref: '#/components/schemas/OvertimeSurchargeMovementEntry'
+          required:
+            - overtime
+            - surcharge
+
+    OvertimeSurchargeAccountBalance:
+      allOf:
+        - $ref: '#/components/schemas/OvertimeSurchargeAccountBase'
+        - type: object
+          properties:
+            overtime:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            surcharge:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            subject_to_surcharge_minutes:
+              type: integer
+              format: int32
+              example: 2400
+              nullable: true
+          required:
+            - id
+            - rule
+            - percentage
+            - overtime
+            - surcharge
+            - subject_to_surcharge_minutes
+
+    OvertimeSurchargeAccountExit:
+      allOf:
+        - $ref: '#/components/schemas/OvertimeSurchargeAccountBase'
+        - type: object
+          properties:
+            overtime:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            surcharge:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            subject_to_surcharge_minutes:
+              type: integer
+              format: int32
+              example: 2400
+              nullable: true
+          required:
+            - id
+            - rule
+            - percentage
+            - overtime
+            - surcharge
+            - subject_to_surcharge_minutes
+
+    OvertimeSurchargeEntry:
+      type: object
+      properties:
+        balance_last_period_minutes:
+          type: integer
+          format: int32
+          nullable: true
+        new_minutes:
+          type: integer
+          format: int32
+          nullable: true
+        corrections_minutes:
+          type: integer
+          format: int32
+          nullable: true
+        transfers_minutes:
+          type: integer
+          format: int32
+          nullable: true
+        payoffs_minutes:
+          type: integer
+          format: int32
+          nullable: true
+        balance_total_minutes:
+          type: integer
+          format: int32
+          nullable: true
+      required:
+        - balance_last_period_minutes
+        - new_minutes
+        - corrections_minutes
+        - transfers_minutes
+        - payoffs_minutes
+        - balance_total_minutes
+
+    OvertimeSurchargeMovementEntry:
+      description: Overtime or surcharge component of an account movement. Each booking type only contains the field that applies to it.
+      type: object
+      properties:
+        balance_total_minutes:
+          type: integer
+          format: int32
+          nullable: true
+          description: Only contained in initialization, user entry and re-entry bookings.
+        correction_minutes:
+          type: integer
+          format: int32
+          nullable: true
+          description: Only contained in correction bookings.
+        transfer_minutes:
+          type: integer
+          format: int32
+          nullable: true
+          description: Only contained in transfer bookings.
+        payoff_minutes:
+          type: integer
+          format: int32
+          nullable: true
+          description: Only contained in payoff bookings.
+
+    OvertimeRule:
+      type: object
+      properties:
+        id:
+          description: Unique identifier. Treat it as an opaque string.
+          type: string
+          format: uuid
+        name:
+          type: string
+          nullable: false
+        short_name:
+          type: string
+          nullable: false
+      required:
+        - id
+        - name
+        - short_name
+
+    TravellingTimeAccountBase:
+      type: object
+      properties:
+        subcategory:
+          allOf:
+            - $ref: '#/components/schemas/TravellingTimeSubcategory'
+          nullable: false
+        percentage:
+          type: number
+          nullable: false
+          example: 0.5
+      required:
+        - subcategory
+        - percentage
+
+    TravellingTimeAccountMovement:
+      allOf:
+        - $ref: '#/components/schemas/TravellingTimeAccountBase'
+        - type: object
+          properties:
+            overtime:
+              $ref: '#/components/schemas/OvertimeSurchargeMovementEntry'
+            surcharge:
+              $ref: '#/components/schemas/OvertimeSurchargeMovementEntry'
+          required:
+            - overtime
+            - surcharge
+
+    TravellingTimeAccountBalance:
+      allOf:
+        - $ref: '#/components/schemas/TravellingTimeAccountBase'
+        - type: object
+          properties:
+            overtime:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            surcharge:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            subject_to_surcharge_minutes:
+              type: integer
+              format: int32
+              example: 2400
+              nullable: true
+          required:
+            - subcategory
+            - percentage
+            - overtime
+            - surcharge
+            - subject_to_surcharge_minutes
+
+    TravellingTimeAccountExit:
+      allOf:
+        - $ref: '#/components/schemas/TravellingTimeAccountBase'
+        - type: object
+          properties:
+            overtime:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            surcharge:
+              $ref: '#/components/schemas/OvertimeSurchargeEntry'
+            subject_to_surcharge_minutes:
+              type: integer
+              format: int32
+              example: 2400
+              nullable: true
+          required:
+            - subcategory
+            - percentage
+            - overtime
+            - surcharge
+            - subject_to_surcharge_minutes
+
+    TravellingTimeSubcategory:
+      type: string
+      enum:
+        - active_driving_time
+        - passive_travelling_time
+
+    VacationAccountInitialization:
+        type: object
+        properties:
+          unit:
+            $ref: '#/components/schemas/VacationUnit'
+        oneOf:
+          - $ref: '#/components/schemas/VacationDaysInitialization'
+          - $ref: '#/components/schemas/VacationMinutesInitialization'
+        discriminator:
+          propertyName: unit
+          mapping:
+            days: '#/components/schemas/VacationDaysInitialization'
+            minutes: '#/components/schemas/VacationMinutesInitialization'
+        required:
+          - unit
+
+    VacationDaysInitialization:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        balance_total_days:
+          type: number
+          example: 12.5
+          nullable: true
+      required:
+        - unit
+        - balance_total_days
+
+    VacationMinutesInitialization:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        balance_total_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - unit
+        - balance_total_minutes
+
+    VacationAccountBalance:
+        type: object
+        properties:
+          unit:
+            $ref: '#/components/schemas/VacationUnit'
+        oneOf:
+          - $ref: '#/components/schemas/VacationDaysBalance'
+          - $ref: '#/components/schemas/VacationMinutesBalance'
+        discriminator:
+          propertyName: unit
+          mapping:
+            days: '#/components/schemas/VacationDaysBalance'
+            minutes: '#/components/schemas/VacationMinutesBalance'
+        required:
+          - unit
+
+    VacationDaysBalance:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        balance_last_period_days:
+          type: number
+          example: 3.5
+          nullable: true
+        new_days:
+          type: number
+          example: 25
+          nullable: true
+        consumed_days:
+          type: number
+          example: 2.5
+          nullable: true
+        corrections_days:
+          type: number
+          example: 0.5
+          nullable: true
+        balance_total_days:
+          type: number
+          example: 26.5
+          nullable: true
+      required:
+        - unit
+        - balance_last_period_days
+        - new_days
+        - consumed_days
+        - corrections_days
+        - balance_total_days
+
+    VacationMinutesBalance:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        balance_last_period_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        new_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        consumed_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        corrections_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+        balance_total_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - unit
+        - balance_last_period_minutes
+        - new_minutes
+        - consumed_minutes
+        - corrections_minutes
+        - balance_total_minutes
+
+    VacationAccountPayoff:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+      oneOf:
+        - $ref: '#/components/schemas/VacationDaysPayoff'
+        - $ref: '#/components/schemas/VacationMinutesPayoff'
+      discriminator:
+        propertyName: unit
+        mapping:
+          days: '#/components/schemas/VacationDaysPayoff'
+          minutes: '#/components/schemas/VacationMinutesPayoff'
+      required:
+        - unit
+
+    VacationDaysPayoff:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        payoff_days:
+          type: number
+          example: 1.5
+          nullable: true
+      required:
+        - unit
+        - payoff_days
+
+    VacationMinutesPayoff:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        payoff_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - unit
+        - payoff_minutes
+
+    VacationAccountCorrection:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+      oneOf:
+        - $ref: '#/components/schemas/VacationDaysCorrection'
+        - $ref: '#/components/schemas/VacationMinutesCorrection'
+      discriminator:
+        propertyName: unit
+        mapping:
+          days: '#/components/schemas/VacationDaysCorrection'
+          minutes: '#/components/schemas/VacationMinutesCorrection'
+      required:
+        - unit
+
+    VacationDaysCorrection:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        correction_days:
+          type: number
+          example: 0.5
+          nullable: true
+      required:
+        - unit
+        - correction_days
+
+    VacationMinutesCorrection:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+        correction_minutes:
+          type: integer
+          format: int32
+          example: 2400
+          nullable: true
+      required:
+        - unit
+        - correction_minutes
+
+    VacationAccountExit:
+      type: object
+      properties:
+        unit:
+          $ref: '#/components/schemas/VacationUnit'
+      oneOf:
+        - $ref: '#/components/schemas/VacationDaysExit'
+        - $ref: '#/components/schemas/VacationMinutesExit'
+      discriminator:
+        propertyName: unit
+        mapping:
+          days: '#/components/schemas/VacationDaysExit'
+          minutes: '#/components/schemas/VacationMinutesExit'
+      required:
+        - unit
+
+    VacationDaysExit:
+      allOf:
+        - $ref: '#/components/schemas/VacationDaysBalance'
+        - type: object
+          properties:
+            payoffs_days:
+              type: number
+              example: 1.5
+              nullable: true
+          required:
+            - payoffs_days
+
+    VacationMinutesExit:
+      allOf:
+        - $ref: '#/components/schemas/VacationMinutesBalance'
+        - type: object
+          properties:
+            payoffs_minutes:
+              type: integer
+              format: int32
+              example: 2400
+              nullable: true
+          required:
+            - payoffs_minutes
+
     WorkScheduleModelPartial:
       type: object
       properties:
@@ -5817,7 +6935,6 @@ components:
       required:
         - id
         - name
-
 
     WorkingTime:
       description: >
