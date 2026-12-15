@@ -3,6 +3,13 @@
 Guidance for coding agents working in this repository. See `README.md` for what the repository is
 and how it is published.
 
+## Commit messages
+
+We usually use semantic commit messages in the form `type(scope): Imperative summary`.
+Use a scope when it helps identify the affected SDK or component, for example
+`fix(dotnet): Update vulnerable dependencies`. Use `!` after the type or scope for a breaking
+change and explain the impact in a `BREAKING CHANGE:` footer.
+
 ## Keep the README current
 
 `README.md` describes the layout and the publishing flow, and it is what a reader meets first. A
