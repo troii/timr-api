@@ -17,6 +17,11 @@ import {
     AccountsFromJSON,
     AccountsToJSON,
 } from '../models/Accounts.js';
+import {
+    type ModelError,
+    ModelErrorFromJSON,
+    ModelErrorToJSON,
+} from '../models/ModelError.js';
 
 type QueryArguments<T> = {} extends T
     ? [query?: T, initOverrides?: RequestInit | runtime.InitOverrideFunction]

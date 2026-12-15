@@ -18,6 +18,11 @@ import {
     DurationUnitToJSON,
 } from '../models/DurationUnit.js';
 import {
+    type ModelError,
+    ModelErrorFromJSON,
+    ModelErrorToJSON,
+} from '../models/ModelError.js';
+import {
     type NoticeModeUser,
     NoticeModeUserFromJSON,
     NoticeModeUserToJSON,

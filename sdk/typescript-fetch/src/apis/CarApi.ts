@@ -38,6 +38,11 @@ import {
     CarsSortColumnToJSON,
 } from '../models/CarsSortColumn.js';
 import {
+    type ModelError,
+    ModelErrorFromJSON,
+    ModelErrorToJSON,
+} from '../models/ModelError.js';
+import {
     type SortDirection,
     SortDirectionFromJSON,
     SortDirectionToJSON,

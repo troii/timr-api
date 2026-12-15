@@ -10,6 +10,9 @@ def npmPackage = layout.buildDirectory.file("npm/timr-api-${npmPackageVersion}.t
 
 openApiGenerate {
     generatorName = 'typescript-fetch'
+    modelNameMappings = [
+            Error: 'ModelError'
+    ]
     gitHost = 'github.com'
     gitUserId = 'troii'
     gitRepoId = 'timr-api'
