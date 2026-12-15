@@ -1,0 +1,61 @@
+overlay: 1.0.0
+info:
+  title: Kotlin SDK generation overlay
+  version: 1.0.0
+actions:
+  - target: "$['components']['schemas']['AccountBooking']"
+    update:
+      x-gson-discriminator: true
+  # The Kotlin data class template uses this list to add union interfaces without class inheritance.
+  - target: "$['components']['schemas']['AccountsInitialization']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsBalance']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsWorkingTimeAccountPayoff']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsOvertimeSurchargePayoff']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsTravellingTimePayoff']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsExitPayoff']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsWorkingTimeAccountCorrection']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsOvertimeSurchargeCorrection']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsTravellingTimeCorrection']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsVacationCorrection']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsOvertimeSurchargeTransfer']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsTravellingTimeTransfer']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsExit']"
+    update:
+      x-kotlin-microprofile-union-interfaces:
+        - AccountBooking

@@ -48,7 +48,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountsOvertimeSurchargeTransfer.JSON_PROPERTY_OVERTIME_SURCHARGE_ACCOUNTS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class AccountsOvertimeSurchargeTransfer extends AccountBookingBase {
+public class AccountsOvertimeSurchargeTransfer extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_WORKING_TIME_ACCOUNT = "working_time_account";
   
   private JsonNullable<@Nullable WorkingTimeAccountTransfer> workingTimeAccount = JsonNullable.<WorkingTimeAccountTransfer>undefined();

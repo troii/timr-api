@@ -56,7 +56,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountsExit.JSON_PROPERTY_VACATION_ACCOUNT
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class AccountsExit extends AccountBookingBase {
+public class AccountsExit extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_BALANCE_PERIOD_START_DATE = "balance_period_start_date";
   
   private LocalDate balancePeriodStartDate;

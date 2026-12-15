@@ -23,7 +23,6 @@
 
 package com.timr.api.models
 
-import com.timr.api.models.AccountBookingBase
 import com.timr.api.models.AccountBookingType
 import com.timr.api.models.OvertimeSurchargeAccountBalance
 import com.timr.api.models.TravellingTimeAccountBalance
@@ -55,27 +54,27 @@ import com.google.gson.annotations.SerializedName
 data class AccountsBalance (
 
     @SerializedName("id")
-    override val id: kotlin.String,
+    val id: kotlin.String,
 
     @SerializedName("booking_type")
-    override val bookingType: AccountBookingType,
+    val bookingType: AccountBookingType,
 
     @SerializedName("user")
-    override val user: UserPartial,
+    val user: UserPartial,
 
     /* RFC 3339 date (ISO-8601) */
     @SerializedName("booking_date")
-    override val bookingDate: java.time.LocalDate,
+    val bookingDate: java.time.LocalDate,
 
     @SerializedName("created_by")
-    override val createdBy: UserPartial,
+    val createdBy: UserPartial,
 
     /* RFC 3339 date-time (ISO-8601) */
     @SerializedName("created_at")
-    override val createdAt: java.time.OffsetDateTime,
+    val createdAt: java.time.OffsetDateTime,
 
     @SerializedName("notes")
-    override val notes: kotlin.String?,
+    val notes: kotlin.String?,
 
     /* RFC 3339 date (ISO-8601) */
     @SerializedName("balance_period_start_date")
@@ -105,7 +104,7 @@ data class AccountsBalance (
     @SerializedName("vacation_account")
     val vacationAccount: VacationAccountBalance? = null
 
-) : AccountBookingBase {
+) : AccountBooking {
 
 
 }

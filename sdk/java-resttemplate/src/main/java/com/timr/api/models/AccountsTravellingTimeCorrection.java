@@ -45,7 +45,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountsTravellingTimeCorrection.JSON_PROPERTY_TRAVELLING_TIME_ACCOUNTS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class AccountsTravellingTimeCorrection extends AccountBookingBase {
+public class AccountsTravellingTimeCorrection extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_TRAVELLING_TIME_ACCOUNTS = "travelling_time_accounts";
   @jakarta.annotation.Nullable
   private JsonNullable<List<TravellingTimeAccountMovement>> travellingTimeAccounts = JsonNullable.<List<TravellingTimeAccountMovement>>undefined();

@@ -42,7 +42,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountsVacationCorrection.JSON_PROPERTY_VACATION_ACCOUNT
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class AccountsVacationCorrection extends AccountBookingBase {
+public class AccountsVacationCorrection extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_VACATION_ACCOUNT = "vacation_account";
   @jakarta.annotation.Nullable
   private JsonNullable<VacationAccountCorrection> vacationAccount = JsonNullable.<VacationAccountCorrection>undefined();

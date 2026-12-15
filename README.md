@@ -127,7 +127,7 @@ its own where a language needs something the others do not:
 |--------------------------|-----------------------------------|
 | `sdk/java-restclient/`   | Java, Spring `RestClient`         |
 | `sdk/java-resttemplate/` | Java, Spring `RestTemplate`       |
-| `sdk/kotlin-okhttp/`     | Kotlin, OkHttp, coroutines        |
+| `sdk/kotlin-okhttp/`     | Kotlin, OkHttp, coroutines, Gson |
 | `sdk/python/`            | Python                            |
 | `sdk/typescript-fetch/`  | TypeScript, `fetch`               |
 | `sdk/swift/`             | Swift, Alamofire, async/await     |
@@ -137,7 +137,8 @@ The generated sources are committed. They are produced by
 [OpenAPI Generator](https://openapi-generator.tech) and regenerated whenever the specification
 changes. Custom template differences are recorded in
 [sdk/custom-template-changes.md](sdk/custom-template-changes.md); fixes supplied by the generator
-use its upstream templates. The Java clients maintain their own `ApiClient` implementations and
+use its upstream templates. The Kotlin SDK uses `sdk/kotlin-okhttp/templates/` to generate its Gson
+adapter for account bookings. The Java clients maintain their own `ApiClient` implementations and
 exclude supporting files that only apply to the upstream client. Each package is built from a
 particular commit, which records the contract it speaks;
 the current source tree can contain changes that have not been published yet.

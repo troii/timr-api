@@ -43,7 +43,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountsWorkingTimeAccountPayoff.JSON_PROPERTY_WORKING_TIME_ACCOUNT
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class AccountsWorkingTimeAccountPayoff extends AccountBookingBase {
+public class AccountsWorkingTimeAccountPayoff extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_WORKING_TIME_ACCOUNT = "working_time_account";
   
   private JsonNullable<@Nullable WorkingTimeAccountPayoff> workingTimeAccount = JsonNullable.<WorkingTimeAccountPayoff>undefined();

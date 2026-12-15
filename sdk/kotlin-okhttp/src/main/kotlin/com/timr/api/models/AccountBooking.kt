@@ -43,65 +43,44 @@ import com.timr.api.models.UserPartial
 import com.timr.api.models.VacationAccountExit
 import com.timr.api.models.WorkingTimeAccountExit
 
-import com.google.gson.annotations.SerializedName
+import com.google.gson.JsonDeserializationContext
+import com.google.gson.JsonDeserializer
+import com.google.gson.JsonElement
+import com.google.gson.JsonParseException
+import com.google.gson.JsonSerializationContext
+import com.google.gson.JsonSerializer
+import com.google.gson.annotations.JsonAdapter
+import java.lang.reflect.Type
 
-/**
- * @param id
- * @param bookingType
- * @param user
- * @param bookingDate RFC 3339 date (ISO-8601)
- * @param createdBy
- * @param createdAt RFC 3339 date-time (ISO-8601)
- * @param notes
- * @param balancePeriodStartDate RFC 3339 date (ISO-8601)
- * @param balancePeriodEndDate RFC 3339 date (ISO-8601)
- * @param workFromHomeDaysFull complete days worked from home in current period
- * @param workFromHomeDaysPartial partial days worked from home in current period
- * @param workingTimeAccount
- * @param overtimeSurchargeAccounts
- * @param travellingTimeAccounts
- * @param vacationAccount
- */
+@JsonAdapter(AccountBookingAdapter::class)
+sealed interface AccountBooking
 
+internal class AccountBookingAdapter : JsonDeserializer<AccountBooking>, JsonSerializer<AccountBooking> {
+    override fun deserialize(json: JsonElement, type: Type, context: JsonDeserializationContext): AccountBooking {
+        val discriminator = if (json.isJsonObject) json.asJsonObject.get("booking_type") else null
+        if (discriminator == null || !discriminator.isJsonPrimitive || !discriminator.asJsonPrimitive.isString) {
+            throw JsonParseException("Expected string booking_type for AccountBooking")
+        }
 
-interface AccountBooking {
+        return when (val value = discriminator.asString) {
+            "balance" -> context.deserialize(json, AccountsBalance::class.java)
+            "exit" -> context.deserialize(json, AccountsExit::class.java)
+            "exit_payoff" -> context.deserialize(json, AccountsExitPayoff::class.java)
+            "initialization" -> context.deserialize(json, AccountsInitialization::class.java)
+            "overtime_surcharge_correction" -> context.deserialize(json, AccountsOvertimeSurchargeCorrection::class.java)
+            "overtime_surcharge_payoff" -> context.deserialize(json, AccountsOvertimeSurchargePayoff::class.java)
+            "overtime_surcharge_transfer" -> context.deserialize(json, AccountsOvertimeSurchargeTransfer::class.java)
+            "re_entry" -> context.deserialize(json, AccountsInitialization::class.java)
+            "travelling_time_correction" -> context.deserialize(json, AccountsTravellingTimeCorrection::class.java)
+            "travelling_time_payoff" -> context.deserialize(json, AccountsTravellingTimePayoff::class.java)
+            "travelling_time_transfer" -> context.deserialize(json, AccountsTravellingTimeTransfer::class.java)
+            "user_entry" -> context.deserialize(json, AccountsInitialization::class.java)
+            "vacation_correction" -> context.deserialize(json, AccountsVacationCorrection::class.java)
+            "working_time_account_correction" -> context.deserialize(json, AccountsWorkingTimeAccountCorrection::class.java)
+            "working_time_account_payoff" -> context.deserialize(json, AccountsWorkingTimeAccountPayoff::class.java)
+            else -> throw JsonParseException("Unknown AccountBooking booking_type: $value")
+        }
+    }
 
-    @get:SerializedName("booking_type")
-    val bookingType: AccountBookingType
-    @get:SerializedName("id")
-    val id: kotlin.String
-    @get:SerializedName("user")
-    val user: UserPartial
-    /* RFC 3339 date (ISO-8601) */
-    @get:SerializedName("booking_date")
-    val bookingDate: java.time.LocalDate
-    @get:SerializedName("created_by")
-    val createdBy: UserPartial
-    /* RFC 3339 date-time (ISO-8601) */
-    @get:SerializedName("created_at")
-    val createdAt: java.time.OffsetDateTime
-    @get:SerializedName("notes")
-    val notes: kotlin.String?
-    /* RFC 3339 date (ISO-8601) */
-    @get:SerializedName("balance_period_start_date")
-    val balancePeriodStartDate: java.time.LocalDate
-    /* RFC 3339 date (ISO-8601) */
-    @get:SerializedName("balance_period_end_date")
-    val balancePeriodEndDate: java.time.LocalDate
-    /* complete days worked from home in current period */
-    @get:SerializedName("work_from_home_days_full")
-    val workFromHomeDaysFull: kotlin.Int?
-    /* partial days worked from home in current period */
-    @get:SerializedName("work_from_home_days_partial")
-    val workFromHomeDaysPartial: kotlin.Int?
-    @get:SerializedName("working_time_account")
-    val workingTimeAccount: WorkingTimeAccountExit?
-    @get:SerializedName("overtime_surcharge_accounts")
-    val overtimeSurchargeAccounts: kotlin.collections.List<OvertimeSurchargeAccountExit>?
-    @get:SerializedName("travelling_time_accounts")
-    val travellingTimeAccounts: kotlin.collections.List<TravellingTimeAccountExit>?
-    @get:SerializedName("vacation_account")
-    val vacationAccount: VacationAccountExit?
-
+    override fun serialize(source: AccountBooking, type: Type, context: JsonSerializationContext): JsonElement = context.serialize(source, source.javaClass)
 }
-

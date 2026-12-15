@@ -1,0 +1,29 @@
+import com.google.gson.JsonDeserializationContext
+import com.google.gson.JsonDeserializer
+import com.google.gson.JsonElement
+import com.google.gson.JsonParseException
+import com.google.gson.JsonSerializationContext
+import com.google.gson.JsonSerializer
+import com.google.gson.annotations.JsonAdapter
+import java.lang.reflect.Type
+
+@JsonAdapter({{classname}}Adapter::class)
+sealed interface {{classname}}
+
+internal class {{classname}}Adapter : JsonDeserializer<{{classname}}>, JsonSerializer<{{classname}}> {
+    override fun deserialize(json: JsonElement, type: Type, context: JsonDeserializationContext): {{classname}} {
+        val discriminator = if (json.isJsonObject) json.asJsonObject.get("{{discriminator.propertyBaseName}}") else null
+        if (discriminator == null || !discriminator.isJsonPrimitive || !discriminator.asJsonPrimitive.isString) {
+            throw JsonParseException("Expected string {{discriminator.propertyBaseName}} for {{classname}}")
+        }
+
+        return when (val value = discriminator.asString) {
+{{#discriminator.mappedModels}}
+            "{{mappingName}}" -> context.deserialize(json, {{modelName}}::class.java)
+{{/discriminator.mappedModels}}
+            else -> throw JsonParseException("Unknown {{classname}} {{discriminator.propertyBaseName}}: $value")
+        }
+    }
+
+    override fun serialize(source: {{classname}}, type: Type, context: JsonSerializationContext): JsonElement = context.serialize(source, source.javaClass)
+}
