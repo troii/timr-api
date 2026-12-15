@@ -40,6 +40,17 @@ const guides = await Promise.all(
 )
 
 const spec = parse(bump.stdout)
+
+// Remove this fallback once the upstream contract declares the Account Booking tag.
+const accountBookings = spec.paths?.['/account-bookings']?.get
+if (accountBookings?.tags?.includes('AccountBooking')) {
+  accountBookings.tags = accountBookings.tags.map((tag) => tag === 'AccountBooking' ? 'Account Booking' : tag)
+  spec.tags = [
+    ...(spec.tags ?? []),
+    { name: 'Account Booking', description: 'The history of time account bookings for a User, including balances, corrections, transfers, and payouts.' },
+  ]
+}
+
 const apiTags = (spec.tags ?? []).map((tag) => tag.name)
 
 const clash = guides.find((guide) => apiTags.includes(guide.name))
