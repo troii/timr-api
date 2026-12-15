@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TravellingTimeAccountExit: Codable, JSONEncodable, Hashable {
+public struct TravellingTimeAccountExit: Sendable, Codable, Hashable {
 
     public var subcategory: TravellingTimeSubcategory
     public var percentage: Double

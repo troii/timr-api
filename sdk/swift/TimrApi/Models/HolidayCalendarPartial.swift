@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A holiday calendar. Its holidays are either generated automatically or maintained manually.  */
-public struct HolidayCalendarPartial: Codable, JSONEncodable, Hashable {
+public struct HolidayCalendarPartial: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -37,5 +34,4 @@ public struct HolidayCalendarPartial: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension HolidayCalendarPartial: Identifiable {}

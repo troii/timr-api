@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct DriveLogCreate: Codable, JSONEncodable, Hashable {
+public struct DriveLogCreate: Sendable, Codable, Hashable {
 
     /** RFC 3339 date-time (ISO-8601) */
     public var start: Date
@@ -24,13 +21,13 @@ public struct DriveLogCreate: Codable, JSONEncodable, Hashable {
     public var visited: String?
     public var driveLogCategoryId: String
     public var status: DriveLogStatus
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
     public var userId: String
     public var carId: String
     public var startLocation: LocationCreate?
     public var endLocation: LocationCreate?
 
-    public init(start: Date, end: Date? = nil, changed: Bool, startMileage: Int64, endMileage: Int64? = nil, route: String? = nil, purpose: String? = nil, visited: String? = nil, driveLogCategoryId: String, status: DriveLogStatus, metadata: [String: AnyCodable]? = nil, userId: String, carId: String, startLocation: LocationCreate? = nil, endLocation: LocationCreate? = nil) {
+    public init(start: Date, end: Date? = nil, changed: Bool, startMileage: Int64, endMileage: Int64? = nil, route: String? = nil, purpose: String? = nil, visited: String? = nil, driveLogCategoryId: String, status: DriveLogStatus, metadata: [String: JSONValue]? = nil, userId: String, carId: String, startLocation: LocationCreate? = nil, endLocation: LocationCreate? = nil) {
         self.start = start
         self.end = end
         self.changed = changed

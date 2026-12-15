@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A vehicle identified by &#x60;name&#x60; and license &#x60;plate&#x60;. &#x60;usable&#x60; says whether it can currently be selected.  */
-public struct Car: Codable, JSONEncodable, Hashable {
+public struct Car: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -20,9 +17,9 @@ public struct Car: Codable, JSONEncodable, Hashable {
     /** Identifier of the corresponding object in an external system. Set and owned by the client. */
     public var externalId: String?
     public var usable: Bool
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, name: String, plate: String, externalId: String?, usable: Bool, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, name: String, plate: String, externalId: String?, usable: Bool, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.name = name
         self.plate = plate
@@ -54,5 +51,4 @@ public struct Car: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension Car: Identifiable {}

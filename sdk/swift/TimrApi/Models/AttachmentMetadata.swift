@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Metadata of the attached file, as provided when it was uploaded. */
-public struct AttachmentMetadata: Codable, JSONEncodable, Hashable {
+public struct AttachmentMetadata: Sendable, Codable, Hashable {
 
     public var fileName: String
     /** Media type of the file. */

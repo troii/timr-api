@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class HolidayCalendarAPI {
 
@@ -19,11 +16,11 @@ open class HolidayCalendarAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: HolidayCalendarsPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchHolidayCalendars(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidayCalendarsSortColumn? = nil) async throws -> HolidayCalendarsPage {
-        return try await fetchHolidayCalendarsWithRequestBuilder(pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchHolidayCalendars(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidayCalendarsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> HolidayCalendarsPage {
+        return try await fetchHolidayCalendarsWithRequestBuilder(pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -41,31 +38,32 @@ open class HolidayCalendarAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<HolidayCalendarsPage> 
      */
-    open class func fetchHolidayCalendarsWithRequestBuilder(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidayCalendarsSortColumn? = nil) -> RequestBuilder<HolidayCalendarsPage> {
+    open class func fetchHolidayCalendarsWithRequestBuilder(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidayCalendarsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<HolidayCalendarsPage> {
         let localVariablePath = "/holiday-calendars"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<HolidayCalendarsPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<HolidayCalendarsPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -76,11 +74,11 @@ open class HolidayCalendarAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: HolidaysPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchHolidays(id: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidaysSortColumn? = nil) async throws -> HolidaysPage {
-        return try await fetchHolidaysWithRequestBuilder(id: id, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchHolidays(id: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidaysSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> HolidaysPage {
+        return try await fetchHolidaysWithRequestBuilder(id: id, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -99,45 +97,46 @@ open class HolidayCalendarAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<HolidaysPage> 
      */
-    open class func fetchHolidaysWithRequestBuilder(id: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidaysSortColumn? = nil) -> RequestBuilder<HolidaysPage> {
+    open class func fetchHolidaysWithRequestBuilder(id: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: HolidaysSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<HolidaysPage> {
         var localVariablePath = "/holiday-calendars/{id}/holidays"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<HolidaysPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<HolidaysPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Get a Holiday Calendar
      
      - parameter id: (path) ID of the Holiday Calendar. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: HolidayCalendarPartial
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getHolidayCalendar(id: String) async throws -> HolidayCalendarPartial {
-        return try await getHolidayCalendarWithRequestBuilder(id: id).execute().body
+    open class func getHolidayCalendar(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> HolidayCalendarPartial {
+        return try await getHolidayCalendarWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -151,26 +150,27 @@ open class HolidayCalendarAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Holiday Calendar. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<HolidayCalendarPartial> 
      */
-    open class func getHolidayCalendarWithRequestBuilder(id: String) -> RequestBuilder<HolidayCalendarPartial> {
+    open class func getHolidayCalendarWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<HolidayCalendarPartial> {
         var localVariablePath = "/holiday-calendars/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<HolidayCalendarPartial>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<HolidayCalendarPartial>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

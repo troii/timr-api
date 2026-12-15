@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Processing state of a Drive Log. &#x60;running&#x60; means the recording is still open; from &#x60;changeable&#x60; on it is closed and progressively locked down as it is approved, cleared, closed and archived. */
-public enum DriveLogStatus: String, Codable, CaseIterable {
+public enum DriveLogStatus: String, Sendable, Codable, CaseIterable {
     case changeable = "changeable"
     case locked = "locked"
     case approved = "approved"

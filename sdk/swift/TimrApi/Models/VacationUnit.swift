@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Unit a vacation entitlement is expressed in. */
-public enum VacationUnit: String, Codable, CaseIterable {
+public enum VacationUnit: String, Sendable, Codable, CaseIterable {
     case days = "days"
     case minutes = "minutes"
 }

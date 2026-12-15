@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct UserPartial: Codable, JSONEncodable, Hashable {
+public struct UserPartial: Sendable, Codable, Hashable {
 
     public static let emailRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** Unique identifier. Treat it as an opaque string. */
@@ -59,5 +56,4 @@ public struct UserPartial: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension UserPartial: Identifiable {}

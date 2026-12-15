@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Members shared by every kind of break time, including the discriminator. */
-public struct BreakTimeBase: Codable, JSONEncodable, Hashable {
+public struct BreakTimeBase: Sendable, Codable, Hashable {
 
     public var type: BreakTimeType
 

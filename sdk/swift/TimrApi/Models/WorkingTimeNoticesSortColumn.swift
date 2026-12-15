@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Working Time Notices. */
-public enum WorkingTimeNoticesSortColumn: String, Codable, CaseIterable {
+public enum WorkingTimeNoticesSortColumn: String, Sendable, Codable, CaseIterable {
     case start = "start"
 }

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Teams. &#x60;breadcrumbs&#x60; orders by the Team&#39;s full path, &#x60;name&#x60; by its own name only. */
-public enum TeamsSortColumn: String, Codable, CaseIterable {
+public enum TeamsSortColumn: String, Sendable, Codable, CaseIterable {
     case breadcrumbs = "breadcrumbs"
     case name = "name"
 }

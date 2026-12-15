@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class WorkScheduleModelAPI {
 
@@ -16,11 +13,11 @@ open class WorkScheduleModelAPI {
      Delete a Work Schedule Model
      
      - parameter id: (path) ID of the Work Schedule Model. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func deleteWorkScheduleModel(id: String) async throws {
-        return try await deleteWorkScheduleModelWithRequestBuilder(id: id).execute().body
+    open class func deleteWorkScheduleModel(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await deleteWorkScheduleModelWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -34,27 +31,28 @@ open class WorkScheduleModelAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Work Schedule Model. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteWorkScheduleModelWithRequestBuilder(id: String) -> RequestBuilder<Void> {
+    open class func deleteWorkScheduleModelWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Void> {
         var localVariablePath = "/work-schedule-models/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TimrAPI.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
-        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -64,11 +62,11 @@ open class WorkScheduleModelAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkScheduleModelsPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchWorkScheduleModels(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkScheduleModelSortColumn? = nil) async throws -> WorkScheduleModelsPage {
-        return try await fetchWorkScheduleModelsWithRequestBuilder(pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchWorkScheduleModels(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkScheduleModelSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkScheduleModelsPage {
+        return try await fetchWorkScheduleModelsWithRequestBuilder(pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -86,42 +84,43 @@ open class WorkScheduleModelAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkScheduleModelsPage> 
      */
-    open class func fetchWorkScheduleModelsWithRequestBuilder(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkScheduleModelSortColumn? = nil) -> RequestBuilder<WorkScheduleModelsPage> {
+    open class func fetchWorkScheduleModelsWithRequestBuilder(pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkScheduleModelSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkScheduleModelsPage> {
         let localVariablePath = "/work-schedule-models"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkScheduleModelsPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkScheduleModelsPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Get a Work Schedule Model
      
      - parameter id: (path) ID of the Work Schedule Model. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkScheduleModel
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getWorkScheduleModel(id: String) async throws -> WorkScheduleModel {
-        return try await getWorkScheduleModelWithRequestBuilder(id: id).execute().body
+    open class func getWorkScheduleModel(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkScheduleModel {
+        return try await getWorkScheduleModelWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -135,26 +134,27 @@ open class WorkScheduleModelAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Work Schedule Model. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkScheduleModel> 
      */
-    open class func getWorkScheduleModelWithRequestBuilder(id: String) -> RequestBuilder<WorkScheduleModel> {
+    open class func getWorkScheduleModelWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkScheduleModel> {
         var localVariablePath = "/work-schedule-models/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkScheduleModel>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkScheduleModel>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct AccountsExit: Codable, JSONEncodable, Hashable {
+public struct AccountsExit: Sendable, Codable, Hashable {
 
     public var id: String
     public var bookingType: AccountBookingType
@@ -93,5 +90,4 @@ public struct AccountsExit: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension AccountsExit: Identifiable {}

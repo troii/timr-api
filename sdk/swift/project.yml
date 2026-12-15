@@ -1,15 +1,20 @@
 name: TimrApi
+packages:
+  Alamofire:
+    url: https://github.com/Alamofire/Alamofire
+    from: 5.10.2
 targets:
   TimrApi:
     type: framework
     platform: iOS
-    deploymentTarget: "11.0"
+    deploymentTarget: "13.0"
     sources: [TimrApi]
     info:
       path: ./Info.plist
       version: 1.0.0
     settings:
+      SWIFT_VERSION: "6.0"
       APPLICATION_EXTENSION_API_ONLY: true
     scheme: {}
     dependencies:
-    - carthage: AnyCodable
+    - package: Alamofire

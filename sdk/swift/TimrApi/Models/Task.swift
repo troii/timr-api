@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A task, placed in the tree by &#x60;parent_task&#x60;, with the full path from the root in &#x60;breadcrumbs&#x60;. &#x60;bookable&#x60; and &#x60;billable&#x60; control recording and invoicing; &#x60;lock_date&#x60;, time windows and location constrain what may be recorded. Budget fields (&#x60;budget_*&#x60;) require the Budgets feature and administrator or task-leader access to this task, including overall task leaders. Task-leader access also requires Corporate Features. Otherwise these fields are omitted without an error; omission does not mean no budget is configured. &#x60;lock_date&#x60; requires Task Locking; &#x60;earliest_start_time&#x60; and &#x60;latest_end_time&#x60; require Recording Restrictions; &#x60;location_restriction_radius_meters&#x60; requires Geofence. These fields are otherwise omitted. &#x60;location&#x60; requires Task Locations, or Geofence when budget details are visible. */
-public struct Task: Codable, JSONEncodable, Hashable {
+public struct Task: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -52,9 +49,9 @@ public struct Task: Codable, JSONEncodable, Hashable {
     public var customField1: String?
     public var customField2: String?
     public var customField3: String?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, name: String, breadcrumbs: String, externalId: String?, parentTask: TaskPartial?, description: String?, descriptionExternal: String?, bookable: Bool, billable: Bool, projectTimeNotesRequired: Bool, startDate: Date?, endDate: Date?, lockDate: Date? = nil, earliestStartTime: String? = nil, latestEndTime: String? = nil, activeFrom: Date?, activeTo: Date?, budgetInherited: Bool? = nil, budgetPlanningType: BudgetPlanningType? = nil, budgetHoursPlanned: Double? = nil, budgetHourlyRate: Double? = nil, budgetPlanned: Double? = nil, budgetIncludeNonBillableProjectTimes: Bool? = nil, locationInherited: Bool? = nil, location: TaskLocation? = nil, locationRestrictionRadiusMeters: Int? = nil, customField1: String?, customField2: String?, customField3: String?, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, name: String, breadcrumbs: String, externalId: String?, parentTask: TaskPartial?, description: String?, descriptionExternal: String?, bookable: Bool, billable: Bool, projectTimeNotesRequired: Bool, startDate: Date?, endDate: Date?, lockDate: Date? = nil, earliestStartTime: String? = nil, latestEndTime: String? = nil, activeFrom: Date?, activeTo: Date?, budgetInherited: Bool? = nil, budgetPlanningType: BudgetPlanningType? = nil, budgetHoursPlanned: Double? = nil, budgetHourlyRate: Double? = nil, budgetPlanned: Double? = nil, budgetIncludeNonBillableProjectTimes: Bool? = nil, locationInherited: Bool? = nil, location: TaskLocation? = nil, locationRestrictionRadiusMeters: Int? = nil, customField1: String?, customField2: String?, customField3: String?, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.name = name
         self.breadcrumbs = breadcrumbs
@@ -158,5 +155,4 @@ public struct Task: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension Task: Identifiable {}

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** For budget writes, task-leader authorization is checked for this task, including overall task leadership. */
-public struct TaskUpdate: Codable, JSONEncodable, Hashable {
+public struct TaskUpdate: Sendable, Codable, Hashable {
 
     public var name: String?
     /** returns the id of the immediate parent task if the task has one. Use this id when creating or a updating a task in order to locate it at the right place in your task tree. */
@@ -56,11 +53,11 @@ public struct TaskUpdate: Codable, JSONEncodable, Hashable {
     public var customField2: String?
     /** you can configure custom fields for tasks in the settings of timr under Administration/Settings/Tasks. To add a new custom field, simply choose a name for the field. */
     public var customField3: String?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
     /** Whether to recalculate existing project times after a budget change. Required when budget_planning_type or budget_hourly_rate is supplied. The same budget permissions apply, including false. */
     public var budgetUpdateProjectTimes: Bool?
 
-    public init(name: String? = nil, parentTaskId: String? = nil, externalId: String? = nil, description: String? = nil, descriptionExternal: String? = nil, bookable: Bool? = nil, billable: Bool? = nil, projectTimeNotesRequired: Bool? = nil, startDate: Date? = nil, endDate: Date? = nil, lockDate: Date? = nil, earliestStartTime: String? = nil, latestEndTime: String? = nil, budgetPlanningType: BudgetPlanningTypeRequest? = nil, budgetHoursPlanned: Double? = nil, budgetHourlyRate: Double? = nil, budgetPlanned: Double? = nil, budgetIncludeNonBillableProjectTimes: Bool? = nil, locationInherited: Bool? = nil, location: TaskLocation? = nil, locationRestrictionRadiusMeters: Int? = nil, customField1: String? = nil, customField2: String? = nil, customField3: String? = nil, metadata: [String: AnyCodable]? = nil, budgetUpdateProjectTimes: Bool? = nil) {
+    public init(name: String? = nil, parentTaskId: String? = nil, externalId: String? = nil, description: String? = nil, descriptionExternal: String? = nil, bookable: Bool? = nil, billable: Bool? = nil, projectTimeNotesRequired: Bool? = nil, startDate: Date? = nil, endDate: Date? = nil, lockDate: Date? = nil, earliestStartTime: String? = nil, latestEndTime: String? = nil, budgetPlanningType: BudgetPlanningTypeRequest? = nil, budgetHoursPlanned: Double? = nil, budgetHourlyRate: Double? = nil, budgetPlanned: Double? = nil, budgetIncludeNonBillableProjectTimes: Bool? = nil, locationInherited: Bool? = nil, location: TaskLocation? = nil, locationRestrictionRadiusMeters: Int? = nil, customField1: String? = nil, customField2: String? = nil, customField3: String? = nil, metadata: [String: JSONValue]? = nil, budgetUpdateProjectTimes: Bool? = nil) {
         self.name = name
         self.parentTaskId = parentTaskId
         self.externalId = externalId

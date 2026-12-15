@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** One trip in a &#x60;car&#x60;: &#x60;start&#x60; and &#x60;end&#x60;, &#x60;start_mileage&#x60; and &#x60;end_mileage&#x60; with the resulting &#x60;distance&#x60;, the &#x60;purpose&#x60;, the places &#x60;visited&#x60;, and its &#x60;drive_log_category&#x60;. May include a recorded GPS &#x60;route&#x60;.  */
-public struct DriveLog: Codable, JSONEncodable, Hashable {
+public struct DriveLog: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -43,9 +40,9 @@ public struct DriveLog: Codable, JSONEncodable, Hashable {
     /** Read-only. The User who last modified the entry, or null if the change was not made in a user context.  */
     public var lastModifiedBy: UserPartial?
     public var status: DriveLogStatus
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, start: Date, end: Date?, duration: Duration?, changed: Bool, startMileage: Int64, endMileage: Int64?, distance: Int64?, route: String?, purpose: String?, visited: String?, user: UserPartial, car: CarPartial, driveLogCategory: DriveLogCategoryPartial, startVenue: VenuePartial?, endVenue: VenuePartial?, hasTrack: Bool, startLocation: Location?, endLocation: Location?, startPlatform: Platform?, endPlatform: Platform?, lastModified: Date, lastModifiedBy: UserPartial?, status: DriveLogStatus, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, start: Date, end: Date?, duration: Duration?, changed: Bool, startMileage: Int64, endMileage: Int64?, distance: Int64?, route: String?, purpose: String?, visited: String?, user: UserPartial, car: CarPartial, driveLogCategory: DriveLogCategoryPartial, startVenue: VenuePartial?, endVenue: VenuePartial?, hasTrack: Bool, startLocation: Location?, endLocation: Location?, startPlatform: Platform?, endPlatform: Platform?, lastModified: Date, lastModifiedBy: UserPartial?, status: DriveLogStatus, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.start = start
         self.end = end
@@ -134,5 +131,4 @@ public struct DriveLog: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension DriveLog: Identifiable {}

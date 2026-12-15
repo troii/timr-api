@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct DeletedEntryWithMetadata: Codable, JSONEncodable, Hashable {
+public struct DeletedEntryWithMetadata: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -18,9 +15,9 @@ public struct DeletedEntryWithMetadata: Codable, JSONEncodable, Hashable {
     public var lastModified: Date
     /** Read-only. The User who last modified the entry, or null if the change was not made in a user context.  */
     public var lastModifiedBy: UserPartial?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, lastModified: Date, lastModifiedBy: UserPartial?, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, lastModified: Date, lastModifiedBy: UserPartial?, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.lastModified = lastModified
         self.lastModifiedBy = lastModifiedBy
@@ -46,5 +43,4 @@ public struct DeletedEntryWithMetadata: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension DeletedEntryWithMetadata: Identifiable {}

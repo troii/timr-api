@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Further classification of a Working Time Type within its category. */
-public enum WorkingTimeTypeSubCategory: String, Codable, CaseIterable {
+public enum WorkingTimeTypeSubCategory: String, Sendable, Codable, CaseIterable {
     case present = "present"
     case workFromHome = "work_from_home"
     case away = "away"

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Members shared by every kind of vacation account, including the discriminator. */
-public struct VacationAccountBase: Codable, JSONEncodable, Hashable {
+public struct VacationAccountBase: Sendable, Codable, Hashable {
 
     public var unit: VacationUnit
 

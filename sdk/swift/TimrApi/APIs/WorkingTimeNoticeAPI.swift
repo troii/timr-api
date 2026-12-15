@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class WorkingTimeNoticeAPI {
 
@@ -16,11 +13,11 @@ open class WorkingTimeNoticeAPI {
      Create a Working Time Notice
      
      - parameter workingTimeNoticeCreate: (body) Working Time Notice entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkingTimeNotice
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func createWorkingTimeNotice(workingTimeNoticeCreate: WorkingTimeNoticeCreate) async throws -> WorkingTimeNotice {
-        return try await createWorkingTimeNoticeWithRequestBuilder(workingTimeNoticeCreate: workingTimeNoticeCreate).execute().body
+    open class func createWorkingTimeNotice(workingTimeNoticeCreate: WorkingTimeNoticeCreate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkingTimeNotice {
+        return try await createWorkingTimeNoticeWithRequestBuilder(workingTimeNoticeCreate: workingTimeNoticeCreate, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -34,35 +31,36 @@ open class WorkingTimeNoticeAPI {
        - type: oauth2
        - name: OAuth2
      - parameter workingTimeNoticeCreate: (body) Working Time Notice entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkingTimeNotice> 
      */
-    open class func createWorkingTimeNoticeWithRequestBuilder(workingTimeNoticeCreate: WorkingTimeNoticeCreate) -> RequestBuilder<WorkingTimeNotice> {
+    open class func createWorkingTimeNoticeWithRequestBuilder(workingTimeNoticeCreate: WorkingTimeNoticeCreate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkingTimeNotice> {
         let localVariablePath = "/working-time-notices"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: workingTimeNoticeCreate)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: workingTimeNoticeCreate, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNotice>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNotice>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Delete a Working Time Notice
      
      - parameter id: (path) ID of the Working Time Notice. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func deleteWorkingTimeNotice(id: String) async throws {
-        return try await deleteWorkingTimeNoticeWithRequestBuilder(id: id).execute().body
+    open class func deleteWorkingTimeNotice(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await deleteWorkingTimeNoticeWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -76,27 +74,28 @@ open class WorkingTimeNoticeAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Working Time Notice. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteWorkingTimeNoticeWithRequestBuilder(id: String) -> RequestBuilder<Void> {
+    open class func deleteWorkingTimeNoticeWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Void> {
         var localVariablePath = "/working-time-notices/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TimrAPI.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
-        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -111,11 +110,11 @@ open class WorkingTimeNoticeAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkingTimeNoticePage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchWorkingTimeNotices(from: Date? = nil, to: Date? = nil, lastModifiedAfter: Date? = nil, workingTimeTypes: [String]? = nil, users: [String]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeNoticesSortColumn? = nil) async throws -> WorkingTimeNoticePage {
-        return try await fetchWorkingTimeNoticesWithRequestBuilder(from: from, to: to, lastModifiedAfter: lastModifiedAfter, workingTimeTypes: workingTimeTypes, users: users, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchWorkingTimeNotices(from: Date? = nil, to: Date? = nil, lastModifiedAfter: Date? = nil, workingTimeTypes: [String]? = nil, users: [String]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeNoticesSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkingTimeNoticePage {
+        return try await fetchWorkingTimeNoticesWithRequestBuilder(from: from, to: to, lastModifiedAfter: lastModifiedAfter, workingTimeTypes: workingTimeTypes, users: users, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -138,47 +137,48 @@ open class WorkingTimeNoticeAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkingTimeNoticePage> 
      */
-    open class func fetchWorkingTimeNoticesWithRequestBuilder(from: Date? = nil, to: Date? = nil, lastModifiedAfter: Date? = nil, workingTimeTypes: [String]? = nil, users: [String]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeNoticesSortColumn? = nil) -> RequestBuilder<WorkingTimeNoticePage> {
+    open class func fetchWorkingTimeNoticesWithRequestBuilder(from: Date? = nil, to: Date? = nil, lastModifiedAfter: Date? = nil, workingTimeTypes: [String]? = nil, users: [String]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeNoticesSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkingTimeNoticePage> {
         let localVariablePath = "/working-time-notices"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "from": (wrappedValue: from?.encodeToJSON(), isExplode: true),
-            "to": (wrappedValue: to?.encodeToJSON(), isExplode: true),
-            "last_modified_after": (wrappedValue: lastModifiedAfter?.encodeToJSON(), isExplode: true),
-            "working_time_types": (wrappedValue: workingTimeTypes?.encodeToJSON(), isExplode: true),
-            "users": (wrappedValue: users?.encodeToJSON(), isExplode: true),
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "from": (wrappedValue: from?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "to": (wrappedValue: to?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "last_modified_after": (wrappedValue: lastModifiedAfter?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "working_time_types": (wrappedValue: workingTimeTypes?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "users": (wrappedValue: users?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNoticePage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNoticePage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Get a Working Time Notice
      
      - parameter id: (path) ID of the Working Time Notice. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkingTimeNotice
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getWorkingTimeNotice(id: String) async throws -> WorkingTimeNotice {
-        return try await getWorkingTimeNoticeWithRequestBuilder(id: id).execute().body
+    open class func getWorkingTimeNotice(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkingTimeNotice {
+        return try await getWorkingTimeNoticeWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -192,27 +192,28 @@ open class WorkingTimeNoticeAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Working Time Notice. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkingTimeNotice> 
      */
-    open class func getWorkingTimeNoticeWithRequestBuilder(id: String) -> RequestBuilder<WorkingTimeNotice> {
+    open class func getWorkingTimeNoticeWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkingTimeNotice> {
         var localVariablePath = "/working-time-notices/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNotice>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNotice>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -220,11 +221,11 @@ open class WorkingTimeNoticeAPI {
      
      - parameter id: (path) ID of the Working Time Notice. 
      - parameter workingTimeNoticeUpdate: (body) Working Time Notice entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkingTimeNotice
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func updateWorkingTimeNotice(id: String, workingTimeNoticeUpdate: WorkingTimeNoticeUpdate) async throws -> WorkingTimeNotice {
-        return try await updateWorkingTimeNoticeWithRequestBuilder(id: id, workingTimeNoticeUpdate: workingTimeNoticeUpdate).execute().body
+    open class func updateWorkingTimeNotice(id: String, workingTimeNoticeUpdate: WorkingTimeNoticeUpdate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkingTimeNotice {
+        return try await updateWorkingTimeNoticeWithRequestBuilder(id: id, workingTimeNoticeUpdate: workingTimeNoticeUpdate, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -239,26 +240,27 @@ open class WorkingTimeNoticeAPI {
        - name: OAuth2
      - parameter id: (path) ID of the Working Time Notice. 
      - parameter workingTimeNoticeUpdate: (body) Working Time Notice entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkingTimeNotice> 
      */
-    open class func updateWorkingTimeNoticeWithRequestBuilder(id: String, workingTimeNoticeUpdate: WorkingTimeNoticeUpdate) -> RequestBuilder<WorkingTimeNotice> {
+    open class func updateWorkingTimeNoticeWithRequestBuilder(id: String, workingTimeNoticeUpdate: WorkingTimeNoticeUpdate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkingTimeNotice> {
         var localVariablePath = "/working-time-notices/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: workingTimeNoticeUpdate)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: workingTimeNoticeUpdate, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNotice>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkingTimeNotice>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

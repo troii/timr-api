@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Attachments. &#x60;uploaded_at&#x60; orders by the time the upload completed. */
-public enum AttachmentsSortColumn: String, Codable, CaseIterable {
+public enum AttachmentsSortColumn: String, Sendable, Codable, CaseIterable {
     case uploadedAt = "uploaded_at"
 }

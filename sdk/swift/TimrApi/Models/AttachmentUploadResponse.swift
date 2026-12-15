@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A registered upload of a file, with the pre-signed URL to upload the file to. */
-public struct AttachmentUploadResponse: Codable, JSONEncodable, Hashable {
+public struct AttachmentUploadResponse: Sendable, Codable, Hashable {
 
     /** Unique identifier of the attachment. Treat it as an opaque string. */
     public var id: UUID
@@ -41,5 +38,4 @@ public struct AttachmentUploadResponse: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension AttachmentUploadResponse: Identifiable {}

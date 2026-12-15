@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Kind of break. &#x60;manual&#x60; was entered by the user, &#x60;automatic&#x60; was deducted by timr, &#x60;ongoing&#x60; is a break that has started and not yet ended. */
-public enum BreakTimeType: String, Codable, CaseIterable {
+public enum BreakTimeType: String, Sendable, Codable, CaseIterable {
     case manual = "manual"
     case ongoing = "ongoing"
     case automatic = "automatic"

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for deleted entries. */
-public enum DeletedEntrySortColumn: String, Codable, CaseIterable {
+public enum DeletedEntrySortColumn: String, Sendable, Codable, CaseIterable {
     case lastModified = "last_modified"
 }

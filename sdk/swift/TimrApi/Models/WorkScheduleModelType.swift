@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** How the target working time of the model is defined. */
-public enum WorkScheduleModelType: String, Codable, CaseIterable {
+public enum WorkScheduleModelType: String, Sendable, Codable, CaseIterable {
     case dailyTargetHours = "daily_target_hours"
     case normalWorkingTime = "normal_working_time"
 }

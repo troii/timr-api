@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Announces that &#x60;user&#x60; spends the days from &#x60;start&#x60; to &#x60;end&#x60; on &#x60;working_time_type&#x60;. Notices always cover whole days: &#x60;start&#x60; is the beginning of the first day and &#x60;end&#x60; the beginning of the day after the last day, both at 00:00 in the user&#39;s local time. */
-public struct WorkingTimeNotice: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeNotice: Sendable, Codable, Hashable {
 
     public static let startRule = StringRule(minLength: nil, maxLength: nil, pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$")
     public static let endRule = StringRule(minLength: nil, maxLength: nil, pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$")
@@ -67,5 +64,4 @@ public struct WorkingTimeNotice: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension WorkingTimeNotice: Identifiable {}

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** corresponding to the chosen planning type some properties cannot be set:   * none: no further budget properties can be set   * user_hourly_rate: budget_hourly_rate cannot be set   * inherited: budget settings are inherited from the parent task  for the remaining two types all budget properties are supported  */
-public enum BudgetPlanningTypeRequest: String, Codable, CaseIterable {
+public enum BudgetPlanningTypeRequest: String, Sendable, Codable, CaseIterable {
     case _none = "none"
     case taskHourlyRate = "task_hourly_rate"
     case userHourlyRate = "user_hourly_rate"

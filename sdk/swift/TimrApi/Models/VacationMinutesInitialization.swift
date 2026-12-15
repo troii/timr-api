@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct VacationMinutesInitialization: Codable, JSONEncodable, Hashable {
+public struct VacationMinutesInitialization: Sendable, Codable, Hashable {
 
     public var unit: VacationUnit
     public var balanceTotalMinutes: Int?

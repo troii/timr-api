@@ -10,6 +10,9 @@ types, work schedule models and holiday calendars.
 
 ## Installation
 
+The package requires Swift 6 and Alamofire 5.10.2 or later in the 5.x series.
+Minimum deployment targets are iOS 13, macOS 10.15, tvOS 13 and watchOS 6.
+
 ### Swift Package Manager
 
 ```swift
@@ -39,6 +42,20 @@ for car in cars.data {
 
 `TimrAPI.basePath` defaults to `https://api.timr.com/v1`; set it to point at another
 environment.
+
+## Migrating from the Swift 5 generator
+
+Static configuration still applies to requests by default. To keep credentials and headers
+separate across concurrent clients, pass a dedicated `TimrAPIConfiguration` to each call.
+For example, use `try await CarAPI.fetchCars(apiConfiguration: configuration)`.
+Request builders still require an explicit `addCredential()` for URL credentials.
+
+- Models use `JSONValue` for free-form JSON such as metadata. Replace `AnyCodable` values
+  with the corresponding enum cases. Use `Encodable` in place of `JSONEncodable`.
+- Async methods declare `throws(ErrorResponse)`. Method references and overrides must
+  account for the added configuration parameter.
+- Request builders require Sendable response types and `@Sendable` completion handlers.
+  Set `apiResponseQueue` on the configuration before calling `execute(completion:)`.
 
 ## Authentication
 

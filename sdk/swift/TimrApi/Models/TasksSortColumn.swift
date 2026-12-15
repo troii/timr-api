@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Tasks. &#x60;breadcrumbs&#x60; orders by the Task&#39;s full path, &#x60;name&#x60; by its own name only. */
-public enum TasksSortColumn: String, Codable, CaseIterable {
+public enum TasksSortColumn: String, Sendable, Codable, CaseIterable {
     case breadcrumbs = "breadcrumbs"
     case name = "name"
 }

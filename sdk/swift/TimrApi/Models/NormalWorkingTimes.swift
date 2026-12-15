@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct NormalWorkingTimes: Codable, JSONEncodable, Hashable {
+public struct NormalWorkingTimes: Sendable, Codable, Hashable {
 
     public var start: String?
     public var end: String?

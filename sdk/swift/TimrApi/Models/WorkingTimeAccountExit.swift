@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct WorkingTimeAccountExit: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeAccountExit: Sendable, Codable, Hashable {
 
     public var workingTimeMinutes: Int?
     public var paidTimeOffMinutes: Int?

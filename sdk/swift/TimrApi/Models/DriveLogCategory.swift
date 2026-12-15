@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A drive log category with a &#x60;name&#x60; and a display &#x60;color&#x60;; &#x60;business&#x60; marks it as business travel.  */
-public struct DriveLogCategory: Codable, JSONEncodable, Hashable {
+public struct DriveLogCategory: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -55,5 +52,4 @@ public struct DriveLogCategory: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension DriveLogCategory: Identifiable {}

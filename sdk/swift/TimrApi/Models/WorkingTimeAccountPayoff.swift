@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct WorkingTimeAccountPayoff: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeAccountPayoff: Sendable, Codable, Hashable {
 
     public var payoffMinutes: Int?
 

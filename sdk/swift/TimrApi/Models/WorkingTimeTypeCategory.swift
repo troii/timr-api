@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Category of a Working Time Type. &#x60;attendance_time&#x60; counts as time at work, the remaining categories describe kinds of absence. */
-public enum WorkingTimeTypeCategory: String, Codable, CaseIterable {
+public enum WorkingTimeTypeCategory: String, Sendable, Codable, CaseIterable {
     case attendanceTime = "attendance_time"
     case vacation = "vacation"
     case paidTimeOff = "paid_time_off"

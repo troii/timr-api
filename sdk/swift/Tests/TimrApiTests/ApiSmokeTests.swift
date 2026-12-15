@@ -3,6 +3,15 @@ import XCTest
 @testable import TimrApi
 
 final class ApiSmokeTests: XCTestCase {
+    func testCredentialsAreOptInAndUseTheRequestConfiguration() {
+        let credential = URLCredential(user: "user", password: "example", persistence: .none)
+        let configuration = TimrAPIConfiguration(credential: credential)
+        let request = UserAPI.getUserWithRequestBuilder(id: "user123", apiConfiguration: configuration)
+
+        XCTAssertNil(request.credential)
+        XCTAssertEqual(request.addCredential().credential, credential)
+    }
+
     func testAuthenticatedRequestTargetsEndpointAndFixtureDecodes() throws {
         TimrAPI.basePath = "https://example.test/v1"
         TimrAPI.customHeaders = ["Authorization": "Bearer token-abc"]
@@ -41,7 +50,7 @@ final class ApiSmokeTests: XCTestCase {
     }
 
     private func fixtureURL(_ name: String) -> URL {
-        URL(fileURLWithPath: #file)
+        URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .deletingLastPathComponent()

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct OvertimeSurchargeAccount: Codable, JSONEncodable, Hashable {
+public struct OvertimeSurchargeAccount: Sendable, Codable, Hashable {
 
     public var balanceLastPeriodMinutes: Int?
     public var newMinutes: Int?

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public enum TravellingTimeSubcategory: String, Codable, CaseIterable {
+public enum TravellingTimeSubcategory: String, Sendable, Codable, CaseIterable {
     case activeDrivingTime = "active_driving_time"
     case passiveTravellingTime = "passive_travelling_time"
 }

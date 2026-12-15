@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public enum BreakTimeUpdate: Codable, JSONEncodable, Hashable {
+public enum BreakTimeUpdate: Sendable, Codable, Hashable {
     case typeBreakTimeManual(BreakTimeManual)
     case typeBreakTimeOngoing(BreakTimeOngoing)
 

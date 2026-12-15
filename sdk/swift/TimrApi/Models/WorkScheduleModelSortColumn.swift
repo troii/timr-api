@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Work Schedule Models. */
-public enum WorkScheduleModelSortColumn: String, Codable, CaseIterable {
+public enum WorkScheduleModelSortColumn: String, Sendable, Codable, CaseIterable {
     case name = "name"
 }

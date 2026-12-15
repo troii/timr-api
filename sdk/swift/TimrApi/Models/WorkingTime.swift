@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** One continuous stretch from &#x60;start&#x60; to &#x60;end&#x60;, classified by its &#x60;working_time_type&#x60;. Attendance entries carry &#x60;break_times&#x60;, locations and the platform they were recorded on; an entry derived from a multi-day absence links back to its &#x60;working_time_date_span&#x60;.  */
-public struct WorkingTime: Codable, JSONEncodable, Hashable {
+public struct WorkingTime: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -37,9 +34,9 @@ public struct WorkingTime: Codable, JSONEncodable, Hashable {
     /** Read-only. The User who last modified the entry, or null if the change was not made in a user context.  */
     public var lastModifiedBy: UserPartial?
     public var status: WorkingTimeStatus
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, start: Date, end: Date?, breakTimeTotalMinutes: Int, breakTimes: [BreakTime], duration: Duration?, changed: Bool, notes: String?, user: UserPartial, workingTimeType: WorkingTimeTypePartial, workingTimeDateSpan: WorkingTimeDateSpanPartial?, startLocation: Location?, endLocation: Location?, startPlatform: Platform?, endPlatform: Platform?, lastModified: Date, lastModifiedBy: UserPartial?, status: WorkingTimeStatus, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, start: Date, end: Date?, breakTimeTotalMinutes: Int, breakTimes: [BreakTime], duration: Duration?, changed: Bool, notes: String?, user: UserPartial, workingTimeType: WorkingTimeTypePartial, workingTimeDateSpan: WorkingTimeDateSpanPartial?, startLocation: Location?, endLocation: Location?, startPlatform: Platform?, endPlatform: Platform?, lastModified: Date, lastModifiedBy: UserPartial?, status: WorkingTimeStatus, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.start = start
         self.end = end
@@ -110,5 +107,4 @@ public struct WorkingTime: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension WorkingTime: Identifiable {}

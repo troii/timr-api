@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public enum AccountBookingType: String, Codable, CaseIterable {
+public enum AccountBookingType: String, Sendable, Codable, CaseIterable {
     case initialization = "initialization"
     case userEntry = "user_entry"
     case reEntry = "re_entry"

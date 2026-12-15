@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Traffic-light rating of the flex time balance. The thresholds are an account setting and are not part of this contract. */
-public enum FlexTimeIndicator: String, Codable, CaseIterable {
+public enum FlexTimeIndicator: String, Sendable, Codable, CaseIterable {
     case green = "green"
     case yellow = "yellow"
     case red = "red"

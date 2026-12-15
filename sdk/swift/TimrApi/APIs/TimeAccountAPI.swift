@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class TimeAccountAPI {
 
@@ -17,11 +14,11 @@ open class TimeAccountAPI {
      
      - parameter id: (path) ID of the User. 
      - parameter date: (path) Day to return the balances for. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Accounts
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getUserAccounts(id: String, date: Date) async throws -> Accounts {
-        return try await getUserAccountsWithRequestBuilder(id: id, date: date).execute().body
+    open class func getUserAccounts(id: String, date: Date, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> Accounts {
+        return try await getUserAccountsWithRequestBuilder(id: id, date: date, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -36,9 +33,10 @@ open class TimeAccountAPI {
        - name: OAuth2
      - parameter id: (path) ID of the User. 
      - parameter date: (path) Day to return the balances for. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Accounts> 
      */
-    open class func getUserAccountsWithRequestBuilder(id: String, date: Date) -> RequestBuilder<Accounts> {
+    open class func getUserAccountsWithRequestBuilder(id: String, date: Date, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Accounts> {
         var localVariablePath = "/users/{id}/accounts/{date}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -46,19 +44,19 @@ open class TimeAccountAPI {
         let datePreEscape = "\(APIHelper.mapValueToPathItem(date))"
         let datePostEscape = datePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{date}", with: datePostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Accounts>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Accounts>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

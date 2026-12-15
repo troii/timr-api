@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Cars. */
-public enum CarsSortColumn: String, Codable, CaseIterable {
+public enum CarsSortColumn: String, Sendable, Codable, CaseIterable {
     case name = "name"
 }

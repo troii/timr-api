@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TaskToUserAssignmentUpsert: Codable, JSONEncodable, Hashable {
+public struct TaskToUserAssignmentUpsert: Sendable, Codable, Hashable {
 
     /** Requires the Budgets feature and administrator or task-leader access to this task, including overall task leaders. Task leaders also need Corporate Features. Supplying this field without permission, including null to clear it, rejects the entire assignment request with HTTP 403. Omit it to leave the budget unchanged. */
     public var hoursPlanned: Double?

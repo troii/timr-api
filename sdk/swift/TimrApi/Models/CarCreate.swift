@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct CarCreate: Codable, JSONEncodable, Hashable {
+public struct CarCreate: Sendable, Codable, Hashable {
 
     public static let nameRule = StringRule(minLength: 1, maxLength: 191, pattern: nil)
     public static let plateRule = StringRule(minLength: 1, maxLength: 191, pattern: nil)
@@ -19,9 +16,9 @@ public struct CarCreate: Codable, JSONEncodable, Hashable {
     /** Identifier of the corresponding object in an external system. Set and owned by the client. */
     public var externalId: String?
     public var usable: Bool?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(name: String, plate: String, externalId: String? = nil, usable: Bool? = nil, metadata: [String: AnyCodable]? = nil) {
+    public init(name: String, plate: String, externalId: String? = nil, usable: Bool? = nil, metadata: [String: JSONValue]? = nil) {
         self.name = name
         self.plate = plate
         self.externalId = externalId

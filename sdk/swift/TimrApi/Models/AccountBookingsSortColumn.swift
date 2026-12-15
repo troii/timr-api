@@ -6,10 +6,7 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public enum AccountBookingsSortColumn: String, Codable, CaseIterable {
+public enum AccountBookingsSortColumn: String, Sendable, Codable, CaseIterable {
     case bookingDate = "booking_date"
 }
