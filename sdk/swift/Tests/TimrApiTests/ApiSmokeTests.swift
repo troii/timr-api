@@ -1,28 +1,24 @@
 import Foundation
 import XCTest
-@testable import TimrApi
+import TimrApi
 
 final class ApiSmokeTests: XCTestCase {
-    func testCredentialsAreOptInAndUseTheRequestConfiguration() {
+    func testCredentialsStayScopedToTheRequestConfiguration() {
         let credential = URLCredential(user: "user", password: "example", persistence: .none)
         let configuration = TimrAPIConfiguration(credential: credential)
         let request = UserAPI.getUserWithRequestBuilder(id: "user123", apiConfiguration: configuration)
 
-        XCTAssertNil(request.credential)
-        XCTAssertEqual(request.addCredential().credential, credential)
+        let otherRequest = UserAPI.getUserWithRequestBuilder(id: "user123", apiConfiguration: TimrAPIConfiguration())
+
+        XCTAssertEqual(request.credential, credential)
+        XCTAssertNil(otherRequest.credential)
     }
 
     func testAuthenticatedRequestTargetsEndpointAndFixtureDecodes() throws {
-        TimrAPI.basePath = "https://example.test/v1"
-        TimrAPI.customHeaders = ["Authorization": "Bearer token-abc"]
-        defer {
-            TimrAPI.basePath = "https://api.timr.com/v1"
-            TimrAPI.customHeaders = [:]
-        }
-
-        let request = UserAPI.getUserWithRequestBuilder(id: "user123")
+        let configuration = TimrAPIConfiguration(basePath: "https://example.test/v1", customHeaders: ["Authorization": "Bearer token-abc"])
+        let request = UserAPI.getUserWithRequestBuilder(id: "user123", apiConfiguration: configuration)
         let fixture = fixtureURL("user.json")
-        let user = try CodableHelper.jsonDecoder.decode(User.self, from: Data(contentsOf: fixture))
+        let user = try configuration.codableHelper.jsonDecoder.decode(User.self, from: Data(contentsOf: fixture))
 
         XCTAssertEqual(request.method, "GET")
         XCTAssertEqual(request.URLString, "https://example.test/v1/users/user123")
@@ -33,7 +29,7 @@ final class ApiSmokeTests: XCTestCase {
 
     func testAccountBookingsPageDecodesBalanceAndInitializationAliases() throws {
         let fixture = try Data(contentsOf: fixtureURL("account-bookings.json"))
-        let page = try CodableHelper.jsonDecoder.decode(AccountBookingsPage.self, from: fixture)
+        let page = try TimrAPIConfiguration.shared.codableHelper.jsonDecoder.decode(AccountBookingsPage.self, from: fixture)
 
         XCTAssertEqual(page.data.count, 4)
         guard case let .typeAccountsBalance(balance)? = page.data.first else {

@@ -134,11 +134,6 @@ Upstream baseline: OpenAPI Generator 7.28.0 `swift6/*.mustache`.
 
 - **`APIs.mustache`** — `Task` is written as `_Concurrency.Task`, because the API has a `Task`
   schema whose generated model shadows Swift's `Task` and breaks `Task.checkCancellation()`.
-  `addCredential()` also returns `Self` and is no longer called from the initializer, so credentials
-  are attached explicitly rather than on every request.
-  The static `TimrAPI`, `Configuration` and `CodableHelper` accessors forward to
-  `TimrAPIConfiguration.shared` so existing callers configure the same synchronized state as
-  requests that omit `apiConfiguration`.
 
 Generation also removes OpenAPI Generator's `\/` escape from Swift source strings. Swift does not
 support that escape, so a schema validation pattern containing a forward slash otherwise makes the

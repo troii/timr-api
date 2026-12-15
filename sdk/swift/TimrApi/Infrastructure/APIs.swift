@@ -178,6 +178,7 @@ open class RequestBuilder<T: Sendable>: @unchecked Sendable, Identifiable {
         self._state = OpenAPIMutex(MutableState(headers: headers))
 
         addHeaders(apiConfiguration.customHeaders)
+        addCredential()
     }
 
     // MARK: - Public methods
@@ -251,85 +252,14 @@ open class RequestBuilder<T: Sendable>: @unchecked Sendable, Identifiable {
         return self
     }
 
-    open func addCredential() -> Self {
+    open func addCredential() {
         _state.withValue { [apiConfiguration] state in
             state.credential = apiConfiguration.credential
         }
-        return self
     }
 }
 
 public protocol RequestBuilderFactory: Sendable {
     func getNonDecodableBuilder<T>() -> RequestBuilder<T>.Type
     func getBuilder<T: Decodable>() -> RequestBuilder<T>.Type
-}
-
-// Keep static configuration and coding calls backed by the same state as default requests.
-open class TimrAPI {
-    public static var basePath: String {
-        get { TimrAPIConfiguration.shared.basePath }
-        set { TimrAPIConfiguration.shared.basePath = newValue }
-    }
-
-    public static var customHeaders: [String: String] {
-        get { TimrAPIConfiguration.shared.customHeaders }
-        set { TimrAPIConfiguration.shared.customHeaders = newValue }
-    }
-
-    public static var credential: URLCredential? {
-        get { TimrAPIConfiguration.shared.credential }
-        set { TimrAPIConfiguration.shared.credential = newValue }
-    }
-
-    public static var requestBuilderFactory: RequestBuilderFactory {
-        get { TimrAPIConfiguration.shared.requestBuilderFactory }
-        set { TimrAPIConfiguration.shared.requestBuilderFactory = newValue }
-    }
-
-    public static var apiResponseQueue: DispatchQueue {
-        get { TimrAPIConfiguration.shared.apiResponseQueue }
-        set { TimrAPIConfiguration.shared.apiResponseQueue = newValue }
-    }
-}
-
-open class Configuration {
-    public static var successfulStatusCodeRange: Range<Int> {
-        get { TimrAPIConfiguration.shared.successfulStatusCodeRange }
-        set { TimrAPIConfiguration.shared.successfulStatusCodeRange = newValue }
-    }
-
-    public static var dataResponseSerializer: AnyResponseSerializer<Data> {
-        get { TimrAPIConfiguration.shared.dataResponseSerializer }
-        set { TimrAPIConfiguration.shared.dataResponseSerializer = newValue }
-    }
-
-    public static var stringResponseSerializer: AnyResponseSerializer<String> {
-        get { TimrAPIConfiguration.shared.stringResponseSerializer }
-        set { TimrAPIConfiguration.shared.stringResponseSerializer = newValue }
-    }
-}
-
-extension CodableHelper {
-    public static var dateFormatter: DateFormatter {
-        get { TimrAPIConfiguration.shared.codableHelper.dateFormatter }
-        set { TimrAPIConfiguration.shared.codableHelper.dateFormatter = newValue }
-    }
-
-    public static var jsonDecoder: JSONDecoder {
-        get { TimrAPIConfiguration.shared.codableHelper.jsonDecoder }
-        set { TimrAPIConfiguration.shared.codableHelper.jsonDecoder = newValue }
-    }
-
-    public static var jsonEncoder: JSONEncoder {
-        get { TimrAPIConfiguration.shared.codableHelper.jsonEncoder }
-        set { TimrAPIConfiguration.shared.codableHelper.jsonEncoder = newValue }
-    }
-
-    public static func decode<T: Decodable>(_ type: T.Type, from data: Data) -> Swift.Result<T, Error> {
-        TimrAPIConfiguration.shared.codableHelper.decode(type, from: data)
-    }
-
-    public static func encode<T: Encodable>(_ value: T) -> Swift.Result<Data, Error> {
-        TimrAPIConfiguration.shared.codableHelper.encode(value)
-    }
 }
