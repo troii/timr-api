@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Unit a vacation entitlement is expressed in.
  */
+@SuppressWarnings("doclint:missing")
 public enum VacationUnit {
   
   DAYS("days"),

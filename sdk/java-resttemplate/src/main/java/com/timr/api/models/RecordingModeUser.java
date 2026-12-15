@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Whether a User may record this Working Time Type themselves. Only meaningful for day-based types.
  */
+@SuppressWarnings("doclint:missing")
 public enum RecordingModeUser {
   
   NOT_ALLOWED("not_allowed"),

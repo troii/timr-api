@@ -36,6 +36,7 @@ import com.fasterxml.jackson.annotation.*;
   ProblemDetail.JSON_PROPERTY_DETAIL,
   ProblemDetail.JSON_PROPERTY_INSTANCE
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ProblemDetail {
   public static final String JSON_PROPERTY_TYPE = "type";

@@ -45,6 +45,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   AccountsOvertimeSurchargePayoff.JSON_PROPERTY_OVERTIME_SURCHARGE_ACCOUNTS
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountsOvertimeSurchargePayoff extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_OVERTIME_SURCHARGE_ACCOUNTS = "overtime_surcharge_accounts";

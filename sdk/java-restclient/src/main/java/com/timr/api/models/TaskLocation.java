@@ -38,6 +38,7 @@ import com.fasterxml.jackson.annotation.*;
   TaskLocation.JSON_PROPERTY_STATE,
   TaskLocation.JSON_PROPERTY_COUNTRY
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TaskLocation {
   public static final String JSON_PROPERTY_LAT = "lat";

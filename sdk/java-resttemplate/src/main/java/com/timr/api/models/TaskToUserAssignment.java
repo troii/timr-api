@@ -41,6 +41,7 @@ import com.fasterxml.jackson.annotation.*;
   TaskToUserAssignment.JSON_PROPERTY_RECORDING_LOCK,
   TaskToUserAssignment.JSON_PROPERTY_AUTOMATICALLY_ASSIGNED
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TaskToUserAssignment {
   public static final String JSON_PROPERTY_USER = "user";

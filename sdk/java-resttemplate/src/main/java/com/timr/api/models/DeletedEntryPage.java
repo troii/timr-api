@@ -36,6 +36,7 @@ import com.fasterxml.jackson.annotation.*;
   DeletedEntryPage.JSON_PROPERTY_NEXT_PAGE_TOKEN,
   DeletedEntryPage.JSON_PROPERTY_DATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DeletedEntryPage {
   public static final String JSON_PROPERTY_NEXT_PAGE_TOKEN = "next_page_token";

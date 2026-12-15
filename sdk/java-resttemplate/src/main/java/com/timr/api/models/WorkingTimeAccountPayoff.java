@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   WorkingTimeAccountPayoff.JSON_PROPERTY_PAYOFF_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeAccountPayoff {
   public static final String JSON_PROPERTY_PAYOFF_MINUTES = "payoff_minutes";

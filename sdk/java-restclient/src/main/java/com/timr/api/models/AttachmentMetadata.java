@@ -36,6 +36,7 @@ import com.fasterxml.jackson.annotation.*;
   AttachmentMetadata.JSON_PROPERTY_SIZE,
   AttachmentMetadata.JSON_PROPERTY_FILE_LAST_MODIFIED
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AttachmentMetadata {
   public static final String JSON_PROPERTY_FILE_NAME = "file_name";

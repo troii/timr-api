@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeTypePartial.JSON_PROPERTY_NAME,
   WorkingTimeTypePartial.JSON_PROPERTY_EXTERNAL_ID
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeTypePartial {
   public static final String JSON_PROPERTY_ID = "id";

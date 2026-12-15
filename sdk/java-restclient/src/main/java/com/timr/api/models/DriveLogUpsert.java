@@ -50,6 +50,7 @@ import com.fasterxml.jackson.annotation.*;
   DriveLogUpsert.JSON_PROPERTY_STATUS,
   DriveLogUpsert.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DriveLogUpsert {
   public static final String JSON_PROPERTY_START = "start";

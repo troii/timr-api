@@ -31,6 +31,7 @@ class ApiClientJackson3Test {
             ApiClient.createDefaultMapper(ApiClient.createDefaultDateFormat());
 
     @Test
+    @SuppressWarnings("removal")
     void exposesRestTemplateOnlyThroughConstructorInjection() throws Exception {
         var mapperFactory = ApiClient.class.getDeclaredMethod("createDefaultMapper", DateFormat.class);
         var restTemplateConstructor = ApiClient.class.getDeclaredConstructor(RestTemplate.class);

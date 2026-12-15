@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Attachments. &#x60;uploaded_at&#x60; orders by the time the upload completed.
  */
+@SuppressWarnings("doclint:missing")
 public enum AttachmentsSortColumn {
   
   UPLOADED_AT("uploaded_at");

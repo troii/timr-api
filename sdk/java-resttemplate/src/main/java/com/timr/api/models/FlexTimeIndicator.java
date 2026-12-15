@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Traffic-light rating of the flex time balance. The thresholds are an account setting and are not part of this contract.
  */
+@SuppressWarnings("doclint:missing")
 public enum FlexTimeIndicator {
   
   GREEN("green"),

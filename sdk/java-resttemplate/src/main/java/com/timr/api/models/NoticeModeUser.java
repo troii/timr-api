@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Whether a Working Time Type uses working time notices and who may enter them.  - &#x60;not_applicable&#x60;: the Working Time Type does not use notices. - &#x60;allowed&#x60;: Users may enter notices for themselves. - &#x60;not_allowed&#x60;: only team leaders or administrators may enter notices. - &#x60;by_request&#x60;: Users request the notice, and it is created once the request is approved. Notice requests are not yet supported through the API.  Returns the mode that currently applies: when working time requests are not available or disabled, a Working Time Type configured as &#x60;by_request&#x60; is returned as &#x60;not_allowed&#x60;.
  */
+@SuppressWarnings("doclint:missing")
 public enum NoticeModeUser {
   
   NOT_APPLICABLE("not_applicable"),

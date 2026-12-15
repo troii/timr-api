@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for deleted entries.
  */
+@SuppressWarnings("doclint:missing")
 public enum DeletedEntrySortColumn {
   
   LAST_MODIFIED("last_modified");

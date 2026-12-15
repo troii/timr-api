@@ -38,6 +38,7 @@ import com.fasterxml.jackson.annotation.*;
   DriveLogCategory.JSON_PROPERTY_LAST_MODIFIED,
   DriveLogCategory.JSON_PROPERTY_LAST_MODIFIED_BY
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DriveLogCategory {
   public static final String JSON_PROPERTY_ID = "id";

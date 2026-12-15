@@ -43,6 +43,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeAccountExit.JSON_PROPERTY_PAYOFFS_MINUTES,
   WorkingTimeAccountExit.JSON_PROPERTY_BALANCE_TOTAL_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeAccountExit {
   public static final String JSON_PROPERTY_WORKING_TIME_MINUTES = "working_time_minutes";

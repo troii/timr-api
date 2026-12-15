@@ -53,6 +53,7 @@ import com.fasterxml.jackson.annotation.*;
   DriveLogUpdate.JSON_PROPERTY_START_LOCATION,
   DriveLogUpdate.JSON_PROPERTY_END_LOCATION
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DriveLogUpdate {
   public static final String JSON_PROPERTY_START = "start";

@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   BreakTimeBase.JSON_PROPERTY_TYPE
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BreakTimeBase {
   public static final String JSON_PROPERTY_TYPE = "type";

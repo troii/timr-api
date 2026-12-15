@@ -68,6 +68,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTime.JSON_PROPERTY_STATUS,
   WorkingTime.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTime {
   public static final String JSON_PROPERTY_ID = "id";

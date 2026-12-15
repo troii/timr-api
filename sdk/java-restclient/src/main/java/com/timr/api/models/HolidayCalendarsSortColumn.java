@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Holiday Calendars.
  */
+@SuppressWarnings("doclint:missing")
 public enum HolidayCalendarsSortColumn {
   
   DESCRIPTION("description");

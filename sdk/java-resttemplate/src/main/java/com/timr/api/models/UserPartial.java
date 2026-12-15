@@ -37,6 +37,7 @@ import com.fasterxml.jackson.annotation.*;
   UserPartial.JSON_PROPERTY_EMPLOYEE_NUMBER,
   UserPartial.JSON_PROPERTY_EXTERNAL_ID
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class UserPartial {
   public static final String JSON_PROPERTY_ID = "id";

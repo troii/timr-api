@@ -39,6 +39,7 @@ import com.fasterxml.jackson.annotation.*;
   TaskToUserAssignmentUpsert.JSON_PROPERTY_HOURS_PLANNED,
   TaskToUserAssignmentUpsert.JSON_PROPERTY_RECORDING_LOCK
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TaskToUserAssignmentUpsert {
   public static final String JSON_PROPERTY_HOURS_PLANNED = "hours_planned";

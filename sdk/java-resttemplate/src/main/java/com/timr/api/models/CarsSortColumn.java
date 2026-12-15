@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Cars.
  */
+@SuppressWarnings("doclint:missing")
 public enum CarsSortColumn {
   
   NAME("name");

@@ -40,6 +40,7 @@ import com.fasterxml.jackson.annotation.*;
   Attachment.JSON_PROPERTY_UPLOADED_BY,
   Attachment.JSON_PROPERTY_UPLOADED_AT
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Attachment {
   public static final String JSON_PROPERTY_ID = "id";

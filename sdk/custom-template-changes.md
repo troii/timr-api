@@ -30,6 +30,10 @@ Both Java clients override `Java/generatedAnnotation.mustache` to omit the gener
 from `@Generated`. The generator class and timestamp handling follow upstream. The generator
 version is pinned in `gradle/libs.versions.toml`.
 
+Both clients add `@SuppressWarnings("doclint:missing")` in `generatedAnnotation.mustache` so
+Javadoc still validates markup and references on generated types. Model enums use the generator's
+`additionalEnumTypeAnnotations` option. Hand-written classes retain all Javadoc checks.
+
 ### Upstream source
 
 The `java` generator resolves `pojo.mustache` **per library**, so the upstream baseline is not the

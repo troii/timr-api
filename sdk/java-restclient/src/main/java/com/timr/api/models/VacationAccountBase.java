@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   VacationAccountBase.JSON_PROPERTY_UNIT
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VacationAccountBase {
   public static final String JSON_PROPERTY_UNIT = "unit";

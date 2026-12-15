@@ -44,6 +44,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   AccountsTravellingTimePayoff.JSON_PROPERTY_TRAVELLING_TIME_ACCOUNTS
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountsTravellingTimePayoff extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_TRAVELLING_TIME_ACCOUNTS = "travelling_time_accounts";

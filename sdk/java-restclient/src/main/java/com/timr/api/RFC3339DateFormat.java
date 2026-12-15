@@ -20,6 +20,7 @@ import java.util.GregorianCalendar;
 import java.util.TimeZone;
 import tools.jackson.databind.util.StdDateFormat;
 
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class RFC3339DateFormat extends DateFormat {
   private static final long serialVersionUID = 1L;

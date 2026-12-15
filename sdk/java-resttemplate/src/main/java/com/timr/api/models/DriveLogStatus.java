@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Processing state of a Drive Log. &#x60;running&#x60; means the recording is still open; from &#x60;changeable&#x60; on it is closed and progressively locked down as it is approved, cleared, closed and archived.
  */
+@SuppressWarnings("doclint:missing")
 public enum DriveLogStatus {
   
   CHANGEABLE("changeable"),

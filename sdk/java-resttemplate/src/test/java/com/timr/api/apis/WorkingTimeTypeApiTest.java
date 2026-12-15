@@ -24,6 +24,7 @@ class WorkingTimeTypeApiTest {
     private WorkingTimeTypeApi workingTimeTypeApi;
 
     @BeforeEach
+    @SuppressWarnings("removal")
     void setUp() {
         var restTemplate = new RestTemplate();
         server = MockRestServiceServer.bindTo(restTemplate).build();

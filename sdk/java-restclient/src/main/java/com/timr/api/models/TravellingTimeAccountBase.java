@@ -35,6 +35,7 @@ import com.fasterxml.jackson.annotation.*;
   TravellingTimeAccountBase.JSON_PROPERTY_SUBCATEGORY,
   TravellingTimeAccountBase.JSON_PROPERTY_PERCENTAGE
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TravellingTimeAccountBase {
   public static final String JSON_PROPERTY_SUBCATEGORY = "subcategory";

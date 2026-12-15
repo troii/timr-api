@@ -40,6 +40,7 @@ import com.fasterxml.jackson.annotation.*;
   BreakTimeManual.JSON_PROPERTY_START,
   BreakTimeManual.JSON_PROPERTY_END
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BreakTimeManual extends BreakTimeBase implements BreakTime, BreakTimeUpdate {
   public static final String JSON_PROPERTY_DURATION_MINUTES = "duration_minutes";

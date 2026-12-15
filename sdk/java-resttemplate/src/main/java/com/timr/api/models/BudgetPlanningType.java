@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * corresponding to the chosen planning type some properties cannot be set:   * none: no further budget properties can be set   * user_hourly_rate: budget_hourly_rate cannot be set  for the remaining two types all budget properties are supported 
  */
+@SuppressWarnings("doclint:missing")
 public enum BudgetPlanningType {
   
   NONE("none"),

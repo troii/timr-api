@@ -35,6 +35,7 @@ import com.fasterxml.jackson.annotation.*;
   DriveLogCategoryPartial.JSON_PROPERTY_BUSINESS,
   DriveLogCategoryPartial.JSON_PROPERTY_COLOR
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DriveLogCategoryPartial {
   public static final String JSON_PROPERTY_ID = "id";

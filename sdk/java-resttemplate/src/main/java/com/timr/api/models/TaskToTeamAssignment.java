@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.*;
   TaskToTeamAssignment.JSON_PROPERTY_TEAM,
   TaskToTeamAssignment.JSON_PROPERTY_AUTOMATICALLY_ASSIGNED
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TaskToTeamAssignment {
   public static final String JSON_PROPERTY_TEAM = "team";

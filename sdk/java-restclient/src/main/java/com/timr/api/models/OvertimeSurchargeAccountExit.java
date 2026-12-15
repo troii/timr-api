@@ -40,6 +40,7 @@ import com.fasterxml.jackson.annotation.*;
   OvertimeSurchargeAccountExit.JSON_PROPERTY_SURCHARGE,
   OvertimeSurchargeAccountExit.JSON_PROPERTY_SUBJECT_TO_SURCHARGE_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OvertimeSurchargeAccountExit {
   public static final String JSON_PROPERTY_ID = "id";

@@ -66,6 +66,7 @@ import com.fasterxml.jackson.annotation.*;
   TaskBase.JSON_PROPERTY_CUSTOM_FIELD3,
   TaskBase.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TaskBase {
   public static final String JSON_PROPERTY_NAME = "name";

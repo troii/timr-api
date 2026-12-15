@@ -51,6 +51,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountsInitialization.JSON_PROPERTY_TRAVELLING_TIME_ACCOUNTS,
   AccountsInitialization.JSON_PROPERTY_VACATION_ACCOUNT
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountsInitialization extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_WORKING_TIME_ACCOUNT = "working_time_account";

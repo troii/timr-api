@@ -15,6 +15,7 @@ package com.timr.api;
 import java.util.Collection;
 import java.util.Iterator;
 
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class StringUtil {
   /**

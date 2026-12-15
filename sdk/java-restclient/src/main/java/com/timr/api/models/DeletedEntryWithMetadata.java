@@ -43,6 +43,7 @@ import com.fasterxml.jackson.annotation.*;
   DeletedEntryWithMetadata.JSON_PROPERTY_LAST_MODIFIED_BY,
   DeletedEntryWithMetadata.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DeletedEntryWithMetadata {
   public static final String JSON_PROPERTY_ID = "id";

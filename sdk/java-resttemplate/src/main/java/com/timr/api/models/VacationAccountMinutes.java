@@ -41,6 +41,7 @@ import com.fasterxml.jackson.annotation.*;
   VacationAccountMinutes.JSON_PROPERTY_NEW_MINUTES,
   VacationAccountMinutes.JSON_PROPERTY_BALANCE_TOTAL_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VacationAccountMinutes extends VacationAccountBase implements VacationAccount {
   public static final String JSON_PROPERTY_BALANCE_LAST_PERIOD_MINUTES = "balance_last_period_minutes";

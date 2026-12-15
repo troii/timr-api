@@ -6,10 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -27,10 +25,9 @@ class UserApiTest {
 
     @BeforeEach
     void setUp() {
-        RestTemplate restTemplate = new RestTemplate(new HttpComponentsClientHttpRequestFactory());
-        server = MockRestServiceServer.bindTo(restTemplate).build();
+        var restClientBuilder = RestClient.builder();
+        server = MockRestServiceServer.bindTo(restClientBuilder).build();
 
-        RestClient.Builder restClientBuilder = RestClient.builder(restTemplate);
         ApiClient apiClient = new ApiClient(restClientBuilder);
         apiClient.setBasePath(BASE_PATH);
         apiClient.getAuthentication().setAccessToken("dummyToken");

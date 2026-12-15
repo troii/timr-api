@@ -40,6 +40,7 @@ import com.fasterxml.jackson.annotation.*;
   VenuePartial.JSON_PROPERTY_LAT,
   VenuePartial.JSON_PROPERTY_LON
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VenuePartial {
   public static final String JSON_PROPERTY_ID = "id";

@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Project Times.
  */
+@SuppressWarnings("doclint:missing")
 public enum ProjectTimesSortColumn {
   
   START("start"),

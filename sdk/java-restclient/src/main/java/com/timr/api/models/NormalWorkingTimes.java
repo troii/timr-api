@@ -37,6 +37,7 @@ import com.fasterxml.jackson.annotation.*;
   NormalWorkingTimes.JSON_PROPERTY_START,
   NormalWorkingTimes.JSON_PROPERTY_END
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class NormalWorkingTimes {
   public static final String JSON_PROPERTY_START = "start";

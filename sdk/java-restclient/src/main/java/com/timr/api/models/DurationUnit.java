@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Unit a Working Time Type is recorded in. Not to be confused with &#x60;DurationType&#x60;, which states how an individual recording&#39;s duration is expressed.
  */
+@SuppressWarnings("doclint:missing")
 public enum DurationUnit {
   
   MINUTES("minutes"),

@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkScheduleModelPartial.JSON_PROPERTY_ID,
   WorkScheduleModelPartial.JSON_PROPERTY_NAME
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkScheduleModelPartial {
   public static final String JSON_PROPERTY_ID = "id";

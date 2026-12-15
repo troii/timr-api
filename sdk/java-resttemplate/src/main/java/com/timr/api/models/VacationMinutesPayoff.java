@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.*;
   VacationMinutesPayoff.JSON_PROPERTY_UNIT,
   VacationMinutesPayoff.JSON_PROPERTY_PAYOFF_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VacationMinutesPayoff {
   public static final String JSON_PROPERTY_UNIT = "unit";

@@ -67,6 +67,7 @@ import com.fasterxml.jackson.annotation.*;
   TaskUpdate.JSON_PROPERTY_METADATA,
   TaskUpdate.JSON_PROPERTY_BUDGET_UPDATE_PROJECT_TIMES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TaskUpdate {
   public static final String JSON_PROPERTY_NAME = "name";

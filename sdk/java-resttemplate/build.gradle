@@ -60,19 +60,20 @@ openApiGenerate {
     outputDir = "$projectDir"
     templateDir = "$projectDir/templates"
     configOptions = [
-            library                    : 'resttemplate',
-            serializationLibrary       : 'jackson',
-            useSpringBoot4             : 'true',
-            useJackson3                : 'true',
-            dateLibrary                : 'java8',
-            openApiNullable            : 'true',
-            containerDefaultToNull     : 'true',
-            legacyDiscriminatorBehavior: 'true',
-            generateClientAsBean       : 'true',
-            useJakartaEe               : 'true',
-            apiPackage                 : 'com.timr.api.apis',
-            modelPackage               : 'com.timr.api.models',
-            hideGenerationTimestamp    : 'true'
+            additionalEnumTypeAnnotations: '@SuppressWarnings("doclint:missing")',
+            library                      : 'resttemplate',
+            serializationLibrary         : 'jackson',
+            useSpringBoot4               : 'true',
+            useJackson3                  : 'true',
+            dateLibrary                  : 'java8',
+            openApiNullable              : 'true',
+            containerDefaultToNull       : 'true',
+            legacyDiscriminatorBehavior  : 'true',
+            generateClientAsBean         : 'true',
+            useJakartaEe                 : 'true',
+            apiPackage                   : 'com.timr.api.apis',
+            modelPackage                 : 'com.timr.api.models',
+            hideGenerationTimestamp      : 'true'
     ]
 }
 
@@ -92,7 +93,7 @@ tasks.matching {
 jar {
     manifest {
         attributes(
-                'Implementation-Title': 'timr-api-resttemplate',
+                'Implementation-Title'  : 'timr-api-resttemplate',
                 'Implementation-Version': project.version
         )
     }

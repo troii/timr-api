@@ -33,6 +33,7 @@ import com.fasterxml.jackson.annotation.*;
   VacationMinutesCorrection.JSON_PROPERTY_UNIT,
   VacationMinutesCorrection.JSON_PROPERTY_CORRECTION_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VacationMinutesCorrection {
   public static final String JSON_PROPERTY_UNIT = "unit";

@@ -49,6 +49,7 @@ import com.fasterxml.jackson.annotation.*;
   UserCreate.JSON_PROPERTY_AUTH_PROVIDER,
   UserCreate.JSON_PROPERTY_AUTH_IDENTIFIER
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class UserCreate {
   public static final String JSON_PROPERTY_LOGIN = "login";

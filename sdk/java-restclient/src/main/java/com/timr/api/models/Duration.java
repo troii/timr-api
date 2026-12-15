@@ -35,6 +35,7 @@ import com.fasterxml.jackson.annotation.*;
   Duration.JSON_PROPERTY_MINUTES,
   Duration.JSON_PROPERTY_MINUTES_ROUNDED
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Duration {
   public static final String JSON_PROPERTY_TYPE = "type";

@@ -41,6 +41,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeNotice.JSON_PROPERTY_LAST_MODIFIED,
   WorkingTimeNotice.JSON_PROPERTY_LAST_MODIFIED_BY
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeNotice {
   public static final String JSON_PROPERTY_ID = "id";

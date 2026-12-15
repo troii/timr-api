@@ -36,6 +36,7 @@ import com.fasterxml.jackson.annotation.*;
   OvertimeSurchargeEntry.JSON_PROPERTY_PAYOFFS_MINUTES,
   OvertimeSurchargeEntry.JSON_PROPERTY_BALANCE_TOTAL_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OvertimeSurchargeEntry {
   public static final String JSON_PROPERTY_BALANCE_LAST_PERIOD_MINUTES = "balance_last_period_minutes";

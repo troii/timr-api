@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * How the target working time of the model is defined.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkScheduleModelType {
   
   DAILY_TARGET_HOURS("daily_target_hours"),

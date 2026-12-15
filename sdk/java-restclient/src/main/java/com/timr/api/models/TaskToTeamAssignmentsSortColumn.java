@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Task to Team Assignments. &#x60;team_name&#x60; orders by the assigned Team&#39;s name.
  */
+@SuppressWarnings("doclint:missing")
 public enum TaskToTeamAssignmentsSortColumn {
   
   TEAM_NAME("team_name");

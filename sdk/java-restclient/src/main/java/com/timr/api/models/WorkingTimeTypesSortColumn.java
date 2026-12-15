@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Working Time Types.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkingTimeTypesSortColumn {
   
   NAME("name");

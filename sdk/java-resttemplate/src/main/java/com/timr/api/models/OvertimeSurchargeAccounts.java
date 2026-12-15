@@ -37,6 +37,7 @@ import com.fasterxml.jackson.annotation.*;
   OvertimeSurchargeAccounts.JSON_PROPERTY_OVERTIME,
   OvertimeSurchargeAccounts.JSON_PROPERTY_SURCHARGE
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OvertimeSurchargeAccounts {
   public static final String JSON_PROPERTY_RULE = "rule";

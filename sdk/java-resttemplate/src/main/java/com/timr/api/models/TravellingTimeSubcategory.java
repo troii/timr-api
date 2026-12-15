@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets TravellingTimeSubcategory
  */
+@SuppressWarnings("doclint:missing")
 public enum TravellingTimeSubcategory {
   
   ACTIVE_DRIVING_TIME("active_driving_time"),

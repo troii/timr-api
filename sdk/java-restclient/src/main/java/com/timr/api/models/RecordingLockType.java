@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Whether the assigned User may record on the Task, and where the lock comes from. &#x60;recordable&#x60; allows recording; &#x60;locked_automatically&#x60; follows the Task&#39;s lock date; &#x60;locked_manually&#x60; and &#x60;unlocked_manually&#x60; are explicit overrides for this assignment.
  */
+@SuppressWarnings("doclint:missing")
 public enum RecordingLockType {
   
   RECORDABLE("recordable"),

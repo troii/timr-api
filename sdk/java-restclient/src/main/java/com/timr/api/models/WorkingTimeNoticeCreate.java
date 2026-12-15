@@ -40,6 +40,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeNoticeCreate.JSON_PROPERTY_WORKING_TIME_TYPE_ID,
   WorkingTimeNoticeCreate.JSON_PROPERTY_USER_ID
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeNoticeCreate {
   public static final String JSON_PROPERTY_START = "start";

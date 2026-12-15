@@ -35,6 +35,7 @@ import com.fasterxml.jackson.annotation.*;
   OvertimeSurchargeAccountBase.JSON_PROPERTY_RULE,
   OvertimeSurchargeAccountBase.JSON_PROPERTY_PERCENTAGE
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OvertimeSurchargeAccountBase {
   public static final String JSON_PROPERTY_ID = "id";

@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Users. &#x60;name&#x60; orders by last name, then first name.
  */
+@SuppressWarnings("doclint:missing")
 public enum UsersSortColumn {
   
   NAME("name");

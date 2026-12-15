@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Task to Leader Assignments. &#x60;user_name&#x60; orders by the assigned User&#39;s last name, then first name.
  */
+@SuppressWarnings("doclint:missing")
 public enum TaskToLeaderAssignmentsSortColumn {
   
   USER_NAME("user_name");

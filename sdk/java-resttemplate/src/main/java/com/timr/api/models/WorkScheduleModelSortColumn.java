@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Work Schedule Models.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkScheduleModelSortColumn {
   
   NAME("name");

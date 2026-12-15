@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Working Time Notices.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkingTimeNoticesSortColumn {
   
   START("start");

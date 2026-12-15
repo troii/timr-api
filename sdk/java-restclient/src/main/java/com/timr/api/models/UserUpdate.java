@@ -47,6 +47,7 @@ import com.fasterxml.jackson.annotation.*;
   UserUpdate.JSON_PROPERTY_EXTERNAL_ID,
   UserUpdate.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class UserUpdate {
   public static final String JSON_PROPERTY_LOGIN = "login";

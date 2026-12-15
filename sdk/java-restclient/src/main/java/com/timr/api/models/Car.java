@@ -43,6 +43,7 @@ import com.fasterxml.jackson.annotation.*;
   Car.JSON_PROPERTY_USABLE,
   Car.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Car {
   public static final String JSON_PROPERTY_ID = "id";

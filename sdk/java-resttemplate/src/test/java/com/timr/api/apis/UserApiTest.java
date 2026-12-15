@@ -24,6 +24,7 @@ class UserApiTest {
     private UserApi userApi;
 
     @BeforeEach
+    @SuppressWarnings("removal")
     void setUp() {
         var restTemplate = new RestTemplate();
         server = MockRestServiceServer.bindTo(restTemplate).build();

@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Platform the entry was recorded on.
  */
+@SuppressWarnings("doclint:missing")
 public enum Platform {
   
   TIMR_WEB("timr_web"),

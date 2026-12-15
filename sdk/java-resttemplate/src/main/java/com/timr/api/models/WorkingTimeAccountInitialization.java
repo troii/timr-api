@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   WorkingTimeAccountInitialization.JSON_PROPERTY_BALANCE_TOTAL_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeAccountInitialization {
   public static final String JSON_PROPERTY_BALANCE_TOTAL_MINUTES = "balance_total_minutes";

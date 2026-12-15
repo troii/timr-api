@@ -52,6 +52,7 @@ import com.fasterxml.jackson.annotation.*;
   ProjectTimeUpsert.JSON_PROPERTY_STATUS,
   ProjectTimeUpsert.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ProjectTimeUpsert {
   public static final String JSON_PROPERTY_START = "start";

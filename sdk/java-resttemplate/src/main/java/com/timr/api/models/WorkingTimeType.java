@@ -47,6 +47,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeType.JSON_PROPERTY_REQUIRES_SUBSTITUTE,
   WorkingTimeType.JSON_PROPERTY_NOTICE_MODE_USER
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeType {
   public static final String JSON_PROPERTY_ID = "id";

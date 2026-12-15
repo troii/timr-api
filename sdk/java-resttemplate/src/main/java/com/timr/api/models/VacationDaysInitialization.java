@@ -34,6 +34,7 @@ import com.fasterxml.jackson.annotation.*;
   VacationDaysInitialization.JSON_PROPERTY_UNIT,
   VacationDaysInitialization.JSON_PROPERTY_BALANCE_TOTAL_DAYS
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VacationDaysInitialization {
   public static final String JSON_PROPERTY_UNIT = "unit";

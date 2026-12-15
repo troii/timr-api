@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   PagingInformation.JSON_PROPERTY_NEXT_PAGE_TOKEN
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PagingInformation {
   public static final String JSON_PROPERTY_NEXT_PAGE_TOKEN = "next_page_token";

@@ -56,6 +56,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeCreate.JSON_PROPERTY_START_LOCATION,
   WorkingTimeCreate.JSON_PROPERTY_END_LOCATION
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeCreate {
   public static final String JSON_PROPERTY_START = "start";

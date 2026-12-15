@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Teams. &#x60;breadcrumbs&#x60; orders by the Team&#39;s full path, &#x60;name&#x60; by its own name only.
  */
+@SuppressWarnings("doclint:missing")
 public enum TeamsSortColumn {
   
   BREADCRUMBS("breadcrumbs"),

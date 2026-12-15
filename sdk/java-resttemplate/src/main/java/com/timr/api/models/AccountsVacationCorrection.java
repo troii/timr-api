@@ -41,6 +41,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   AccountsVacationCorrection.JSON_PROPERTY_VACATION_ACCOUNT
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountsVacationCorrection extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_VACATION_ACCOUNT = "vacation_account";

@@ -46,6 +46,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountsOvertimeSurchargeTransfer.JSON_PROPERTY_WORKING_TIME_ACCOUNT,
   AccountsOvertimeSurchargeTransfer.JSON_PROPERTY_OVERTIME_SURCHARGE_ACCOUNTS
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountsOvertimeSurchargeTransfer extends AccountBookingBase implements AccountBooking {
   public static final String JSON_PROPERTY_WORKING_TIME_ACCOUNT = "working_time_account";

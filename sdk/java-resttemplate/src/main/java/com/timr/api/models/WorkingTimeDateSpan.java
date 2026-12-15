@@ -52,6 +52,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkingTimeDateSpan.JSON_PROPERTY_LAST_MODIFIED_BY,
   WorkingTimeDateSpan.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeDateSpan {
   public static final String JSON_PROPERTY_ID = "id";

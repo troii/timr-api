@@ -38,6 +38,7 @@ import com.fasterxml.jackson.annotation.*;
   Team.JSON_PROPERTY_DESCRIPTION,
   Team.JSON_PROPERTY_PARENT_TEAM
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Team {
   public static final String JSON_PROPERTY_ID = "id";

@@ -35,6 +35,7 @@ import com.fasterxml.jackson.annotation.*;
   DeletedEntryPartial.JSON_PROPERTY_LAST_MODIFIED,
   DeletedEntryPartial.JSON_PROPERTY_LAST_MODIFIED_BY
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DeletedEntryPartial {
   public static final String JSON_PROPERTY_ID = "id";

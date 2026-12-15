@@ -17,6 +17,7 @@ import java.time.ZonedDateTime;
 
 import tools.jackson.databind.module.SimpleModule;
 
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class RFC3339JavaTimeModule extends SimpleModule {
     private static final long serialVersionUID = 1L;

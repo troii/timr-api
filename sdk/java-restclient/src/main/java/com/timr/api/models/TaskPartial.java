@@ -35,6 +35,7 @@ import com.fasterxml.jackson.annotation.*;
   TaskPartial.JSON_PROPERTY_BREADCRUMBS,
   TaskPartial.JSON_PROPERTY_EXTERNAL_ID
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TaskPartial {
   public static final String JSON_PROPERTY_ID = "id";

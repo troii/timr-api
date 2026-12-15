@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort direction — &#x60;asc&#x60; for ascending, &#x60;dsc&#x60; for descending.
  */
+@SuppressWarnings("doclint:missing")
 public enum SortDirection {
   
   ASC("asc"),

@@ -41,6 +41,7 @@ import com.fasterxml.jackson.annotation.*;
   AccountBookingBase.JSON_PROPERTY_CREATED_AT,
   AccountBookingBase.JSON_PROPERTY_NOTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountBookingBase {
   public static final String JSON_PROPERTY_ID = "id";

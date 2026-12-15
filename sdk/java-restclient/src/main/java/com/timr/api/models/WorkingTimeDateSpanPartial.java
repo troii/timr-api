@@ -32,6 +32,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   WorkingTimeDateSpanPartial.JSON_PROPERTY_ID
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeDateSpanPartial {
   public static final String JSON_PROPERTY_ID = "id";

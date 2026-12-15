@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Category of a Working Time Type. &#x60;attendance_time&#x60; counts as time at work, the remaining categories describe kinds of absence.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkingTimeTypeCategory {
   
   ATTENDANCE_TIME("attendance_time"),

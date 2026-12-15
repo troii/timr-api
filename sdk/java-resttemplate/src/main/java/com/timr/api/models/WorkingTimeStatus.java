@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Processing state of a Working Time. &#x60;running&#x60; and &#x60;paused&#x60; mean the recording is still open; from &#x60;changeable&#x60; on it is closed and progressively locked down as it is approved, closed and archived.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkingTimeStatus {
   
   RUNNING("running"),

@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets AccountBookingType
  */
+@SuppressWarnings("doclint:missing")
 public enum AccountBookingType {
   
   INITIALIZATION("initialization"),

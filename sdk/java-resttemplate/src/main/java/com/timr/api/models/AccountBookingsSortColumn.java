@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Gets or Sets AccountBookingsSortColumn
  */
+@SuppressWarnings("doclint:missing")
 public enum AccountBookingsSortColumn {
   
   BOOKING_DATE("booking_date");

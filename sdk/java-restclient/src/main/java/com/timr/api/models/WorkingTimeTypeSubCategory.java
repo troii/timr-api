@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Further classification of a Working Time Type within its category.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkingTimeTypeSubCategory {
   
   PRESENT("present"),

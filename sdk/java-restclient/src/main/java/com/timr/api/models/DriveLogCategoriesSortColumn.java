@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Drive Log Categories.
  */
+@SuppressWarnings("doclint:missing")
 public enum DriveLogCategoriesSortColumn {
   
   NAME("name");

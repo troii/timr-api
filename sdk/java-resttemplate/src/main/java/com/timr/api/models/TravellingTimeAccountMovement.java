@@ -37,6 +37,7 @@ import com.fasterxml.jackson.annotation.*;
   TravellingTimeAccountMovement.JSON_PROPERTY_OVERTIME,
   TravellingTimeAccountMovement.JSON_PROPERTY_SURCHARGE
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TravellingTimeAccountMovement {
   public static final String JSON_PROPERTY_SUBCATEGORY = "subcategory";

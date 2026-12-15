@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Sort property for Working Time Date Spans.
  */
+@SuppressWarnings("doclint:missing")
 public enum WorkingTimeDateSpansSortColumn {
   
   START("start");

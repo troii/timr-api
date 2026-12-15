@@ -40,6 +40,7 @@ import com.fasterxml.jackson.annotation.*;
   LocationUpdate.JSON_PROPERTY_FORMATTED_ADDRESS,
   LocationUpdate.JSON_PROPERTY_ACCURACY
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class LocationUpdate {
   public static final String JSON_PROPERTY_LAT = "lat";

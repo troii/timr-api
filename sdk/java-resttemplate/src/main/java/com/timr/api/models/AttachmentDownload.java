@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   AttachmentDownload.JSON_PROPERTY_URL
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AttachmentDownload {
   public static final String JSON_PROPERTY_URL = "url";

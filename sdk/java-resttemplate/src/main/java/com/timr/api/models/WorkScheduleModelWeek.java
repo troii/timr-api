@@ -45,6 +45,7 @@ import com.fasterxml.jackson.annotation.*;
   WorkScheduleModelWeek.JSON_PROPERTY_SATURDAY,
   WorkScheduleModelWeek.JSON_PROPERTY_SUNDAY
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkScheduleModelWeek {
   public static final String JSON_PROPERTY_WEEK_NUMBER = "week_number";

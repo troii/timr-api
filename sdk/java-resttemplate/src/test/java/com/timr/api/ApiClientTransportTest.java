@@ -35,6 +35,7 @@ class ApiClientTransportTest {
     }
 
     /** The RestTemplate is deliberately not exposed, see ApiClientJackson3Test. */
+    @SuppressWarnings("removal")
     private static RestTemplate restTemplateOf(ApiClient client) throws Exception {
         Field field = ApiClient.class.getDeclaredField("restTemplate");
         field.setAccessible(true);

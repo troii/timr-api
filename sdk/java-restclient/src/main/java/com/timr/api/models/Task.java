@@ -72,6 +72,7 @@ import com.fasterxml.jackson.annotation.*;
   Task.JSON_PROPERTY_CUSTOM_FIELD3,
   Task.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Task {
   public static final String JSON_PROPERTY_ID = "id";

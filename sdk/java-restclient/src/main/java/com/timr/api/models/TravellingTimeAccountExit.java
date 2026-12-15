@@ -39,6 +39,7 @@ import com.fasterxml.jackson.annotation.*;
   TravellingTimeAccountExit.JSON_PROPERTY_SURCHARGE,
   TravellingTimeAccountExit.JSON_PROPERTY_SUBJECT_TO_SURCHARGE_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TravellingTimeAccountExit {
   public static final String JSON_PROPERTY_SUBCATEGORY = "subcategory";

@@ -37,6 +37,7 @@ import com.fasterxml.jackson.annotation.*;
   HolidayCalendarsPage.JSON_PROPERTY_NEXT_PAGE_TOKEN,
   HolidayCalendarsPage.JSON_PROPERTY_DATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class HolidayCalendarsPage {
   public static final String JSON_PROPERTY_NEXT_PAGE_TOKEN = "next_page_token";

@@ -32,6 +32,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   WorkingTimeAccountCorrection.JSON_PROPERTY_CORRECTION_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeAccountCorrection {
   public static final String JSON_PROPERTY_CORRECTION_MINUTES = "correction_minutes";

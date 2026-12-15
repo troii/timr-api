@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.*;
 @JsonPropertyOrder({
   WorkingTimeAccountTransfer.JSON_PROPERTY_TRANSFER_MINUTES
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class WorkingTimeAccountTransfer {
   public static final String JSON_PROPERTY_TRANSFER_MINUTES = "transfer_minutes";

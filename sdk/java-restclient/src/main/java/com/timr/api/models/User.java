@@ -54,6 +54,7 @@ import com.fasterxml.jackson.annotation.*;
   User.JSON_PROPERTY_VACATION_YEAR_START,
   User.JSON_PROPERTY_METADATA
 })
+@SuppressWarnings("doclint:missing")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class User {
   public static final String JSON_PROPERTY_ID = "id";
