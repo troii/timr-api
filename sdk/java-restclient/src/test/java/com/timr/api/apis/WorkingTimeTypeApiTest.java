@@ -5,7 +5,6 @@ import com.timr.api.models.DurationUnit;
 import com.timr.api.models.RecordingModeUser;
 import com.timr.api.models.WorkingTimeTypeCategory;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -18,7 +17,6 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
-@Disabled("Temporarily disabled pending investigation of RestClient mock setup")
 class WorkingTimeTypeApiTest {
 
     private static final String BASE_PATH = "http://localhost:8080/";
@@ -29,12 +27,12 @@ class WorkingTimeTypeApiTest {
     @BeforeEach
     void setUp() {
         var restClientBuilder = RestClient.builder();
+        server = MockRestServiceServer.bindTo(restClientBuilder).build();
 
         ApiClient apiClient = new ApiClient(restClientBuilder);
         apiClient.setBasePath(BASE_PATH);
         apiClient.getAuthentication().setAccessToken("dummyToken");
 
-        server = MockRestServiceServer.bindTo(restClientBuilder).build();
         workingTimeTypeApi = new WorkingTimeTypeApi(apiClient);
     }
 
