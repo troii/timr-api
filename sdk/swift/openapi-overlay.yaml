@@ -1,0 +1,9 @@
+overlay: 1.0.0
+info:
+  title: Swift SDK generation overlay
+  version: 1.0.0
+actions:
+  # The generated enum does not forward id from the associated booking.
+  - target: "$['components']['schemas']['AccountBooking']"
+    update:
+      x-swift-identifiable: false

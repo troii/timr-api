@@ -112,6 +112,10 @@ namespace Timr.Api.Client
                 return boolean
                     ? "true"
                     : "false";
+            if (obj is AccountBookingType accountBookingType)
+                return AccountBookingTypeValueConverter.ToJsonValue(accountBookingType);
+            if (obj is AccountBookingsSortColumn accountBookingsSortColumn)
+                return AccountBookingsSortColumnValueConverter.ToJsonValue(accountBookingsSortColumn);
             if (obj is AttachmentsSortColumn attachmentsSortColumn)
                 return AttachmentsSortColumnValueConverter.ToJsonValue(attachmentsSortColumn);
             if (obj is BreakTimeType breakTimeType)
@@ -164,6 +168,8 @@ namespace Timr.Api.Client
                 return TasksSortColumnValueConverter.ToJsonValue(tasksSortColumn);
             if (obj is TeamsSortColumn teamsSortColumn)
                 return TeamsSortColumnValueConverter.ToJsonValue(teamsSortColumn);
+            if (obj is TravellingTimeSubcategory travellingTimeSubcategory)
+                return TravellingTimeSubcategoryValueConverter.ToJsonValue(travellingTimeSubcategory);
             if (obj is UsersSortColumn usersSortColumn)
                 return UsersSortColumnValueConverter.ToJsonValue(usersSortColumn);
             if (obj is VacationUnit vacationUnit)

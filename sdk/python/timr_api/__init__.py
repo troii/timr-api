@@ -18,6 +18,7 @@ __version__ = "2.1.0"
 
 # Define package exports
 __all__ = [
+    "AccountBookingApi",
     "CarApi",
     "DriveLogApi",
     "DriveLogCategoryApi",
@@ -47,7 +48,25 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AccountBooking",
+    "AccountBookingBase",
+    "AccountBookingType",
+    "AccountBookingsPage",
+    "AccountBookingsSortColumn",
     "Accounts",
+    "AccountsBalance",
+    "AccountsExit",
+    "AccountsExitPayoff",
+    "AccountsInitialization",
+    "AccountsOvertimeSurchargeCorrection",
+    "AccountsOvertimeSurchargePayoff",
+    "AccountsOvertimeSurchargeTransfer",
+    "AccountsTravellingTimeCorrection",
+    "AccountsTravellingTimePayoff",
+    "AccountsTravellingTimeTransfer",
+    "AccountsVacationCorrection",
+    "AccountsWorkingTimeAccountCorrection",
+    "AccountsWorkingTimeAccountPayoff",
     "Attachment",
     "AttachmentDownload",
     "AttachmentMetadata",
@@ -104,8 +123,15 @@ __all__ = [
     "LocationUpdate",
     "NormalWorkingTimes",
     "NoticeModeUser",
+    "OvertimeRule",
     "OvertimeSurchargeAccount",
+    "OvertimeSurchargeAccountBalance",
+    "OvertimeSurchargeAccountBase",
+    "OvertimeSurchargeAccountExit",
+    "OvertimeSurchargeAccountMovement",
     "OvertimeSurchargeAccounts",
+    "OvertimeSurchargeEntry",
+    "OvertimeSurchargeMovementEntry",
     "OvertimeSurchargeRule",
     "PagingInformation",
     "Platform",
@@ -148,6 +174,11 @@ __all__ = [
     "TeamsPartialPage",
     "TeamsSortColumn",
     "TimeAccount",
+    "TravellingTimeAccountBalance",
+    "TravellingTimeAccountBase",
+    "TravellingTimeAccountExit",
+    "TravellingTimeAccountMovement",
+    "TravellingTimeSubcategory",
     "User",
     "UserCreate",
     "UserPartial",
@@ -156,9 +187,24 @@ __all__ = [
     "UsersPartialPage",
     "UsersSortColumn",
     "VacationAccount",
+    "VacationAccountBalance",
     "VacationAccountBase",
+    "VacationAccountCorrection",
     "VacationAccountDays",
+    "VacationAccountExit",
+    "VacationAccountInitialization",
     "VacationAccountMinutes",
+    "VacationAccountPayoff",
+    "VacationDaysBalance",
+    "VacationDaysCorrection",
+    "VacationDaysExit",
+    "VacationDaysInitialization",
+    "VacationDaysPayoff",
+    "VacationMinutesBalance",
+    "VacationMinutesCorrection",
+    "VacationMinutesExit",
+    "VacationMinutesInitialization",
+    "VacationMinutesPayoff",
     "VacationUnit",
     "VenuePartial",
     "Waypoint",
@@ -169,6 +215,12 @@ __all__ = [
     "WorkScheduleModelWeek",
     "WorkScheduleModelsPage",
     "WorkingTime",
+    "WorkingTimeAccountBalance",
+    "WorkingTimeAccountCorrection",
+    "WorkingTimeAccountExit",
+    "WorkingTimeAccountInitialization",
+    "WorkingTimeAccountPayoff",
+    "WorkingTimeAccountTransfer",
     "WorkingTimeCreate",
     "WorkingTimeDateSpan",
     "WorkingTimeDateSpanCreate",
@@ -196,6 +248,7 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from timr_api.api.account_booking_api import AccountBookingApi as AccountBookingApi
 from timr_api.api.car_api import CarApi as CarApi
 from timr_api.api.drive_log_api import DriveLogApi as DriveLogApi
 from timr_api.api.drive_log_category_api import DriveLogCategoryApi as DriveLogCategoryApi
@@ -229,7 +282,25 @@ from timr_api.exceptions import ApiAttributeError as ApiAttributeError
 from timr_api.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from timr_api.models.account_booking import AccountBooking as AccountBooking
+from timr_api.models.account_booking_base import AccountBookingBase as AccountBookingBase
+from timr_api.models.account_booking_type import AccountBookingType as AccountBookingType
+from timr_api.models.account_bookings_page import AccountBookingsPage as AccountBookingsPage
+from timr_api.models.account_bookings_sort_column import AccountBookingsSortColumn as AccountBookingsSortColumn
 from timr_api.models.accounts import Accounts as Accounts
+from timr_api.models.accounts_balance import AccountsBalance as AccountsBalance
+from timr_api.models.accounts_exit import AccountsExit as AccountsExit
+from timr_api.models.accounts_exit_payoff import AccountsExitPayoff as AccountsExitPayoff
+from timr_api.models.accounts_initialization import AccountsInitialization as AccountsInitialization
+from timr_api.models.accounts_overtime_surcharge_correction import AccountsOvertimeSurchargeCorrection as AccountsOvertimeSurchargeCorrection
+from timr_api.models.accounts_overtime_surcharge_payoff import AccountsOvertimeSurchargePayoff as AccountsOvertimeSurchargePayoff
+from timr_api.models.accounts_overtime_surcharge_transfer import AccountsOvertimeSurchargeTransfer as AccountsOvertimeSurchargeTransfer
+from timr_api.models.accounts_travelling_time_correction import AccountsTravellingTimeCorrection as AccountsTravellingTimeCorrection
+from timr_api.models.accounts_travelling_time_payoff import AccountsTravellingTimePayoff as AccountsTravellingTimePayoff
+from timr_api.models.accounts_travelling_time_transfer import AccountsTravellingTimeTransfer as AccountsTravellingTimeTransfer
+from timr_api.models.accounts_vacation_correction import AccountsVacationCorrection as AccountsVacationCorrection
+from timr_api.models.accounts_working_time_account_correction import AccountsWorkingTimeAccountCorrection as AccountsWorkingTimeAccountCorrection
+from timr_api.models.accounts_working_time_account_payoff import AccountsWorkingTimeAccountPayoff as AccountsWorkingTimeAccountPayoff
 from timr_api.models.attachment import Attachment as Attachment
 from timr_api.models.attachment_download import AttachmentDownload as AttachmentDownload
 from timr_api.models.attachment_metadata import AttachmentMetadata as AttachmentMetadata
@@ -286,8 +357,15 @@ from timr_api.models.location_create import LocationCreate as LocationCreate
 from timr_api.models.location_update import LocationUpdate as LocationUpdate
 from timr_api.models.normal_working_times import NormalWorkingTimes as NormalWorkingTimes
 from timr_api.models.notice_mode_user import NoticeModeUser as NoticeModeUser
+from timr_api.models.overtime_rule import OvertimeRule as OvertimeRule
 from timr_api.models.overtime_surcharge_account import OvertimeSurchargeAccount as OvertimeSurchargeAccount
+from timr_api.models.overtime_surcharge_account_balance import OvertimeSurchargeAccountBalance as OvertimeSurchargeAccountBalance
+from timr_api.models.overtime_surcharge_account_base import OvertimeSurchargeAccountBase as OvertimeSurchargeAccountBase
+from timr_api.models.overtime_surcharge_account_exit import OvertimeSurchargeAccountExit as OvertimeSurchargeAccountExit
+from timr_api.models.overtime_surcharge_account_movement import OvertimeSurchargeAccountMovement as OvertimeSurchargeAccountMovement
 from timr_api.models.overtime_surcharge_accounts import OvertimeSurchargeAccounts as OvertimeSurchargeAccounts
+from timr_api.models.overtime_surcharge_entry import OvertimeSurchargeEntry as OvertimeSurchargeEntry
+from timr_api.models.overtime_surcharge_movement_entry import OvertimeSurchargeMovementEntry as OvertimeSurchargeMovementEntry
 from timr_api.models.overtime_surcharge_rule import OvertimeSurchargeRule as OvertimeSurchargeRule
 from timr_api.models.paging_information import PagingInformation as PagingInformation
 from timr_api.models.platform import Platform as Platform
@@ -330,6 +408,11 @@ from timr_api.models.teams_page import TeamsPage as TeamsPage
 from timr_api.models.teams_partial_page import TeamsPartialPage as TeamsPartialPage
 from timr_api.models.teams_sort_column import TeamsSortColumn as TeamsSortColumn
 from timr_api.models.time_account import TimeAccount as TimeAccount
+from timr_api.models.travelling_time_account_balance import TravellingTimeAccountBalance as TravellingTimeAccountBalance
+from timr_api.models.travelling_time_account_base import TravellingTimeAccountBase as TravellingTimeAccountBase
+from timr_api.models.travelling_time_account_exit import TravellingTimeAccountExit as TravellingTimeAccountExit
+from timr_api.models.travelling_time_account_movement import TravellingTimeAccountMovement as TravellingTimeAccountMovement
+from timr_api.models.travelling_time_subcategory import TravellingTimeSubcategory as TravellingTimeSubcategory
 from timr_api.models.user import User as User
 from timr_api.models.user_create import UserCreate as UserCreate
 from timr_api.models.user_partial import UserPartial as UserPartial
@@ -338,9 +421,24 @@ from timr_api.models.users_page import UsersPage as UsersPage
 from timr_api.models.users_partial_page import UsersPartialPage as UsersPartialPage
 from timr_api.models.users_sort_column import UsersSortColumn as UsersSortColumn
 from timr_api.models.vacation_account import VacationAccount as VacationAccount
+from timr_api.models.vacation_account_balance import VacationAccountBalance as VacationAccountBalance
 from timr_api.models.vacation_account_base import VacationAccountBase as VacationAccountBase
+from timr_api.models.vacation_account_correction import VacationAccountCorrection as VacationAccountCorrection
 from timr_api.models.vacation_account_days import VacationAccountDays as VacationAccountDays
+from timr_api.models.vacation_account_exit import VacationAccountExit as VacationAccountExit
+from timr_api.models.vacation_account_initialization import VacationAccountInitialization as VacationAccountInitialization
 from timr_api.models.vacation_account_minutes import VacationAccountMinutes as VacationAccountMinutes
+from timr_api.models.vacation_account_payoff import VacationAccountPayoff as VacationAccountPayoff
+from timr_api.models.vacation_days_balance import VacationDaysBalance as VacationDaysBalance
+from timr_api.models.vacation_days_correction import VacationDaysCorrection as VacationDaysCorrection
+from timr_api.models.vacation_days_exit import VacationDaysExit as VacationDaysExit
+from timr_api.models.vacation_days_initialization import VacationDaysInitialization as VacationDaysInitialization
+from timr_api.models.vacation_days_payoff import VacationDaysPayoff as VacationDaysPayoff
+from timr_api.models.vacation_minutes_balance import VacationMinutesBalance as VacationMinutesBalance
+from timr_api.models.vacation_minutes_correction import VacationMinutesCorrection as VacationMinutesCorrection
+from timr_api.models.vacation_minutes_exit import VacationMinutesExit as VacationMinutesExit
+from timr_api.models.vacation_minutes_initialization import VacationMinutesInitialization as VacationMinutesInitialization
+from timr_api.models.vacation_minutes_payoff import VacationMinutesPayoff as VacationMinutesPayoff
 from timr_api.models.vacation_unit import VacationUnit as VacationUnit
 from timr_api.models.venue_partial import VenuePartial as VenuePartial
 from timr_api.models.waypoint import Waypoint as Waypoint
@@ -351,6 +449,12 @@ from timr_api.models.work_schedule_model_type import WorkScheduleModelType as Wo
 from timr_api.models.work_schedule_model_week import WorkScheduleModelWeek as WorkScheduleModelWeek
 from timr_api.models.work_schedule_models_page import WorkScheduleModelsPage as WorkScheduleModelsPage
 from timr_api.models.working_time import WorkingTime as WorkingTime
+from timr_api.models.working_time_account_balance import WorkingTimeAccountBalance as WorkingTimeAccountBalance
+from timr_api.models.working_time_account_correction import WorkingTimeAccountCorrection as WorkingTimeAccountCorrection
+from timr_api.models.working_time_account_exit import WorkingTimeAccountExit as WorkingTimeAccountExit
+from timr_api.models.working_time_account_initialization import WorkingTimeAccountInitialization as WorkingTimeAccountInitialization
+from timr_api.models.working_time_account_payoff import WorkingTimeAccountPayoff as WorkingTimeAccountPayoff
+from timr_api.models.working_time_account_transfer import WorkingTimeAccountTransfer as WorkingTimeAccountTransfer
 from timr_api.models.working_time_create import WorkingTimeCreate as WorkingTimeCreate
 from timr_api.models.working_time_date_span import WorkingTimeDateSpan as WorkingTimeDateSpan
 from timr_api.models.working_time_date_span_create import WorkingTimeDateSpanCreate as WorkingTimeDateSpanCreate

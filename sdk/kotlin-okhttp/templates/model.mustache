@@ -1,0 +1,21 @@
+{{>licenseInfo}}
+package {{modelPackage}}
+
+{{#imports}}import {{import}}
+{{/imports}}
+
+{{#models}}
+{{#model}}
+{{#vendorExtensions.x-gson-discriminator}}
+{{>gson_discriminator_interface}}
+{{/vendorExtensions.x-gson-discriminator}}
+{{^vendorExtensions.x-gson-discriminator}}
+{{^generateOneOfAnyOfWrappers}}
+{{#isEnum}}{{>enum_class}}{{/isEnum}}{{^isEnum}}{{#isAlias}}typealias {{classname}} = {{{dataType}}}{{/isAlias}}{{^isAlias}}{{>data_class}}{{/isAlias}}{{/isEnum}}
+{{/generateOneOfAnyOfWrappers}}
+{{#generateOneOfAnyOfWrappers}}
+{{#isEnum}}{{>enum_class}}{{/isEnum}}{{^isEnum}}{{#isAlias}}typealias {{classname}} = {{{dataType}}}{{/isAlias}}{{^isAlias}}{{#oneOf}}{{#-first}}{{>oneof_class}}{{/-first}}{{/oneOf}}{{#anyOf}}{{#-first}}{{>anyof_class}}{{/-first}}{{/anyOf}}{{^oneOf}}{{^anyOf}}{{>data_class}}{{/anyOf}}{{/oneOf}}{{/isAlias}}{{/isEnum}}
+{{/generateOneOfAnyOfWrappers}}
+{{/vendorExtensions.x-gson-discriminator}}
+{{/model}}
+{{/models}}

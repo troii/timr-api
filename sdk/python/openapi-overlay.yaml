@@ -1,0 +1,8 @@
+overlay: 1.0.0
+info:
+  title: Account booking model inheritance
+  version: 1.0.0
+actions:
+  - target: "$['components']['schemas']['AccountBookingBase']"
+    update:
+      x-parent: true

@@ -50,3 +50,62 @@ actions:
     update:
       x-implements:
         - VacationAccount
+  # Every concrete booking shares the base fields and implements the response union.
+  - target: "$['components']['schemas']['AccountBookingBase']"
+    update:
+      x-parent: true
+  - target: "$['components']['schemas']['AccountBooking']"
+    update:
+      x-is-one-of-interface: true
+  - target: "$['components']['schemas']['AccountsInitialization']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsBalance']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsWorkingTimeAccountPayoff']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsOvertimeSurchargePayoff']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsTravellingTimePayoff']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsExitPayoff']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsWorkingTimeAccountCorrection']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsOvertimeSurchargeCorrection']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsTravellingTimeCorrection']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsVacationCorrection']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsOvertimeSurchargeTransfer']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsTravellingTimeTransfer']"
+    update:
+      x-implements:
+        - AccountBooking
+  - target: "$['components']['schemas']['AccountsExit']"
+    update:
+      x-implements:
+        - AccountBooking

@@ -1,11 +1,23 @@
-# Fields explicitly approved for SDK log/toString output.
-# This file is an allow-list: generated SDK toString/log output must exclude fields
-# unless they are annotated with x-log here or in a module-local override.
+# Adjustments shared by all SDK generators.
+# The x-log annotations are an allow-list for generated log/toString output.
 overlay: 1.0.0
 info:
-  title: SDK log allow-list
+  title: Shared SDK generation overlay
   version: 1.0.0
 actions:
+  # Remove this action when the published spec no longer includes the Spring inheritance hint.
+  - target: "$['components']['schemas']['AccountBookingBase']['x-parent']"
+    remove: true
+  # The concrete variants already require id through AccountBookingBase.
+  - target: "$['components']['schemas']['AccountBooking']"
+    update:
+      properties:
+        id:
+          type: string
+      required:
+        - booking_type
+        - id
+  # Only fields marked with x-log here or in a module overlay may appear in generated logs.
   - target: "$['components']['schemas']['Duration']['properties']['type']"
     update:
       x-log: true

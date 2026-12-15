@@ -52,6 +52,7 @@ def cleanOpenApiGenerateTask = tasks.register('cleanOpenApiGenerate', Delete) {
 openApiGenerate {
     generatorName = 'kotlin'
     outputDir = "$projectDir"
+    templateDir = "$projectDir/templates"
     configOptions = [
             library             : 'jvm-okhttp4',
             omitGradleWrapper   : 'true',

@@ -1,6 +1,11 @@
 package com.timr.api;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.timr.api.models.AccountBooking;
+import com.timr.api.models.AccountBookingType;
+import com.timr.api.models.AccountBookingsPage;
+import com.timr.api.models.AccountsBalance;
+import com.timr.api.models.AccountsInitialization;
 import org.junit.jupiter.api.Test;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.core.ParameterizedTypeReference;
@@ -11,14 +16,18 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.web.client.RestClient;
 
+import java.nio.file.Path;
 import java.time.OffsetDateTime;
 import java.text.DateFormat;
 import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Map;
 
+import tools.jackson.databind.exc.InvalidTypeIdException;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -92,6 +101,38 @@ class ApiClientJackson3Test {
 
         assertEquals(OffsetDateTime.parse(input), payload.value);
         server.verify();
+    }
+
+    @Test
+    void decodesMixedAccountBookingsUsingBookingType() {
+        var fixture = Path.of("../test-fixtures/account-bookings.json").toFile();
+        var page = mapper.readValue(fixture, AccountBookingsPage.class);
+
+        assertEquals(4, page.getData().size());
+        var balance = assertInstanceOf(AccountsBalance.class, page.getData().get(0));
+        assertEquals("b1", balance.getId());
+        assertEquals(3, balance.getWorkFromHomeDaysFull());
+
+        var expectedTypes = List.of(AccountBookingType.INITIALIZATION, AccountBookingType.RE_ENTRY, AccountBookingType.USER_ENTRY);
+        var initializationBookings = page.getData().subList(1, 4)
+                .stream()
+                .map(booking -> assertInstanceOf(AccountsInitialization.class, booking))
+                .toList();
+        assertEquals(expectedTypes, initializationBookings.stream().map(AccountsInitialization::getBookingType).toList());
+    }
+
+    @Test
+    void rejectsUnknownAccountBookingType() {
+        var failure = assertThrows(InvalidTypeIdException.class, () -> mapper.readValue("""
+                {"booking_type":"future_booking"}
+                """, AccountBooking.class));
+        assertEquals("future_booking", failure.getTypeId());
+    }
+
+    @Test
+    void rejectsAccountBookingWithoutBookingType() {
+        var failure = assertThrows(InvalidTypeIdException.class, () -> mapper.readValue("{}", AccountBooking.class));
+        assertNull(failure.getTypeId());
     }
 
     static final class NullablePayload {

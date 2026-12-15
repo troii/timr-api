@@ -1,6 +1,6 @@
 # Custom OpenAPI Generator templates
 
-The Java, .NET, TypeScript, Swift and Python SDK modules override some of the generator's Mustache templates. This
+The Java, Kotlin, .NET, TypeScript, Swift and Python SDK modules override some of the generator's Mustache templates. This
 file records only what **differs** from upstream, so a version bump can be reconciled by diffing our
 copy against the matching upstream file and checking each difference below still applies.
 
@@ -17,7 +17,7 @@ in a generated file it only means that every specification bump rewrites 775 hea
 information in it. There is no setting for this: `hideGenerationTimestamp` covers the date only, and
 `DefaultGenerator` writes `version` into the template context unconditionally.
 
-`kotlin-client` and `swift5` never render the line, so those two modules override nothing.
+`kotlin-client` and `swift5` already omit this header line.
 
 The hand-maintained files under `.openapi-generator-ignore` (`ApiClient.java`, the RFC3339 helpers)
 carry a copy of the header that generation no longer touches; the line was removed from them by hand.
@@ -113,6 +113,16 @@ logging all of it. See `AGENTS.md`.
 
 `JsonNullable` and `com.fasterxml.jackson.annotation.*` are prepended, since (1) and (3) reference
 them in models where upstream would not.
+
+## Kotlin
+
+Upstream baseline: `kotlin-client/model.mustache` from the 7.28.0 generator jar.
+
+The `x-gson-discriminator` overlay flag selects `gson_discriminator_interface.mustache` for
+`AccountBooking`. It emits a sealed interface and derives the Gson adapter's dispatch table from the
+schema's discriminator mapping, including aliases. The module overlay assigns the interface to the
+concrete booking data classes through the upstream `x-kotlin-microprofile-union-interfaces` template
+hook. The booking regression tests exercise the generated OkHttp client and its Gson adapter.
 
 ## Swift
 
