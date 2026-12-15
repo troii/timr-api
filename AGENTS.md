@@ -9,6 +9,24 @@ and how it is published.
 change that adds or moves a directory, retires a file, or alters how anything is published is not
 finished until the README says so.
 
+## API release notes
+
+Write GitHub release notes from the diff between contract tags as described in
+[VERSIONING.md](VERSIONING.md). The release workflow creates a placeholder. Replace it with the
+release notes when publishing an API contract release.
+
+Use a fenced `http` block for endpoints and example requests, with an uppercase HTTP method and the
+full versioned path. List one request per line and align paths when listing several methods.
+
+```http
+GET   /v1/working-time-notices
+PATCH /v1/working-time-notices/{id}
+```
+
+List several release-specific filters as bullets with the wire parameter name in backticks and a
+short explanation. For a single filter, use prose and a request example when useful. Omit standard
+pagination details unless the release changes that behavior.
+
 ## The specification is read-only here
 
 `spec/openapi.yaml` is maintained together with the service and republished here with every release,
