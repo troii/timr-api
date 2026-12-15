@@ -17,6 +17,13 @@ def cleanOpenApiGenerateTask = tasks.register('cleanOpenApiGenerate', Delete) {
 
 openApiGenerate {
     generatorName = "swift5"
+    // Keep the internal name used by oneOf processing aligned with the generated Swift type.
+    modelNameMappings = [
+            Error: "ModelError"
+    ]
+    reservedWordsMappings = [
+            Error: "ModelError"
+    ]
     additionalProperties = [moduleName: moduleName]
     library = "alamofire"
     outputDir = "$projectDir"
