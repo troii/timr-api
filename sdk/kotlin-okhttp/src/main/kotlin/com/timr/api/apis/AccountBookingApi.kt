@@ -61,7 +61,7 @@ open class AccountBookingApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * GET /account-bookings
-     * get time accounts bookings
+     * List Account Bookings
      * Retrieves all time account bookings which are authorized to the calling entity
      * @param types pass one or more time account booking type to retrieve only entries having this type (optional)
      * @param users pass one or more user ids to restrict entries based on the user they are associated to (optional)
@@ -100,7 +100,7 @@ open class AccountBookingApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * GET /account-bookings
-     * get time accounts bookings
+     * List Account Bookings
      * Retrieves all time account bookings which are authorized to the calling entity
      * @param types pass one or more time account booking type to retrieve only entries having this type (optional)
      * @param users pass one or more user ids to restrict entries based on the user they are associated to (optional)

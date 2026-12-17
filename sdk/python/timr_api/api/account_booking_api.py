@@ -65,7 +65,7 @@ class AccountBookingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AccountBookingsPage:
-        """get time accounts bookings
+        """List Account Bookings
 
         Retrieves all time account bookings which are authorized to the calling entity
 
@@ -161,7 +161,7 @@ class AccountBookingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AccountBookingsPage]:
-        """get time accounts bookings
+        """List Account Bookings
 
         Retrieves all time account bookings which are authorized to the calling entity
 
@@ -257,7 +257,7 @@ class AccountBookingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get time accounts bookings
+        """List Account Bookings
 
         Retrieves all time account bookings which are authorized to the calling entity
 
