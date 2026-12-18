@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** How the duration of a single recording is expressed. Not to be confused with &#x60;DurationUnit&#x60;, which states the unit a Working Time Type is recorded in. */
-public enum DurationType: String, Codable, CaseIterable {
+public enum DurationType: String, Sendable, Codable, CaseIterable {
     case minutes = "minutes"
     case fullDay = "full_day"
     case halfDay = "half_day"

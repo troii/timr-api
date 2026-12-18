@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class ProjectTimeAttachmentAPI {
 
@@ -17,11 +14,11 @@ open class ProjectTimeAttachmentAPI {
      
      - parameter projectTimeId: (path) ID of the Project Time. 
      - parameter attachmentMetadata: (body) Metadata of the file to upload. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: AttachmentUploadResponse
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func createProjectTimeAttachment(projectTimeId: String, attachmentMetadata: AttachmentMetadata) async throws -> AttachmentUploadResponse {
-        return try await createProjectTimeAttachmentWithRequestBuilder(projectTimeId: projectTimeId, attachmentMetadata: attachmentMetadata).execute().body
+    open class func createProjectTimeAttachment(projectTimeId: String, attachmentMetadata: AttachmentMetadata, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> AttachmentUploadResponse {
+        return try await createProjectTimeAttachmentWithRequestBuilder(projectTimeId: projectTimeId, attachmentMetadata: attachmentMetadata, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -36,27 +33,28 @@ open class ProjectTimeAttachmentAPI {
        - name: OAuth2
      - parameter projectTimeId: (path) ID of the Project Time. 
      - parameter attachmentMetadata: (body) Metadata of the file to upload. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<AttachmentUploadResponse> 
      */
-    open class func createProjectTimeAttachmentWithRequestBuilder(projectTimeId: String, attachmentMetadata: AttachmentMetadata) -> RequestBuilder<AttachmentUploadResponse> {
+    open class func createProjectTimeAttachmentWithRequestBuilder(projectTimeId: String, attachmentMetadata: AttachmentMetadata, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<AttachmentUploadResponse> {
         var localVariablePath = "/project-times/{project_time_id}/attachments"
         let projectTimeIdPreEscape = "\(APIHelper.mapValueToPathItem(projectTimeId))"
         let projectTimeIdPostEscape = projectTimeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{project_time_id}", with: projectTimeIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: attachmentMetadata)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: attachmentMetadata, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AttachmentUploadResponse>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AttachmentUploadResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -64,11 +62,11 @@ open class ProjectTimeAttachmentAPI {
      
      - parameter projectTimeId: (path) ID of the Project Time. 
      - parameter attachmentId: (path) ID of the Project Time Attachment. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func deleteProjectTimeAttachment(projectTimeId: String, attachmentId: UUID) async throws {
-        return try await deleteProjectTimeAttachmentWithRequestBuilder(projectTimeId: projectTimeId, attachmentId: attachmentId).execute().body
+    open class func deleteProjectTimeAttachment(projectTimeId: String, attachmentId: UUID, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await deleteProjectTimeAttachmentWithRequestBuilder(projectTimeId: projectTimeId, attachmentId: attachmentId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -83,9 +81,10 @@ open class ProjectTimeAttachmentAPI {
        - name: OAuth2
      - parameter projectTimeId: (path) ID of the Project Time. 
      - parameter attachmentId: (path) ID of the Project Time Attachment. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteProjectTimeAttachmentWithRequestBuilder(projectTimeId: String, attachmentId: UUID) -> RequestBuilder<Void> {
+    open class func deleteProjectTimeAttachmentWithRequestBuilder(projectTimeId: String, attachmentId: UUID, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Void> {
         var localVariablePath = "/project-times/{project_time_id}/attachments/{attachment_id}"
         let projectTimeIdPreEscape = "\(APIHelper.mapValueToPathItem(projectTimeId))"
         let projectTimeIdPostEscape = projectTimeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -93,20 +92,20 @@ open class ProjectTimeAttachmentAPI {
         let attachmentIdPreEscape = "\(APIHelper.mapValueToPathItem(attachmentId))"
         let attachmentIdPostEscape = attachmentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{attachment_id}", with: attachmentIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TimrAPI.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
-        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -117,11 +116,11 @@ open class ProjectTimeAttachmentAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: AttachmentsPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchProjectTimeAttachments(projectTimeId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AttachmentsSortColumn? = nil) async throws -> AttachmentsPage {
-        return try await fetchProjectTimeAttachmentsWithRequestBuilder(projectTimeId: projectTimeId, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchProjectTimeAttachments(projectTimeId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AttachmentsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> AttachmentsPage {
+        return try await fetchProjectTimeAttachmentsWithRequestBuilder(projectTimeId: projectTimeId, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -140,34 +139,35 @@ open class ProjectTimeAttachmentAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<AttachmentsPage> 
      */
-    open class func fetchProjectTimeAttachmentsWithRequestBuilder(projectTimeId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AttachmentsSortColumn? = nil) -> RequestBuilder<AttachmentsPage> {
+    open class func fetchProjectTimeAttachmentsWithRequestBuilder(projectTimeId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AttachmentsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<AttachmentsPage> {
         var localVariablePath = "/project-times/{project_time_id}/attachments"
         let projectTimeIdPreEscape = "\(APIHelper.mapValueToPathItem(projectTimeId))"
         let projectTimeIdPostEscape = projectTimeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{project_time_id}", with: projectTimeIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AttachmentsPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AttachmentsPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -175,11 +175,11 @@ open class ProjectTimeAttachmentAPI {
      
      - parameter projectTimeId: (path) ID of the Project Time. 
      - parameter attachmentId: (path) ID of the Project Time Attachment. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Attachment
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getProjectTimeAttachment(projectTimeId: String, attachmentId: UUID) async throws -> Attachment {
-        return try await getProjectTimeAttachmentWithRequestBuilder(projectTimeId: projectTimeId, attachmentId: attachmentId).execute().body
+    open class func getProjectTimeAttachment(projectTimeId: String, attachmentId: UUID, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> Attachment {
+        return try await getProjectTimeAttachmentWithRequestBuilder(projectTimeId: projectTimeId, attachmentId: attachmentId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -194,9 +194,10 @@ open class ProjectTimeAttachmentAPI {
        - name: OAuth2
      - parameter projectTimeId: (path) ID of the Project Time. 
      - parameter attachmentId: (path) ID of the Project Time Attachment. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Attachment> 
      */
-    open class func getProjectTimeAttachmentWithRequestBuilder(projectTimeId: String, attachmentId: UUID) -> RequestBuilder<Attachment> {
+    open class func getProjectTimeAttachmentWithRequestBuilder(projectTimeId: String, attachmentId: UUID, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Attachment> {
         var localVariablePath = "/project-times/{project_time_id}/attachments/{attachment_id}"
         let projectTimeIdPreEscape = "\(APIHelper.mapValueToPathItem(projectTimeId))"
         let projectTimeIdPostEscape = projectTimeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -204,19 +205,19 @@ open class ProjectTimeAttachmentAPI {
         let attachmentIdPreEscape = "\(APIHelper.mapValueToPathItem(attachmentId))"
         let attachmentIdPostEscape = attachmentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{attachment_id}", with: attachmentIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Attachment>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Attachment>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

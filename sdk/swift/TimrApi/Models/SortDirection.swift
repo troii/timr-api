@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort direction — &#x60;asc&#x60; for ascending, &#x60;dsc&#x60; for descending. */
-public enum SortDirection: String, Codable, CaseIterable {
+public enum SortDirection: String, Sendable, Codable, CaseIterable {
     case asc = "asc"
     case dsc = "dsc"
 }

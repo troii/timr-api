@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct BreakTimeOngoing: Codable, JSONEncodable, Hashable {
+public struct BreakTimeOngoing: Sendable, Codable, Hashable {
 
     public var type: BreakTimeType
     /** RFC 3339 date-time (ISO-8601) */

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TeamPartial: Codable, JSONEncodable, Hashable {
+public struct TeamPartial: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -46,5 +43,4 @@ public struct TeamPartial: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension TeamPartial: Identifiable {}

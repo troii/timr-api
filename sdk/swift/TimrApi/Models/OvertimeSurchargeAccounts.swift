@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct OvertimeSurchargeAccounts: Codable, JSONEncodable, Hashable {
+public struct OvertimeSurchargeAccounts: Sendable, Codable, Hashable {
 
     public var rule: OvertimeSurchargeRule
     public var percentage: Double?

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct VacationAccountMinutes: Codable, JSONEncodable, Hashable {
+public struct VacationAccountMinutes: Sendable, Codable, Hashable {
 
     public var unit: VacationUnit
     /** vacation balance carried over from the previous vacation period, in minutes */

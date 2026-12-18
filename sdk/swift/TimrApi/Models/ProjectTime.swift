@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** One booking on a &#x60;task&#x60;, from &#x60;start&#x60; to &#x60;end&#x60;, optionally &#x60;billable&#x60;, with &#x60;break_times&#x60;, notes and locations.  */
-public struct ProjectTime: Codable, JSONEncodable, Hashable {
+public struct ProjectTime: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -37,9 +34,9 @@ public struct ProjectTime: Codable, JSONEncodable, Hashable {
     /** Read-only. The User who last modified the entry, or null if the change was not made in a user context.  */
     public var lastModifiedBy: UserPartial?
     public var status: ProjectTimeStatus
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, start: Date, end: Date?, breakTimeTotalMinutes: Int, breakTimes: [BreakTime], duration: Duration?, changed: Bool, notes: String?, user: UserPartial, task: TaskPartial, billable: Bool, startLocation: Location?, endLocation: Location?, startPlatform: Platform?, endPlatform: Platform?, lastModified: Date, lastModifiedBy: UserPartial?, status: ProjectTimeStatus, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, start: Date, end: Date?, breakTimeTotalMinutes: Int, breakTimes: [BreakTime], duration: Duration?, changed: Bool, notes: String?, user: UserPartial, task: TaskPartial, billable: Bool, startLocation: Location?, endLocation: Location?, startPlatform: Platform?, endPlatform: Platform?, lastModified: Date, lastModifiedBy: UserPartial?, status: ProjectTimeStatus, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.start = start
         self.end = end
@@ -110,5 +107,4 @@ public struct ProjectTime: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension ProjectTime: Identifiable {}

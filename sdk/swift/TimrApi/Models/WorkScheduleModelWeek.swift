@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct WorkScheduleModelWeek: Codable, JSONEncodable, Hashable {
+public struct WorkScheduleModelWeek: Sendable, Codable, Hashable {
 
     /** index of the week in alternating_weeks models (0-based); omitted for fixed_week models */
     public var weekNumber: Int?

@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class DriveLogAPI {
 
@@ -16,11 +13,11 @@ open class DriveLogAPI {
      Create a Drive Log
      
      - parameter driveLogCreate: (body) Drive Log entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: DriveLog
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func createDriveLog(driveLogCreate: DriveLogCreate) async throws -> DriveLog {
-        return try await createDriveLogWithRequestBuilder(driveLogCreate: driveLogCreate).execute().body
+    open class func createDriveLog(driveLogCreate: DriveLogCreate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> DriveLog {
+        return try await createDriveLogWithRequestBuilder(driveLogCreate: driveLogCreate, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -34,35 +31,36 @@ open class DriveLogAPI {
        - type: oauth2
        - name: OAuth2
      - parameter driveLogCreate: (body) Drive Log entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<DriveLog> 
      */
-    open class func createDriveLogWithRequestBuilder(driveLogCreate: DriveLogCreate) -> RequestBuilder<DriveLog> {
+    open class func createDriveLogWithRequestBuilder(driveLogCreate: DriveLogCreate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<DriveLog> {
         let localVariablePath = "/drive-logs"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: driveLogCreate)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: driveLogCreate, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<DriveLog>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DriveLog>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Delete a Drive Log
      
      - parameter id: (path) ID of the Drive Log. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func deleteDriveLog(id: String) async throws {
-        return try await deleteDriveLogWithRequestBuilder(id: id).execute().body
+    open class func deleteDriveLog(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await deleteDriveLogWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -76,27 +74,28 @@ open class DriveLogAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Drive Log. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteDriveLogWithRequestBuilder(id: String) -> RequestBuilder<Void> {
+    open class func deleteDriveLogWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Void> {
         var localVariablePath = "/drive-logs/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TimrAPI.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
-        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -107,11 +106,11 @@ open class DriveLogAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: DeletedEntryPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchDeletedDriveLogs(lastModifiedAfter: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DeletedEntrySortColumn? = nil) async throws -> DeletedEntryPage {
-        return try await fetchDeletedDriveLogsWithRequestBuilder(lastModifiedAfter: lastModifiedAfter, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchDeletedDriveLogs(lastModifiedAfter: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DeletedEntrySortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> DeletedEntryPage {
+        return try await fetchDeletedDriveLogsWithRequestBuilder(lastModifiedAfter: lastModifiedAfter, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -130,32 +129,33 @@ open class DriveLogAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<DeletedEntryPage> 
      */
-    open class func fetchDeletedDriveLogsWithRequestBuilder(lastModifiedAfter: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DeletedEntrySortColumn? = nil) -> RequestBuilder<DeletedEntryPage> {
+    open class func fetchDeletedDriveLogsWithRequestBuilder(lastModifiedAfter: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DeletedEntrySortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<DeletedEntryPage> {
         let localVariablePath = "/drive-logs:deleted"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "last_modified_after": (wrappedValue: lastModifiedAfter?.encodeToJSON(), isExplode: true),
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "last_modified_after": (wrappedValue: lastModifiedAfter?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<DeletedEntryPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeletedEntryPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -175,11 +175,11 @@ open class DriveLogAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: DriveLogsPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchDriveLogs(startFrom: Date? = nil, startTo: Date? = nil, lastModifiedAfter: Date? = nil, cars: [String]? = nil, driveLogCategories: [String]? = nil, statuses: [DriveLogStatus]? = nil, users: [String]? = nil, details: String? = nil, changed: Bool? = nil, hasTrack: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DriveLogsSortColumn? = nil) async throws -> DriveLogsPage {
-        return try await fetchDriveLogsWithRequestBuilder(startFrom: startFrom, startTo: startTo, lastModifiedAfter: lastModifiedAfter, cars: cars, driveLogCategories: driveLogCategories, statuses: statuses, users: users, details: details, changed: changed, hasTrack: hasTrack, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchDriveLogs(startFrom: Date? = nil, startTo: Date? = nil, lastModifiedAfter: Date? = nil, cars: [String]? = nil, driveLogCategories: [String]? = nil, statuses: [DriveLogStatus]? = nil, users: [String]? = nil, details: String? = nil, changed: Bool? = nil, hasTrack: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DriveLogsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> DriveLogsPage {
+        return try await fetchDriveLogsWithRequestBuilder(startFrom: startFrom, startTo: startTo, lastModifiedAfter: lastModifiedAfter, cars: cars, driveLogCategories: driveLogCategories, statuses: statuses, users: users, details: details, changed: changed, hasTrack: hasTrack, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -207,52 +207,53 @@ open class DriveLogAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<DriveLogsPage> 
      */
-    open class func fetchDriveLogsWithRequestBuilder(startFrom: Date? = nil, startTo: Date? = nil, lastModifiedAfter: Date? = nil, cars: [String]? = nil, driveLogCategories: [String]? = nil, statuses: [DriveLogStatus]? = nil, users: [String]? = nil, details: String? = nil, changed: Bool? = nil, hasTrack: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DriveLogsSortColumn? = nil) -> RequestBuilder<DriveLogsPage> {
+    open class func fetchDriveLogsWithRequestBuilder(startFrom: Date? = nil, startTo: Date? = nil, lastModifiedAfter: Date? = nil, cars: [String]? = nil, driveLogCategories: [String]? = nil, statuses: [DriveLogStatus]? = nil, users: [String]? = nil, details: String? = nil, changed: Bool? = nil, hasTrack: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: DriveLogsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<DriveLogsPage> {
         let localVariablePath = "/drive-logs"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "start_from": (wrappedValue: startFrom?.encodeToJSON(), isExplode: true),
-            "start_to": (wrappedValue: startTo?.encodeToJSON(), isExplode: true),
-            "last_modified_after": (wrappedValue: lastModifiedAfter?.encodeToJSON(), isExplode: true),
-            "cars": (wrappedValue: cars?.encodeToJSON(), isExplode: true),
-            "drive_log_categories": (wrappedValue: driveLogCategories?.encodeToJSON(), isExplode: true),
-            "statuses": (wrappedValue: statuses?.encodeToJSON(), isExplode: true),
-            "users": (wrappedValue: users?.encodeToJSON(), isExplode: true),
-            "details": (wrappedValue: details?.encodeToJSON(), isExplode: true),
-            "changed": (wrappedValue: changed?.encodeToJSON(), isExplode: true),
-            "has_track": (wrappedValue: hasTrack?.encodeToJSON(), isExplode: true),
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "start_from": (wrappedValue: startFrom?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "start_to": (wrappedValue: startTo?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "last_modified_after": (wrappedValue: lastModifiedAfter?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "cars": (wrappedValue: cars?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "drive_log_categories": (wrappedValue: driveLogCategories?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "statuses": (wrappedValue: statuses?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "users": (wrappedValue: users?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "details": (wrappedValue: details?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "changed": (wrappedValue: changed?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "has_track": (wrappedValue: hasTrack?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<DriveLogsPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DriveLogsPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Get a Drive Log
      
      - parameter id: (path) ID of the Drive Log. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: DriveLog
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getDriveLog(id: String) async throws -> DriveLog {
-        return try await getDriveLogWithRequestBuilder(id: id).execute().body
+    open class func getDriveLog(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> DriveLog {
+        return try await getDriveLogWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -266,27 +267,28 @@ open class DriveLogAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Drive Log. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<DriveLog> 
      */
-    open class func getDriveLogWithRequestBuilder(id: String) -> RequestBuilder<DriveLog> {
+    open class func getDriveLogWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<DriveLog> {
         var localVariablePath = "/drive-logs/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<DriveLog>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DriveLog>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -294,11 +296,11 @@ open class DriveLogAPI {
      
      - parameter id: (path) ID of the Drive Log. 
      - parameter driveLogUpdate: (body) Drive Log entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: DriveLog
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func updateDriveLog(id: String, driveLogUpdate: DriveLogUpdate) async throws -> DriveLog {
-        return try await updateDriveLogWithRequestBuilder(id: id, driveLogUpdate: driveLogUpdate).execute().body
+    open class func updateDriveLog(id: String, driveLogUpdate: DriveLogUpdate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> DriveLog {
+        return try await updateDriveLogWithRequestBuilder(id: id, driveLogUpdate: driveLogUpdate, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -313,26 +315,27 @@ open class DriveLogAPI {
        - name: OAuth2
      - parameter id: (path) ID of the Drive Log. 
      - parameter driveLogUpdate: (body) Drive Log entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<DriveLog> 
      */
-    open class func updateDriveLogWithRequestBuilder(id: String, driveLogUpdate: DriveLogUpdate) -> RequestBuilder<DriveLog> {
+    open class func updateDriveLogWithRequestBuilder(id: String, driveLogUpdate: DriveLogUpdate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<DriveLog> {
         var localVariablePath = "/drive-logs/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: driveLogUpdate)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: driveLogUpdate, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<DriveLog>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DriveLog>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A span from &#x60;start&#x60; to &#x60;end&#x60; of a single &#x60;working_time_type&#x60;. Every working time derived for a covered day links back to it via &#x60;WorkingTime.working_time_date_span&#x60;. It can be created directly or become effective through an approved request. &#x60;substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean no substitute is assigned. */
-public struct WorkingTimeDateSpan: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeDateSpan: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -31,9 +28,9 @@ public struct WorkingTimeDateSpan: Codable, JSONEncodable, Hashable {
     public var lastModified: Date
     /** Read-only. The User who last modified the entry, or null if the change was not made in a user context.  */
     public var lastModifiedBy: UserPartial?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, start: Date, startHalfDay: Bool, end: Date, endHalfDay: Bool, notes: String?, user: UserPartial, workingTimeType: WorkingTimeTypePartial, substitute: UserPartial? = nil, lastModified: Date, lastModifiedBy: UserPartial?, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, start: Date, startHalfDay: Bool, end: Date, endHalfDay: Bool, notes: String?, user: UserPartial, workingTimeType: WorkingTimeTypePartial, substitute: UserPartial? = nil, lastModified: Date, lastModifiedBy: UserPartial?, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.start = start
         self.startHalfDay = startHalfDay
@@ -83,5 +80,4 @@ public struct WorkingTimeDateSpan: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension WorkingTimeDateSpan: Identifiable {}

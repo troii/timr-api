@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct AccountBookingsPage: Codable, JSONEncodable, Hashable {
+public struct AccountBookingsPage: Sendable, Codable, Hashable {
 
     /** Token for the next page, or null when this is the last page. */
     public var nextPageToken: String?

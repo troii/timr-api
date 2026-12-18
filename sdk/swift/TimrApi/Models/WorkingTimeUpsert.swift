@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct WorkingTimeUpsert: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeUpsert: Sendable, Codable, Hashable {
 
     /** For WorkingTimeTypes with `edit_unit` `days` or `half_days`, `start` must be midnight (00:00) and on the same day as `end`. RFC 3339 date-time (ISO-8601)  */
     public var start: Date?
@@ -23,9 +20,9 @@ public struct WorkingTimeUpsert: Codable, JSONEncodable, Hashable {
     public var notes: String?
     public var workingTimeTypeId: String?
     public var status: WorkingTimeStatus?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(start: Date? = nil, end: Date? = nil, breakTimes: [BreakTimeUpdate]? = nil, durationType: DurationType? = nil, changed: Bool? = nil, notes: String? = nil, workingTimeTypeId: String? = nil, status: WorkingTimeStatus? = nil, metadata: [String: AnyCodable]? = nil) {
+    public init(start: Date? = nil, end: Date? = nil, breakTimes: [BreakTimeUpdate]? = nil, durationType: DurationType? = nil, changed: Bool? = nil, notes: String? = nil, workingTimeTypeId: String? = nil, status: WorkingTimeStatus? = nil, metadata: [String: JSONValue]? = nil) {
         self.start = start
         self.end = end
         self.breakTimes = breakTimes

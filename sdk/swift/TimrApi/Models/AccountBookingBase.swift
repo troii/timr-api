@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct AccountBookingBase: Codable, JSONEncodable, Hashable {
+public struct AccountBookingBase: Sendable, Codable, Hashable {
 
     public var id: String
     public var bookingType: AccountBookingType
@@ -57,5 +54,4 @@ public struct AccountBookingBase: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension AccountBookingBase: Identifiable {}

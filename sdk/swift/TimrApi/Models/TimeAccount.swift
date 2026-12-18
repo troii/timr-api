@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TimeAccount: Codable, JSONEncodable, Hashable {
+public struct TimeAccount: Sendable, Codable, Hashable {
 
     public var balanceLastPeriodMinutes: Int?
     /** sum of durations in current period */

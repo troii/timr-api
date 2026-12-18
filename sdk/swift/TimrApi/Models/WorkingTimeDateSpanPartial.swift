@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** References the date span this working time belongs to, if any. All working times generated for a date span reference the same span; working times recorded on their own have none.  */
-public struct WorkingTimeDateSpanPartial: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeDateSpanPartial: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -33,5 +30,4 @@ public struct WorkingTimeDateSpanPartial: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension WorkingTimeDateSpanPartial: Identifiable {}

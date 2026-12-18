@@ -16,7 +16,7 @@ the list of things a reconciliation must preserve, and each entry says what brea
 ```
 sdk/java-restclient/templates/     (java, library restclient)
 sdk/java-resttemplate/templates/   (java, library resttemplate)
-sdk/swift/templates/               (swift5)
+sdk/swift/templates/               (swift6)
 sdk/python/templates/              (python)
 sdk/dotnet/templates/              (csharp)
 sdk/typescript-fetch/templates/    (typescript-fetch)
@@ -46,7 +46,7 @@ Take them from the generator jar, not GitHub, so they match the running version 
 V=7.22.0
 JAR=$(find ~/.gradle/caches/modules-2/files-2.1/org.openapitools/openapi-generator/$V \
   -name "openapi-generator-$V.jar" ! -name '*sources*' | head -1)
-unzip -o "$JAR" 'Java/*' 'csharp/*' 'python/*' 'typescript-fetch/*' 'swift5/*' -d /tmp/upstream-$V
+unzip -o "$JAR" 'Java/*' 'csharp/*' 'python/*' 'typescript-fetch/*' 'swift6/*' -d /tmp/upstream-$V
 ```
 
 ### 3 — Diff against the *library-specific* baseline

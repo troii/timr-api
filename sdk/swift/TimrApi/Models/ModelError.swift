@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** TIMR error response body, extending the Problem Details base with &#x60;timestamp&#x60;, &#x60;trace_id&#x60; and per-field &#x60;errors[]&#x60; for validation, binding, constraint, request-body deserialization, and reference-not-found errors. The semantic identifier is encoded in the &#x60;type&#x60; URI (e.g. &#x60;https://errors.timr.com/conflict/resource-outdated&#x60;).  Slugs in the &#x60;type&#x60; URI are lowercase kebab-case: a top-level category (&#x60;validation&#x60;, &#x60;reference-not-found&#x60;, &#x60;conflict&#x60;, &#x60;forbidden&#x60;, &#x60;internal&#x60;) optionally followed by a specific sub-slug (&#x60;conflict/resource-outdated&#x60;, &#x60;validation/end-time-required&#x60;, &#x60;reference-not-found/user&#x60;).  */
-public struct ModelError: Codable, JSONEncodable, Hashable {
+public struct ModelError: Sendable, Codable, Hashable {
 
     public var type: String
     public var title: String

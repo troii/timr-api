@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Drive Log Categories. */
-public enum DriveLogCategoriesSortColumn: String, Codable, CaseIterable {
+public enum DriveLogCategoriesSortColumn: String, Sendable, Codable, CaseIterable {
     case name = "name"
 }

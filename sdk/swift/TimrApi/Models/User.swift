@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A user&#39;s identity (&#x60;firstname&#x60;, &#x60;lastname&#x60;, &#x60;email&#x60;), employment dates (&#x60;entry_date&#x60;, &#x60;resign_date&#x60;), and the assigned &#x60;work_schedule_model&#x60; and &#x60;holiday_calendar&#x60;. &#x60;login&#x60;, &#x60;entry_date&#x60;, &#x60;resign_date&#x60; and &#x60;work_schedule_model&#x60; are omitted unless the caller is an administrator. &#x60;holiday_calendar&#x60; is returned only to administrators, the user themselves or a group leader of that user. Omission does not mean the corresponding value is not configured. */
-public struct User: Codable, JSONEncodable, Hashable {
+public struct User: Sendable, Codable, Hashable {
 
     public static let emailRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let loginRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Za-z0-9!#$%&'*+/=@\\.?^_`{|}~-]*$")
@@ -35,9 +32,9 @@ public struct User: Codable, JSONEncodable, Hashable {
     public var holidayCalendar: HolidayCalendarPartial?
     /** recurring month and day on which the user's vacation year starts */
     public var vacationYearStart: String?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(id: String, firstname: String?, lastname: String?, fullname: String?, email: String?, employeeNumber: String?, externalId: String?, login: String? = nil, entryDate: Date? = nil, resignDate: Date? = nil, workScheduleModel: WorkScheduleModelPartial? = nil, holidayCalendar: HolidayCalendarPartial? = nil, vacationYearStart: String? = nil, metadata: [String: AnyCodable]? = nil) {
+    public init(id: String, firstname: String?, lastname: String?, fullname: String?, email: String?, employeeNumber: String?, externalId: String?, login: String? = nil, entryDate: Date? = nil, resignDate: Date? = nil, workScheduleModel: WorkScheduleModelPartial? = nil, holidayCalendar: HolidayCalendarPartial? = nil, vacationYearStart: String? = nil, metadata: [String: JSONValue]? = nil) {
         self.id = id
         self.firstname = firstname
         self.lastname = lastname
@@ -93,5 +90,4 @@ public struct User: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension User: Identifiable {}
