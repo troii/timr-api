@@ -150,7 +150,7 @@ export class AccountBookingApi extends runtime.BaseAPI {
 
     /**
      * Retrieves all time account bookings which are authorized to the calling entity
-     * get time accounts bookings
+     * List Account Bookings
      */
     async fetchAccountBookingsRaw(requestParameters: FetchAccountBookingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AccountBookingsPage>> {
         const requestOptions = await this.fetchAccountBookingsRequestOpts(requestParameters);
@@ -161,7 +161,7 @@ export class AccountBookingApi extends runtime.BaseAPI {
 
     /**
      * Retrieves all time account bookings which are authorized to the calling entity
-     * get time accounts bookings
+     * List Account Bookings
      */
     async fetchAccountBookings(...[query, initOverrides]: QueryArguments<FetchAccountBookingsQuery>): Promise<AccountBookingsPage> {
         const response = await this.fetchAccountBookingsRaw({ ...query, }, initOverrides);

@@ -39,7 +39,7 @@ namespace Timr.Api.Endpoints
         AccountBookingApiEvents Events { get; }
 
         /// <summary>
-        /// get time accounts bookings
+        /// List Account Bookings
         /// </summary>
         /// <remarks>
         /// Retrieves all time account bookings which are authorized to the calling entity
@@ -58,7 +58,7 @@ namespace Timr.Api.Endpoints
         Task<IFetchAccountBookingsApiResponse> FetchAccountBookingsAsync(Option<List<AccountBookingType>> types = default, Option<List<string>> users = default, Option<DateOnly> bookingDateFrom = default, Option<DateOnly> bookingDateTo = default, Option<string> pageToken = default, Option<int> limit = default, Option<SortDirection> sortDirection = default, Option<AccountBookingsSortColumn> sortBy = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// get time accounts bookings
+        /// List Account Bookings
         /// </summary>
         /// <remarks>
         /// Retrieves all time account bookings which are authorized to the calling entity
@@ -257,7 +257,7 @@ namespace Timr.Api.Endpoints
         partial void OnErrorFetchAccountBookings(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<List<AccountBookingType>> types, Option<List<string>> users, Option<DateOnly> bookingDateFrom, Option<DateOnly> bookingDateTo, Option<string> pageToken, Option<int> limit, Option<SortDirection> sortDirection, Option<AccountBookingsSortColumn> sortBy);
 
         /// <summary>
-        /// get time accounts bookings Retrieves all time account bookings which are authorized to the calling entity
+        /// List Account Bookings Retrieves all time account bookings which are authorized to the calling entity
         /// </summary>
         /// <param name="types">pass one or more time account booking type to retrieve only entries having this type (optional)</param>
         /// <param name="users">pass one or more user ids to restrict entries based on the user they are associated to (optional)</param>
@@ -282,7 +282,7 @@ namespace Timr.Api.Endpoints
         }
 
         /// <summary>
-        /// get time accounts bookings Retrieves all time account bookings which are authorized to the calling entity
+        /// List Account Bookings Retrieves all time account bookings which are authorized to the calling entity
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="types">pass one or more time account booking type to retrieve only entries having this type (optional)</param>

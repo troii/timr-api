@@ -46,7 +46,7 @@ public class AccountBookingApi extends BaseApi {
     }
 
     /**
-     * get time accounts bookings
+     * List Account Bookings
      * Retrieves all time account bookings which are authorized to the calling entity
      * <p><b>200</b> - search results matching criteria
      * <p><b>400</b> - Bad Request
@@ -66,7 +66,7 @@ public class AccountBookingApi extends BaseApi {
     }
 
     /**
-     * get time accounts bookings
+     * List Account Bookings
      * Retrieves all time account bookings which are authorized to the calling entity
      * <p><b>200</b> - search results matching criteria
      * <p><b>400</b> - Bad Request

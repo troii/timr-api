@@ -10,7 +10,7 @@ info:
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
-  version: 1.4.0
+  version: 1.4.1
 
 servers:
   - url: https://api.timr.com/v1/
@@ -40,6 +40,9 @@ tags:
   - name: Time Account
     description: >
       The balances derived from a User's recordings — target against actual duration, overtime, and further accounts such as vacation. Read-only, and always evaluated as of a given day.
+  - name: Account Booking
+    description: >
+      The history of time account bookings for a User, including balances, corrections, transfers, and payouts.
   - name: Work Schedule Model
     description: >
       Reusable templates defining the expected target duration per weekday. timr compares recorded Working Times against the assigned model to derive overtime and account balances.
@@ -1042,8 +1045,8 @@ paths:
     get:
       operationId: fetchAccountBookings
       tags:
-        - AccountBooking
-      summary: get time accounts bookings
+        - Account Booking
+      summary: List Account Bookings
       description: Retrieves all time account bookings which are authorized to the calling entity
       parameters:
         - name: types

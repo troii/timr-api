@@ -13,7 +13,7 @@ import AnyCodable
 open class AccountBookingAPI {
 
     /**
-     get time accounts bookings
+     List Account Bookings
      
      - parameter types: (query) pass one or more time account booking type to retrieve only entries having this type (optional)
      - parameter users: (query) pass one or more user ids to restrict entries based on the user they are associated to (optional)
@@ -31,7 +31,7 @@ open class AccountBookingAPI {
     }
 
     /**
-     get time accounts bookings
+     List Account Bookings
      - GET /account-bookings
      - Retrieves all time account bookings which are authorized to the calling entity
      - OAuth:
