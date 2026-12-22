@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Whether a User may record this Working Time Type themselves. Only meaningful for day-based types. */
-public enum RecordingModeUser: String, Codable, CaseIterable {
+public enum RecordingModeUser: String, Sendable, Codable, CaseIterable {
     case notAllowed = "not_allowed"
     case allowed = "allowed"
     case byRequest = "by_request"

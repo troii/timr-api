@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A team, placed in the hierarchy by &#x60;parent_team&#x60;, with the full path from the root in &#x60;breadcrumbs&#x60;.  */
-public struct Team: Codable, JSONEncodable, Hashable {
+public struct Team: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -55,5 +52,4 @@ public struct Team: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension Team: Identifiable {}

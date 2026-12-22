@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class TaskToTeamAssignmentAPI {
 
@@ -17,11 +14,11 @@ open class TaskToTeamAssignmentAPI {
      
      - parameter taskId: (path) ID of the Task. 
      - parameter teamId: (path) ID of the Team. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: TaskToTeamAssignment
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func createTaskToTeamAssignment(taskId: String, teamId: String) async throws -> TaskToTeamAssignment {
-        return try await createTaskToTeamAssignmentWithRequestBuilder(taskId: taskId, teamId: teamId).execute().body
+    open class func createTaskToTeamAssignment(taskId: String, teamId: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> TaskToTeamAssignment {
+        return try await createTaskToTeamAssignmentWithRequestBuilder(taskId: taskId, teamId: teamId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -36,9 +33,10 @@ open class TaskToTeamAssignmentAPI {
        - name: OAuth2
      - parameter taskId: (path) ID of the Task. 
      - parameter teamId: (path) ID of the Team. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TaskToTeamAssignment> 
      */
-    open class func createTaskToTeamAssignmentWithRequestBuilder(taskId: String, teamId: String) -> RequestBuilder<TaskToTeamAssignment> {
+    open class func createTaskToTeamAssignmentWithRequestBuilder(taskId: String, teamId: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<TaskToTeamAssignment> {
         var localVariablePath = "/tasks/{task_id}/teams/{team_id}"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -46,20 +44,20 @@ open class TaskToTeamAssignmentAPI {
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{team_id}", with: teamIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<TaskToTeamAssignment>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<TaskToTeamAssignment>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -67,11 +65,11 @@ open class TaskToTeamAssignmentAPI {
      
      - parameter taskId: (path) ID of the Task. 
      - parameter teamId: (path) ID of the Team. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func deleteTaskToTeamAssignment(taskId: String, teamId: String) async throws {
-        return try await deleteTaskToTeamAssignmentWithRequestBuilder(taskId: taskId, teamId: teamId).execute().body
+    open class func deleteTaskToTeamAssignment(taskId: String, teamId: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await deleteTaskToTeamAssignmentWithRequestBuilder(taskId: taskId, teamId: teamId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -86,9 +84,10 @@ open class TaskToTeamAssignmentAPI {
        - name: OAuth2
      - parameter taskId: (path) ID of the Task. 
      - parameter teamId: (path) ID of the Team. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteTaskToTeamAssignmentWithRequestBuilder(taskId: String, teamId: String) -> RequestBuilder<Void> {
+    open class func deleteTaskToTeamAssignmentWithRequestBuilder(taskId: String, teamId: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Void> {
         var localVariablePath = "/tasks/{task_id}/teams/{team_id}"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -96,20 +95,20 @@ open class TaskToTeamAssignmentAPI {
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{team_id}", with: teamIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TimrAPI.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
-        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -120,11 +119,11 @@ open class TaskToTeamAssignmentAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: TaskToTeamAssignmentsPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchTaskToTeamAssignments(taskId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: TaskToTeamAssignmentsSortColumn? = nil) async throws -> TaskToTeamAssignmentsPage {
-        return try await fetchTaskToTeamAssignmentsWithRequestBuilder(taskId: taskId, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchTaskToTeamAssignments(taskId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: TaskToTeamAssignmentsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> TaskToTeamAssignmentsPage {
+        return try await fetchTaskToTeamAssignmentsWithRequestBuilder(taskId: taskId, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -143,34 +142,35 @@ open class TaskToTeamAssignmentAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TaskToTeamAssignmentsPage> 
      */
-    open class func fetchTaskToTeamAssignmentsWithRequestBuilder(taskId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: TaskToTeamAssignmentsSortColumn? = nil) -> RequestBuilder<TaskToTeamAssignmentsPage> {
+    open class func fetchTaskToTeamAssignmentsWithRequestBuilder(taskId: String, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: TaskToTeamAssignmentsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<TaskToTeamAssignmentsPage> {
         var localVariablePath = "/tasks/{task_id}/teams"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{task_id}", with: taskIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<TaskToTeamAssignmentsPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<TaskToTeamAssignmentsPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -178,11 +178,11 @@ open class TaskToTeamAssignmentAPI {
      
      - parameter taskId: (path) ID of the Task. 
      - parameter teamId: (path) ID of the Team. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: TaskToTeamAssignment
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getTaskToTeamAssignment(taskId: String, teamId: String) async throws -> TaskToTeamAssignment {
-        return try await getTaskToTeamAssignmentWithRequestBuilder(taskId: taskId, teamId: teamId).execute().body
+    open class func getTaskToTeamAssignment(taskId: String, teamId: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> TaskToTeamAssignment {
+        return try await getTaskToTeamAssignmentWithRequestBuilder(taskId: taskId, teamId: teamId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -197,9 +197,10 @@ open class TaskToTeamAssignmentAPI {
        - name: OAuth2
      - parameter taskId: (path) ID of the Task. 
      - parameter teamId: (path) ID of the Team. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TaskToTeamAssignment> 
      */
-    open class func getTaskToTeamAssignmentWithRequestBuilder(taskId: String, teamId: String) -> RequestBuilder<TaskToTeamAssignment> {
+    open class func getTaskToTeamAssignmentWithRequestBuilder(taskId: String, teamId: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<TaskToTeamAssignment> {
         var localVariablePath = "/tasks/{task_id}/teams/{team_id}"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -207,19 +208,19 @@ open class TaskToTeamAssignmentAPI {
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{team_id}", with: teamIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<TaskToTeamAssignment>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<TaskToTeamAssignment>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

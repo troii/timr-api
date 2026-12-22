@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class CarAPI {
 
@@ -16,11 +13,11 @@ open class CarAPI {
      Create a Car
      
      - parameter carCreate: (body) Car entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Car
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func createCar(carCreate: CarCreate) async throws -> Car {
-        return try await createCarWithRequestBuilder(carCreate: carCreate).execute().body
+    open class func createCar(carCreate: CarCreate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> Car {
+        return try await createCarWithRequestBuilder(carCreate: carCreate, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -34,24 +31,25 @@ open class CarAPI {
        - type: oauth2
        - name: OAuth2
      - parameter carCreate: (body) Car entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Car> 
      */
-    open class func createCarWithRequestBuilder(carCreate: CarCreate) -> RequestBuilder<Car> {
+    open class func createCarWithRequestBuilder(carCreate: CarCreate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Car> {
         let localVariablePath = "/cars"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: carCreate)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: carCreate, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Car>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Car>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -63,11 +61,11 @@ open class CarAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: CarsPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchCars(nameOrPlate: String? = nil, usable: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: CarsSortColumn? = nil) async throws -> CarsPage {
-        return try await fetchCarsWithRequestBuilder(nameOrPlate: nameOrPlate, usable: usable, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchCars(nameOrPlate: String? = nil, usable: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: CarsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> CarsPage {
+        return try await fetchCarsWithRequestBuilder(nameOrPlate: nameOrPlate, usable: usable, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -87,44 +85,45 @@ open class CarAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CarsPage> 
      */
-    open class func fetchCarsWithRequestBuilder(nameOrPlate: String? = nil, usable: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: CarsSortColumn? = nil) -> RequestBuilder<CarsPage> {
+    open class func fetchCarsWithRequestBuilder(nameOrPlate: String? = nil, usable: Bool? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: CarsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<CarsPage> {
         let localVariablePath = "/cars"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "name_or_plate": (wrappedValue: nameOrPlate?.encodeToJSON(), isExplode: true),
-            "usable": (wrappedValue: usable?.encodeToJSON(), isExplode: true),
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "name_or_plate": (wrappedValue: nameOrPlate?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "usable": (wrappedValue: usable?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CarsPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CarsPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Get a Car
      
      - parameter id: (path) ID of the Car. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Car
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getCar(id: String) async throws -> Car {
-        return try await getCarWithRequestBuilder(id: id).execute().body
+    open class func getCar(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> Car {
+        return try await getCarWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -138,27 +137,28 @@ open class CarAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Car. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Car> 
      */
-    open class func getCarWithRequestBuilder(id: String) -> RequestBuilder<Car> {
+    open class func getCarWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Car> {
         var localVariablePath = "/cars/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Car>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Car>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -166,11 +166,11 @@ open class CarAPI {
      
      - parameter id: (path) ID of the Car. 
      - parameter carUpdate: (body) Car entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Car
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func updateCar(id: String, carUpdate: CarUpdate) async throws -> Car {
-        return try await updateCarWithRequestBuilder(id: id, carUpdate: carUpdate).execute().body
+    open class func updateCar(id: String, carUpdate: CarUpdate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> Car {
+        return try await updateCarWithRequestBuilder(id: id, carUpdate: carUpdate, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -185,26 +185,27 @@ open class CarAPI {
        - name: OAuth2
      - parameter id: (path) ID of the Car. 
      - parameter carUpdate: (body) Car entity 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Car> 
      */
-    open class func updateCarWithRequestBuilder(id: String, carUpdate: CarUpdate) -> RequestBuilder<Car> {
+    open class func updateCarWithRequestBuilder(id: String, carUpdate: CarUpdate, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Car> {
         var localVariablePath = "/cars/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: carUpdate)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: carUpdate, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Car>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Car>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

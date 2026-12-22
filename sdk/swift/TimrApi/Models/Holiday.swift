@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct Holiday: Codable, JSONEncodable, Hashable {
+public struct Holiday: Sendable, Codable, Hashable {
 
     /** RFC 3339 date (ISO-8601) */
     public var date: Date

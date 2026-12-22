@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class AccountBookingAPI {
 
@@ -23,11 +20,11 @@ open class AccountBookingAPI {
      - parameter limit: (query) optionally, pass a value to change the maximum number of entries returned in a single page (at max 500). (optional, default to 20)
      - parameter sortDirection: (query) optionally, pass a direction in which the entries returned will be sorted in (optional)
      - parameter sortBy: (query)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: AccountBookingsPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchAccountBookings(types: [AccountBookingType]? = nil, users: [String]? = nil, bookingDateFrom: Date? = nil, bookingDateTo: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AccountBookingsSortColumn? = nil) async throws -> AccountBookingsPage {
-        return try await fetchAccountBookingsWithRequestBuilder(types: types, users: users, bookingDateFrom: bookingDateFrom, bookingDateTo: bookingDateTo, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchAccountBookings(types: [AccountBookingType]? = nil, users: [String]? = nil, bookingDateFrom: Date? = nil, bookingDateTo: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AccountBookingsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> AccountBookingsPage {
+        return try await fetchAccountBookingsWithRequestBuilder(types: types, users: users, bookingDateFrom: bookingDateFrom, bookingDateTo: bookingDateTo, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -48,34 +45,35 @@ open class AccountBookingAPI {
      - parameter limit: (query) optionally, pass a value to change the maximum number of entries returned in a single page (at max 500). (optional, default to 20)
      - parameter sortDirection: (query) optionally, pass a direction in which the entries returned will be sorted in (optional)
      - parameter sortBy: (query)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<AccountBookingsPage> 
      */
-    open class func fetchAccountBookingsWithRequestBuilder(types: [AccountBookingType]? = nil, users: [String]? = nil, bookingDateFrom: Date? = nil, bookingDateTo: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AccountBookingsSortColumn? = nil) -> RequestBuilder<AccountBookingsPage> {
+    open class func fetchAccountBookingsWithRequestBuilder(types: [AccountBookingType]? = nil, users: [String]? = nil, bookingDateFrom: Date? = nil, bookingDateTo: Date? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: AccountBookingsSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<AccountBookingsPage> {
         let localVariablePath = "/account-bookings"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "types": (wrappedValue: types?.encodeToJSON(), isExplode: true),
-            "users": (wrappedValue: users?.encodeToJSON(), isExplode: true),
-            "booking_date_from": (wrappedValue: bookingDateFrom?.encodeToJSON(), isExplode: true),
-            "booking_date_to": (wrappedValue: bookingDateTo?.encodeToJSON(), isExplode: true),
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "types": (wrappedValue: types?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "users": (wrappedValue: users?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "booking_date_from": (wrappedValue: bookingDateFrom?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "booking_date_to": (wrappedValue: bookingDateTo?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AccountBookingsPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AccountBookingsPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** The weekday targets a user is measured against: &#x60;weeks&#x60; holds the layout, &#x60;type&#x60; selects the calculation mode, and &#x60;working_time_rules&#x60; the recording constraints.  */
-public struct WorkScheduleModel: Codable, JSONEncodable, Hashable {
+public struct WorkScheduleModel: Sendable, Codable, Hashable {
 
     public var id: String
     public var name: String
@@ -50,5 +47,4 @@ public struct WorkScheduleModel: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension WorkScheduleModel: Identifiable {}

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Processing state of a Working Time. &#x60;running&#x60; and &#x60;paused&#x60; mean the recording is still open; from &#x60;changeable&#x60; on it is closed and progressively locked down as it is approved, closed and archived. */
-public enum WorkingTimeStatus: String, Codable, CaseIterable {
+public enum WorkingTimeStatus: String, Sendable, Codable, CaseIterable {
     case running = "running"
     case paused = "paused"
     case changeable = "changeable"

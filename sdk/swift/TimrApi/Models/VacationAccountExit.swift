@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public enum VacationAccountExit: Codable, JSONEncodable, Hashable {
+public enum VacationAccountExit: Sendable, Codable, Hashable {
     case typeVacationDaysExit(VacationDaysExit)
     case typeVacationMinutesExit(VacationMinutesExit)
 

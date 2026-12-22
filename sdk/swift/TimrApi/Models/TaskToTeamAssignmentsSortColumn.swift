@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Task to Team Assignments. &#x60;team_name&#x60; orders by the assigned Team&#39;s name. */
-public enum TaskToTeamAssignmentsSortColumn: String, Codable, CaseIterable {
+public enum TaskToTeamAssignmentsSortColumn: String, Sendable, Codable, CaseIterable {
     case teamName = "team_name"
 }

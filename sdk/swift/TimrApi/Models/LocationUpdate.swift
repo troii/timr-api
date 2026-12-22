@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct LocationUpdate: Codable, JSONEncodable, Hashable {
+public struct LocationUpdate: Sendable, Codable, Hashable {
 
     /** Latitude in decimal degrees. */
     public var lat: Float?

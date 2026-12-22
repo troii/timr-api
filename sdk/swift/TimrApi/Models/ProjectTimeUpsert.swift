@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct ProjectTimeUpsert: Codable, JSONEncodable, Hashable {
+public struct ProjectTimeUpsert: Sendable, Codable, Hashable {
 
     /** RFC 3339 date-time (ISO-8601) */
     public var start: Date?
@@ -22,9 +19,9 @@ public struct ProjectTimeUpsert: Codable, JSONEncodable, Hashable {
     public var taskId: String?
     public var billable: Bool?
     public var status: ProjectTimeStatus?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(start: Date? = nil, end: Date? = nil, breakTimes: [BreakTimeUpdate]? = nil, changed: Bool? = nil, notes: String? = nil, taskId: String? = nil, billable: Bool? = nil, status: ProjectTimeStatus? = nil, metadata: [String: AnyCodable]? = nil) {
+    public init(start: Date? = nil, end: Date? = nil, breakTimes: [BreakTimeUpdate]? = nil, changed: Bool? = nil, notes: String? = nil, taskId: String? = nil, billable: Bool? = nil, status: ProjectTimeStatus? = nil, metadata: [String: JSONValue]? = nil) {
         self.start = start
         self.end = end
         self.breakTimes = breakTimes

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A working time type. &#x60;category&#x60; and &#x60;sub_category&#x60; place it in the classification, &#x60;edit_unit&#x60; decides whether it is recorded by time or by day, and &#x60;requires_substitute&#x60; governs how it is recorded. &#x60;requires_substitute&#x60; is omitted unless the Substitutes feature is available; omission does not mean false. &#x60;notice_mode_user&#x60; is omitted unless the Working Time Notices feature is available; omission does not mean &#x60;not_applicable&#x60;. */
-public struct WorkingTimeType: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeType: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -80,5 +77,4 @@ public struct WorkingTimeType: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension WorkingTimeType: Identifiable {}

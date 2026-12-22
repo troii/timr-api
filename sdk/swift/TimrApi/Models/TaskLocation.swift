@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** You can define the location of a task by setting this property. If the task has a parent task, the location is inherited if nothing else is explicitly defined. If you set this property to null, the location will be deleted.  */
-public struct TaskLocation: Codable, JSONEncodable, Hashable {
+public struct TaskLocation: Sendable, Codable, Hashable {
 
     /** Latitude in decimal degrees. */
     public var lat: Float?

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Pre-signed URL to upload the file directly to the storage, without further authentication. Upload the file with a PUT request, sending exactly the given headers, before &#x60;expires_at&#x60;.  */
-public struct AttachmentUpload: Codable, JSONEncodable, Hashable {
+public struct AttachmentUpload: Sendable, Codable, Hashable {
 
     public var url: String
     /** Headers to send with the upload request, with exactly these values. Which headers are included can change, so send all of them. The upload is also signed for `Host` and `Content-Length` (`metadata.size`), which HTTP clients set automatically; adding them manually can break the request. All values are strings, as HTTP header values are text ([RFC 9110, section 5.5](https://www.rfc-editor.org/rfc/rfc9110#section-5.5)).  */

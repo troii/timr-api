@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct DailyWorkSchedule: Codable, JSONEncodable, Hashable {
+public struct DailyWorkSchedule: Sendable, Codable, Hashable {
 
     /** value in minutes */
     public var targetDurationMinutes: Int64

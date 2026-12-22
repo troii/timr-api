@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Holidays. */
-public enum HolidaysSortColumn: String, Codable, CaseIterable {
+public enum HolidaysSortColumn: String, Sendable, Codable, CaseIterable {
     case date = "date"
 }

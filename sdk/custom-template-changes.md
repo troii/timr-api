@@ -17,7 +17,7 @@ in a generated file it only means that every specification bump rewrites 775 hea
 information in it. There is no setting for this: `hideGenerationTimestamp` covers the date only, and
 `DefaultGenerator` writes `version` into the template context unconditionally.
 
-`kotlin-client` and `swift5` already omit this header line.
+`kotlin-client` and `swift6` already omit this header line.
 
 The hand-maintained files under `.openapi-generator-ignore` (`ApiClient.java`, the RFC3339 helpers)
 carry a copy of the header that generation no longer touches; the line was removed from them by hand.
@@ -130,12 +130,10 @@ hook. The booking regression tests exercise the generated OkHttp client and its 
 
 ## Swift
 
-Upstream baseline: `swift5/*.mustache`.
+Upstream baseline: OpenAPI Generator 7.28.0 `swift6/*.mustache`.
 
 - **`APIs.mustache`** — `Task` is written as `_Concurrency.Task`, because the API has a `Task`
   schema whose generated model shadows Swift's `Task` and breaks `Task.checkCancellation()`.
-  `addCredential()` also returns `Self` and is no longer called from the initializer, so credentials
-  are attached explicitly rather than on every request.
 
 Generation also removes OpenAPI Generator's `\/` escape from Swift source strings. Swift does not
 support that escape, so a schema validation pattern containing a forward slash otherwise makes the

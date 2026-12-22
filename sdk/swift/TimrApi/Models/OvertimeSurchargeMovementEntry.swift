@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Overtime or surcharge component of an account movement. Each booking type only contains the field that applies to it. */
-public struct OvertimeSurchargeMovementEntry: Codable, JSONEncodable, Hashable {
+public struct OvertimeSurchargeMovementEntry: Sendable, Codable, Hashable {
 
     /** Only contained in initialization, user entry and re-entry bookings. */
     public var balanceTotalMinutes: Int?

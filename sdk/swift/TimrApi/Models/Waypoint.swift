@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct Waypoint: Codable, JSONEncodable, Hashable {
+public struct Waypoint: Sendable, Codable, Hashable {
 
     public var lat: Double
     public var lon: Double

@@ -130,7 +130,7 @@ its own where a language needs something the others do not:
 | `sdk/kotlin-okhttp/`     | Kotlin, OkHttp, coroutines, Gson |
 | `sdk/python/`            | Python                            |
 | `sdk/typescript-fetch/`  | TypeScript, `fetch`               |
-| `sdk/swift/`             | Swift, Alamofire, async/await     |
+| `sdk/swift/`             | Swift 6, Alamofire, async/await. Generated support code lives in `TimrApi/Infrastructure/`. |
 | `sdk/dotnet/`            | C#                                |
 
 The generated sources are committed. They are produced by

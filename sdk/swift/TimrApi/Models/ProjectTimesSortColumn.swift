@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Project Times. */
-public enum ProjectTimesSortColumn: String, Codable, CaseIterable {
+public enum ProjectTimesSortColumn: String, Sendable, Codable, CaseIterable {
     case start = "start"
     case lastModified = "last_modified"
 }

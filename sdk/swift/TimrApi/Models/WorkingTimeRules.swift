@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct WorkingTimeRules: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeRules: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: String
@@ -36,5 +33,4 @@ public struct WorkingTimeRules: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension WorkingTimeRules: Identifiable {}

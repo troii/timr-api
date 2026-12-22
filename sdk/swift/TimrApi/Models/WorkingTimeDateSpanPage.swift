@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct WorkingTimeDateSpanPage: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeDateSpanPage: Sendable, Codable, Hashable {
 
     /** Token for the next page, or null when this is the last page. */
     public var nextPageToken: String?

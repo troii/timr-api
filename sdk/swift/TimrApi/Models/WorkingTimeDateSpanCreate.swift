@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct WorkingTimeDateSpanCreate: Codable, JSONEncodable, Hashable {
+public struct WorkingTimeDateSpanCreate: Sendable, Codable, Hashable {
 
     /** RFC 3339 date (ISO-8601) */
     public var start: Date
@@ -21,10 +18,10 @@ public struct WorkingTimeDateSpanCreate: Codable, JSONEncodable, Hashable {
     public var notes: String?
     public var workingTimeTypeId: String
     public var substituteId: String?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
     public var userId: String
 
-    public init(start: Date, startHalfDay: Bool? = nil, end: Date, endHalfDay: Bool? = nil, notes: String? = nil, workingTimeTypeId: String, substituteId: String? = nil, metadata: [String: AnyCodable]? = nil, userId: String) {
+    public init(start: Date, startHalfDay: Bool? = nil, end: Date, endHalfDay: Bool? = nil, notes: String? = nil, workingTimeTypeId: String, substituteId: String? = nil, metadata: [String: JSONValue]? = nil, userId: String) {
         self.start = start
         self.startHalfDay = startHalfDay
         self.end = end

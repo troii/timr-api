@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** A file attached to an entity, such as a Task or a Project Time. Only attachments whose upload has completed are returned.  */
-public struct Attachment: Codable, JSONEncodable, Hashable {
+public struct Attachment: Sendable, Codable, Hashable {
 
     /** Unique identifier. Treat it as an opaque string. */
     public var id: UUID
@@ -52,5 +49,4 @@ public struct Attachment: Codable, JSONEncodable, Hashable {
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension Attachment: Identifiable {}

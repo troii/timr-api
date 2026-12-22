@@ -6,9 +6,6 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 open class WorkingTimeTypeAPI {
 
@@ -16,11 +13,11 @@ open class WorkingTimeTypeAPI {
      Delete a Working Time Type
      
      - parameter id: (path) ID of the Working Time Type. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func deleteWorkingTimeType(id: String) async throws {
-        return try await deleteWorkingTimeTypeWithRequestBuilder(id: id).execute().body
+    open class func deleteWorkingTimeType(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await deleteWorkingTimeTypeWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -34,27 +31,28 @@ open class WorkingTimeTypeAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Working Time Type. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteWorkingTimeTypeWithRequestBuilder(id: String) -> RequestBuilder<Void> {
+    open class func deleteWorkingTimeTypeWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<Void> {
         var localVariablePath = "/working-time-types/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = TimrAPI.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
-        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -73,11 +71,11 @@ open class WorkingTimeTypeAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkingTimeTypesPage
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func fetchWorkingTimeTypes(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, noticeModes: [NoticeModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil) async throws -> WorkingTimeTypesPage {
-        return try await fetchWorkingTimeTypesWithRequestBuilder(name: name, shortName: shortName, description: description, categories: categories, subCategories: subCategories, editUnits: editUnits, archived: archived, recordingModes: recordingModes, noticeModes: noticeModes, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy).execute().body
+    open class func fetchWorkingTimeTypes(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, noticeModes: [NoticeModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkingTimeTypesPage {
+        return try await fetchWorkingTimeTypesWithRequestBuilder(name: name, shortName: shortName, description: description, categories: categories, subCategories: subCategories, editUnits: editUnits, archived: archived, recordingModes: recordingModes, noticeModes: noticeModes, pageToken: pageToken, limit: limit, sortDirection: sortDirection, sortBy: sortBy, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -104,51 +102,52 @@ open class WorkingTimeTypeAPI {
      - parameter limit: (query) Maximum number of entries per page. Values above 500 are capped at 500. (optional, default to 20)
      - parameter sortDirection: (query) Direction to sort the entries in. (optional)
      - parameter sortBy: (query) Property to sort the entries by. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkingTimeTypesPage> 
      */
-    open class func fetchWorkingTimeTypesWithRequestBuilder(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, noticeModes: [NoticeModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil) -> RequestBuilder<WorkingTimeTypesPage> {
+    open class func fetchWorkingTimeTypesWithRequestBuilder(name: String? = nil, shortName: String? = nil, description: String? = nil, categories: [WorkingTimeTypeCategory]? = nil, subCategories: [WorkingTimeTypeSubCategory]? = nil, editUnits: [DurationUnit]? = nil, archived: Bool? = nil, recordingModes: [RecordingModeUser]? = nil, noticeModes: [NoticeModeUser]? = nil, pageToken: String? = nil, limit: Int? = nil, sortDirection: SortDirection? = nil, sortBy: WorkingTimeTypesSortColumn? = nil, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkingTimeTypesPage> {
         let localVariablePath = "/working-time-types"
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let localVariableQueryParameters: [String: (wrappedValue: Any?, isExplode: Bool)] = [
-            "name": (wrappedValue: name?.encodeToJSON(), isExplode: true),
-            "short_name": (wrappedValue: shortName?.encodeToJSON(), isExplode: true),
-            "description": (wrappedValue: description?.encodeToJSON(), isExplode: true),
-            "categories": (wrappedValue: categories?.encodeToJSON(), isExplode: true),
-            "sub_categories": (wrappedValue: subCategories?.encodeToJSON(), isExplode: true),
-            "edit_units": (wrappedValue: editUnits?.encodeToJSON(), isExplode: true),
-            "archived": (wrappedValue: archived?.encodeToJSON(), isExplode: true),
-            "recording_modes": (wrappedValue: recordingModes?.encodeToJSON(), isExplode: true),
-            "notice_modes": (wrappedValue: noticeModes?.encodeToJSON(), isExplode: true),
-            "page_token": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
-            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
-            "sort_direction": (wrappedValue: sortDirection?.encodeToJSON(), isExplode: true),
-            "sort_by": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "name": (wrappedValue: name?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "short_name": (wrappedValue: shortName?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "description": (wrappedValue: description?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "categories": (wrappedValue: categories?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sub_categories": (wrappedValue: subCategories?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "edit_units": (wrappedValue: editUnits?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "archived": (wrappedValue: archived?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "recording_modes": (wrappedValue: recordingModes?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "notice_modes": (wrappedValue: noticeModes?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "page_token": (wrappedValue: pageToken?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_direction": (wrappedValue: sortDirection?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort_by": (wrappedValue: sortBy?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkingTimeTypesPage>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkingTimeTypesPage>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Get a Working Time Type
      
      - parameter id: (path) ID of the Working Time Type. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: WorkingTimeType
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func getWorkingTimeType(id: String) async throws -> WorkingTimeType {
-        return try await getWorkingTimeTypeWithRequestBuilder(id: id).execute().body
+    open class func getWorkingTimeType(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) async throws(ErrorResponse) -> WorkingTimeType {
+        return try await getWorkingTimeTypeWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -162,26 +161,27 @@ open class WorkingTimeTypeAPI {
        - type: oauth2
        - name: OAuth2
      - parameter id: (path) ID of the Working Time Type. 
+     - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<WorkingTimeType> 
      */
-    open class func getWorkingTimeTypeWithRequestBuilder(id: String) -> RequestBuilder<WorkingTimeType> {
+    open class func getWorkingTimeTypeWithRequestBuilder(id: String, apiConfiguration: TimrAPIConfiguration = TimrAPIConfiguration.shared) -> RequestBuilder<WorkingTimeType> {
         var localVariablePath = "/working-time-types/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = TimrAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
-        let localVariableNillableHeaders: [String: Any?] = [
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<WorkingTimeType>.Type = TimrAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<WorkingTimeType>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

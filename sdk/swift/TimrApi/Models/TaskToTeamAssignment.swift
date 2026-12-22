@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TaskToTeamAssignment: Codable, JSONEncodable, Hashable {
+public struct TaskToTeamAssignment: Sendable, Codable, Hashable {
 
     public var team: TeamPartial
     public var automaticallyAssigned: Bool

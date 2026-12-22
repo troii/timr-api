@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TeamCreate: Codable, JSONEncodable, Hashable {
+public struct TeamCreate: Sendable, Codable, Hashable {
 
     public var name: String
     public var description: String?

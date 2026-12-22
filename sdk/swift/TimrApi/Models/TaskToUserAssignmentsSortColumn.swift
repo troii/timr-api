@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Task to User Assignments. &#x60;user_name&#x60; orders by the assigned User&#39;s last name, then first name. */
-public enum TaskToUserAssignmentsSortColumn: String, Codable, CaseIterable {
+public enum TaskToUserAssignmentsSortColumn: String, Sendable, Codable, CaseIterable {
     case userName = "user_name"
 }

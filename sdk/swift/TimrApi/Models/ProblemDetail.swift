@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** RFC 9457 Problem Details base members (&#x60;type&#x60;, &#x60;title&#x60;, &#x60;status&#x60;, &#x60;detail&#x60;, &#x60;instance&#x60;) — the common shape of all error response bodies.  */
-public struct ProblemDetail: Codable, JSONEncodable, Hashable {
+public struct ProblemDetail: Sendable, Codable, Hashable {
 
     public var type: String
     public var title: String

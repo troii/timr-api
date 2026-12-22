@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct OvertimeSurchargeAccountMovement: Codable, JSONEncodable, Hashable {
+public struct OvertimeSurchargeAccountMovement: Sendable, Codable, Hashable {
 
     public var id: String
     public var rule: OvertimeRule
@@ -47,5 +44,4 @@ public struct OvertimeSurchargeAccountMovement: Codable, JSONEncodable, Hashable
 }
 
 
-@available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
 extension OvertimeSurchargeAccountMovement: Identifiable {}

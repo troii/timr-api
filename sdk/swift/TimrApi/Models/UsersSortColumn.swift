@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Sort property for Users. &#x60;name&#x60; orders by last name, then first name. */
-public enum UsersSortColumn: String, Codable, CaseIterable {
+public enum UsersSortColumn: String, Sendable, Codable, CaseIterable {
     case name = "name"
 }

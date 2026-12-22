@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct VacationDaysCorrection: Codable, JSONEncodable, Hashable {
+public struct VacationDaysCorrection: Sendable, Codable, Hashable {
 
     public var unit: VacationUnit
     public var correctionDays: Double?

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TaskToUserAssignment: Codable, JSONEncodable, Hashable {
+public struct TaskToUserAssignment: Sendable, Codable, Hashable {
 
     public var user: UserPartial
     /** Omitted without an error or warning unless the Budgets feature and administrator or task-leader access to this task are available. Task-leader access also requires Corporate Features. An omitted field does not mean no budget is configured. */

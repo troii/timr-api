@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct TaskToTeamAssignmentsPage: Codable, JSONEncodable, Hashable {
+public struct TaskToTeamAssignmentsPage: Sendable, Codable, Hashable {
 
     /** Token for the next page, or null when this is the last page. */
     public var nextPageToken: String?

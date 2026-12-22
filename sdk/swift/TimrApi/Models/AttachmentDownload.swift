@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Pre-signed URL to download the file directly from the storage, without further authentication. The URL is only valid for a limited time; request the attachment again to get a new URL.  */
-public struct AttachmentDownload: Codable, JSONEncodable, Hashable {
+public struct AttachmentDownload: Sendable, Codable, Hashable {
 
     public var url: String
 

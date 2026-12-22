@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct UserUpdate: Codable, JSONEncodable, Hashable {
+public struct UserUpdate: Sendable, Codable, Hashable {
 
     public static let loginRule = StringRule(minLength: 1, maxLength: nil, pattern: "^[A-Za-z0-9!#$%&'*+/=@\\.?^_`{|}~-]*$")
     public static let emailRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
@@ -24,9 +21,9 @@ public struct UserUpdate: Codable, JSONEncodable, Hashable {
     public var resignDate: Date?
     public var employeeNumber: String?
     public var externalId: String?
-    public var metadata: [String: AnyCodable]?
+    public var metadata: [String: JSONValue]?
 
-    public init(login: String? = nil, firstname: String? = nil, lastname: String? = nil, email: String? = nil, entryDate: Date? = nil, resignDate: Date? = nil, employeeNumber: String? = nil, externalId: String? = nil, metadata: [String: AnyCodable]? = nil) {
+    public init(login: String? = nil, firstname: String? = nil, lastname: String? = nil, email: String? = nil, entryDate: Date? = nil, resignDate: Date? = nil, employeeNumber: String? = nil, externalId: String? = nil, metadata: [String: JSONValue]? = nil) {
         self.login = login
         self.firstname = firstname
         self.lastname = lastname

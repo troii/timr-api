@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct BreakTimeAutomatic: Codable, JSONEncodable, Hashable {
+public struct BreakTimeAutomatic: Sendable, Codable, Hashable {
 
     public var type: BreakTimeType
     /** Duration of break in minutes */

@@ -6,11 +6,8 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
-public struct Duration: Codable, JSONEncodable, Hashable {
+public struct Duration: Sendable, Codable, Hashable {
 
     public var type: DurationType
     /** Net minutes of the recording. In case of type 'half_day' or 'full_day' these get calculated automatically, based on WorkTimeSchedule configured for User  */

@@ -6,12 +6,9 @@
 //
 
 import Foundation
-#if canImport(AnyCodable)
-import AnyCodable
-#endif
 
 /** Platform the entry was recorded on. */
-public enum Platform: String, Codable, CaseIterable {
+public enum Platform: String, Sendable, Codable, CaseIterable {
     case timrWeb = "timr_web"
     case timrMobile = "timr_mobile"
     case tourMobile = "tour_mobile"
